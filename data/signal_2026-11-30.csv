@@ -1,2 +1,3 @@
 strategy,ticker,date,scan_time,scan_type,price_1530,price,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,tp_price,sl_price
 3,EUDA,2026-11-30,05:46 KST,preclose,3.2306,3.23,13.2,25.2,4,0.0,-8.5,-64.1,89648,3.39,2.58
+3,RZAI,2026-11-30,06:22 KST,afterclose,,1.17,20.4,36.2,4,0.86,-14.6,-28.7,327991,1.23,0.94

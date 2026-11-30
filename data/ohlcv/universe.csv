@@ -646,6 +646,7 @@ BFC,Bank First Corporation Common Stock,NASDAQ
 BFH,"Bread Financial Holdings, Inc.",NYSE
 BFLR,"BlueFlare, Inc. Common Stock",NASDAQ
 BFLY,"Butterfly Network, Inc.",NYSE
+BFRG,"Bullfrog AI Holdings, Inc. Common Stock",NASDAQ
 BFRI,Biofrontera Inc. Common Stock,NASDAQ
 BFS,"Saul Centers, Inc.",NYSE
 BFST,"Business First Bancshares, Inc. Common Stock",NASDAQ
@@ -1047,6 +1048,7 @@ CGON,"CG Oncology, Inc. Common stock",NASDAQ
 CGTL,Creative Global Technology Holdings Limited Class A Ordinary Shares,NASDAQ
 CGTX,"Cognition Therapeutics, Inc. Common Stock",NASDAQ
 CHA,Chagee Holdings Limited American Depositary Shares,NASDAQ
+CHAI,"Core AI Holdings, Inc. Common Shares",NASDAQ
 CHAR,Charlton Aria Acquisition Corporation Class A Ordinary Shares,NASDAQ
 CHCI,"Comstock Holding Companies, Inc. Class A Common Stock",NASDAQ
 CHCO,City Holding Company Common Stock,NASDAQ
@@ -1365,7 +1367,7 @@ CWEN,"Clearway Energy, Inc. Class C Common Stock",NYSE
 CWH,"Camping World Holdings, Inc.",NYSE
 CWK,Cushman & Wakefield Ltd.,NYSE
 CWST,"Casella Waste Systems, Inc. Class A Common Stock",NASDAQ
-CWT,California Water Service,NYSE
+CWT,Watermark Utilities,NYSE
 CX,Cemex S.A.B. de C.V.,NYSE
 CXAI,CXApp Inc. Class A Common Stock,NASDAQ
 CXDO,"Crexendo, Inc. Common Stock",NASDAQ
@@ -1420,12 +1422,11 @@ DCOY,Decoy Therapeutics Inc. Common Stock,NASDAQ
 DCTH,"Delcath Systems, Inc. Common Stock",NASDAQ
 DCX,Digital Currency X Technology Inc. Class A Ordinary Shares,NASDAQ
 DD,"DuPont de Nemours, Inc. Common Stock",NYSE
+DDC,DDC Enterprise Limited,AMEX
 DDD,3D Systems Corporation,NYSE
 DDI,"DoubleDown Interactive Co., Ltd. American Depository Shares",NASDAQ
 DDL,Dingdong (Cayman) Limited American Depositary Shares (each two representing three Ordinary Shares),NYSE
 DDOG,"Datadog, Inc. Class A Common Stock",NASDAQ
-DDS,"Dillard's, Inc. Class A Common Stock",NYSE
-DDT,"Dillard's, Inc. 7.50% Capital Securities",NYSE
 DE,Deere & Company,NYSE
 DEA,"Easterly Government Properties, Inc.",NYSE
 DEC,Diversified Energy Company,NYSE
@@ -1549,7 +1550,6 @@ DUKR,DUKE Robotics Corp. Common Stock,NASDAQ
 DUO,Fangdd Network Group Ltd. Class A Ordinary Shares,NASDAQ
 DUOL,"Duolingo, Inc. Class A Common Stock",NASDAQ
 DUOT,"Duos Technologies Group, Inc. Common Stock",NASDAQ
-DV,"DoubleVerify Holdings, Inc.",NYSE
 DVA,DaVita Inc.,NYSE
 DVN,Devon Energy Corporation,NYSE
 DWSN,Dawson Geophysical Company Common Stock,NASDAQ
@@ -1768,7 +1768,7 @@ EVO,Evotec SE American Depositary Shares,NASDAQ
 EVOX,Evolution Global Acquisition Corp Class A Ordinary Shares,NASDAQ
 EVR,Evercore Inc.,NYSE
 EVRG,"Evergy, Inc. Common Stock",NASDAQ
-EVRL,Everli Global Holdings Inc. Class A Ordinary Shares,NASDAQ
+EVRL,Everli Global Holdings Inc. Class A Common Stock,NASDAQ
 EVTC,"EVERTEC, INC.",NYSE
 EVTL,Vertical Aerospace Ltd.,NYSE
 EWAV,East West Ave Acquisition Corp. Common Stock,NASDAQ
@@ -2065,6 +2065,7 @@ GCTS,"GCT Semiconductor Holding, Inc.",NYSE
 GD,General Dynamics Corporation,NYSE
 GDDY,GoDaddy Inc,NYSE
 GDEV,GDEV Inc. Ordinary Shares,NASDAQ
+GDHG,Golden Heaven Group Holdings Ltd. Class A Ordinary Shares,NASDAQ
 GDOT,Green Dot Corporation,NYSE
 GDRX,"GoodRx Holdings, Inc. Class A Common Stock",NASDAQ
 GDS,GDS Holdings Limited ADS,NASDAQ
@@ -2850,6 +2851,7 @@ KYNB,"Kyntra Bio, Inc. Common Stock",NASDAQ
 KYTX,"Kyverna Therapeutics, Inc. Common Stock",NASDAQ
 KZIA,Kazia Therapeutics Limited American Depositary Shares,NASDAQ
 L,Loews Corporation,NYSE
+LAB,Standard BioTools Inc. Common Stock,NASDAQ
 LABT,Lakewood-Amedex Biotherapeutics Inc. Common Stock,NASDAQ
 LAC,Lithium Americas Corp.,NYSE
 LAD,"Lithia Motors, Inc.",NYSE
@@ -3306,6 +3308,7 @@ MTCH,"Match Group, Inc. Common Stock",NASDAQ
 MTD,Mettler-Toledo International,NYSE
 MTDR,MATADOR RESOURCES COMPANY,NYSE
 MTEK,Maris-Tech Ltd. Ordinary Shares,NASDAQ
+MTEN,Mingteng International Corporation Inc. Class A Ordinary Shares,NASDAQ
 MTEX,"Mannatech, Incorporated Common Stock",NASDAQ
 MTG,MGIC Investment Corp.,NYSE
 MTH,Meritage Homes Corporation,NYSE
@@ -3447,6 +3450,7 @@ NIO,"NIO Inc. American depositary shares, each representing one Class A ordinary
 NIPG,NIP Group Inc. American Depositary Shares,NASDAQ
 NIQ,NIQ Global Intelligence plc,NYSE
 NIU,Niu Technologies American Depositary Shares,NASDAQ
+NIVF,NewGenIvf Group Limited Class A Ordinary Shares,NASDAQ
 NIXX,"Nixxy, Inc. Common Stock",NASDAQ
 NJR,New Jersey Resources Corp,NYSE
 NKE,"Nike, Inc.",NYSE
@@ -3959,6 +3963,7 @@ POOL,Pool Corporation Common Stock,NASDAQ
 POR,Portland General Electric Company,NYSE
 PORT,Southport Acquisition Corp. II,NYSE
 POST,"POST HOLDINGS, INC.",NYSE
+POWB,PowerBank Corporation Common Stock,NASDAQ
 POWI,"Power Integrations, Inc. Common Stock",NASDAQ
 POWL,"Powell Industries, Inc. Common Stock",NASDAQ
 PPBT,Purple Biotech Ltd. American Depositary Shares,NASDAQ
@@ -5130,6 +5135,7 @@ VALN,Valneva SE American Depositary Shares,NASDAQ
 VALU,"Value Line, Inc. Common Stock",NASDAQ
 VANI,"Vivani Medical, Inc. Common Stock (DE)",NASDAQ
 VATE,INNOVATE Corp.,NYSE
+VBIO,"Valion Bio, Inc. Common Stock",NASDAQ
 VC,Visteon Corporation Common Stock,NASDAQ
 VCEL,Vericel Corporation Common Stock,NASDAQ
 VCIG,VCI Global Limited Ordinary Share,NASDAQ
@@ -5320,6 +5326,7 @@ WHD,"Cactus, Inc.",NYSE
 WHF,"WhiteHorse Finance, Inc. Common Stock",NASDAQ
 WHG,"WESTWOOD HOLDINGS GROUP, INC.",NYSE
 WHK,WhiteHawk Minerals Corp.,NYSE
+WHLR,"Wheeler Real Estate Investment Trust, Inc. Common Stock",NASDAQ
 WHR,Whirlpool Corp.,NYSE
 WHWK,"Whitehawk Therapeutics, Inc. Common Stock",NASDAQ
 WINA,Winmark Corporation Common Stock,NASDAQ
