@@ -1,3 +1,3 @@
 strategy,ticker,signal_date,signal_price,entry_date,entry_price,tp_price,sl_price,tp_pct,max_hold,status,current_price,max_price,max_price_date,min_price,min_price_date,change_pct,achievement_pct,days_held,last_updated,overnight_pct,method,judge,scan_type
-3,EUDA,2026-11-30,3.23,,,3.39,2.58,0.05,2,PENDING,,,,,,,,0,2026-11-30,,,,preclose
+3,EUDA,2026-11-30,3.27,2026-11-30,3.27,3.43,2.62,0.05,2,OPEN,3.27,3.27,2026-11-30,3.27,2026-11-30,,,0,2026-12-01,,v6_close_entry,,preclose
 3,IPXG,2026-12-01,7.13,,,7.49,5.7,0.05,2,PENDING,,,,,,,,0,2026-12-01,,,,preclose
