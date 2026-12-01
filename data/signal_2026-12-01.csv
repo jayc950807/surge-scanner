@@ -1,0 +1,2 @@
+strategy,ticker,date,scan_time,scan_type,price_1530,price,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,tp_price,sl_price
+3,IPXG,2026-12-01,05:46 KST,preclose,7.13,7.13,10.8,24.0,4,1.71,-16.3,-27.8,137712,7.49,5.7
