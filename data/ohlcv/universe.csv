@@ -106,7 +106,6 @@ AEBI,Aebi Schmidt Holding AG Common Stock,NASDAQ
 AEC,Anfield Energy Inc. Common Shares,NASDAQ
 AEE,Ameren Corporation,NYSE
 AEG,Aegon Ltd.,NYSE
-AEHL,Antelope Enterprise Holdings Limited Class A Ordinary Shares,NASDAQ
 AEHR,Aehr Test Systems Common Stock,NASDAQ
 AEI,Alset Inc. Common Stock (TX),NASDAQ
 AEIS,"Advanced Energy Industries, Inc. Common Stock",NASDAQ
@@ -119,7 +118,6 @@ AEP,"American Electric Power Company, Inc. Common Stock",NASDAQ
 AER,Aercap Holdings N.V.,NYSE
 AERO,"Grupo Aeromexico, S.A.B. de C.V. American Depositary Shares (each representing ten (10) Common Shares)",NYSE
 AERT,"Aeries Technology, Inc. Class A Ordinary Share",NASDAQ
-AES,AES Corporation,NYSE
 AESI,Atlas Energy Solutions Inc.,NYSE
 AESP,Aeon Acquisition I Corp. Class A Ordinary Shares,NASDAQ
 AETR,Aetherion Technologies Inc. Common Shares,NASDAQ
@@ -1272,7 +1270,6 @@ CRM,"Salesforce, Inc.",NYSE
 CRMD,CorMedix Inc. Common Stock,NASDAQ
 CRML,Critical Metals Corp. Ordinary Shares,NASDAQ
 CRMN,Skyline Builders Group Holding Limited Class A Ordinary Shares,NASDAQ
-CRMT,America's Car-Mart Inc Common Stock,NASDAQ
 CRNC,Cerence Inc. Common Stock,NASDAQ
 CRNT,Ceragon Networks Ltd. Ordinary Shares,NASDAQ
 CRON,Cronos Group Inc. Common Share,NASDAQ
@@ -1525,7 +1522,6 @@ DRVN,Driven Brands Holdings Inc. Common Stock,NASDAQ
 DSAC,Daedalus Special Acquisition Corp. Class A Ordinary Shares,NASDAQ
 DSC,DSC Holdings Ltd. American Depositary Shares,NASDAQ
 DSGN,"Design Therapeutics, Inc. Common Stock",NASDAQ
-DSGR,"Distribution Solutions Group, Inc. Common Stock",NASDAQ
 DSGX,Descartes Systems Group Inc. (The) Common Stock,NASDAQ
 DSP,Viant Technology Inc. Class A Common Stock,NASDAQ
 DSS,"DSS, Inc.",AMEX
@@ -3426,7 +3422,7 @@ NFE,New Fortress Energy Inc. Class A Common Stock,NASDAQ
 NFG,National Fuel Gas Co.,NYSE
 NFGC,New Found Gold Corp,AMEX
 NFLX,"Netflix, Inc. Common Stock",NASDAQ
-NG,NovaGold Resources Inc.,AMEX
+NG,NovaGold Corporation,AMEX
 NGEN,NervGen Pharma Corp. Common stock,NASDAQ
 NGG,National Grid PLC,NYSE
 NGL,NGL ENERGY PARTNERS LP,NYSE
@@ -3701,7 +3697,7 @@ OPCH,"Option Care Health, Inc. Common Stock",NASDAQ
 OPEN,Opendoor Technologies Inc Common Stock,NASDAQ
 OPFI,OppFi Inc.,NYSE
 OPHC,"OptimumBank Holdings, Inc.",AMEX
-OPHI,CollPlant Biotechnologies Ltd Ordinary Shares,NASDAQ
+OPHI,OptiPhi Computing Ltd. Ordinary Shares,NASDAQ
 OPI,Office Properties Income Trust Common shares of beneficial interest,NASDAQ
 OPK,"OPKO Health, Inc. Common Stock",NASDAQ
 OPLN,"OPENLANE, Inc",NYSE
@@ -3810,7 +3806,7 @@ PBI,Pitney Bowes Inc.,NYSE
 PBLS,"Parabilis Medicines, Inc. Common Stock",NASDAQ
 PBM,Psyence Biomedical Ltd. Common Shares,NASDAQ
 PBR,PETROLEO BRASILEIRO S.A.-PETROBRAS ADS (REP 1 COMMON SHARE),NYSE
-PBT,Permian Basin Royalty Trust,NYSE
+PBT,"PBT Land and Minerals, Inc.",NYSE
 PBYI,Puma Biotechnology Inc Common Stock,NASDAQ
 PC,Premium Catering (Holdings) Limited Ordinary Shares,NASDAQ
 PCAP,ProCap Acquisition Corp Class A Ordinary Shares,NASDAQ
@@ -4022,7 +4018,6 @@ PSIG,PS International Group Ltd. Ordinary Shares,NASDAQ
 PSIX,"Power Solutions International, Inc. Common Stock",NASDAQ
 PSMT,"PriceSmart, Inc. Common Stock",NASDAQ
 PSN,Parsons Corporation,NYSE
-PSNL,"Personalis, Inc. Common Stock",NASDAQ
 PSNY,Polestar Automotive Holding UK PLC Class A ADS,NASDAQ
 PSO,Pearson plc,NYSE
 PSQL,Pasqal Holding SA Ordinary Share,NASDAQ
@@ -4111,6 +4106,7 @@ RAC,Rithm Acquisition Corp.,NYSE
 RACC,Research Alliance Corporation III Class A Ordinary Shares,NASDAQ
 RACD,Research Alliance Corporation IV Class A Ordinary Shares,NASDAQ
 RACE,Ferrari N.V.,NYSE
+RACV,Research Alliance Corporation V Ordinary Shares,NASDAQ
 RADX,Radiopharm Theranostics Limited American Depositary Shares,NASDAQ
 RAIL,"FreightCar America, Inc. Common Stock",NASDAQ
 RAIN,"Rain Enhancement Technologies Holdco, Inc. Class A Common Stock",NASDAQ
@@ -4657,7 +4653,6 @@ SSMR,Sunshine Silver Mining & Refining Company,NYSE
 SSNC,"SS&C Technologies Holdings, Inc. Common Stock",NASDAQ
 SSP,E.W. Scripps Company (The) Class A Common Stock,NASDAQ
 SSRM,SSR Mining Inc. Common Stock,NASDAQ
-SST,"System1, Inc.",NYSE
 SSTK,"SHUTTERSTOCK, INC.",NYSE
 SSYS,"Stratasys, Ltd. Ordinary Shares (Israel)",NASDAQ
 ST,Sensata Technologies Holding plc,NYSE
@@ -4806,7 +4801,6 @@ TDY,Teledyne Technologies Incorporated,NYSE
 TE,T1 Energy Inc.,NYSE
 TEAD,Teads Holding Co. Common Stock,NASDAQ
 TEAM,Atlassian Corporation Class A Common Stock,NASDAQ
-TECH,Bio-Techne Corp Common Stock,NASDAQ
 TECK,Teck Resources Limited,NYSE
 TECX,"Tectonic Therapeutic, Inc. Common Stock",NASDAQ
 TEL,TE Connectivity plc,NYSE
@@ -5519,7 +5513,6 @@ ZION,Zions Bancorporation N.A. Common Stock,NASDAQ
 ZIP,"ZipRecruiter, Inc.",NYSE
 ZJK,"ZJK Industrial Co., Ltd. Class A Ordinary Shares",NASDAQ
 ZKH,"ZKH Group Limited American Depositary Shares, each representing thirty-five (35) Class A Ordinary Shares",NYSE
-ZKIN,"ZK International Group Co., Ltd Ordinary Share",NASDAQ
 ZKP,Lafayette Digital Acquisition Corp. I Class A Ordinary Shares,NASDAQ
 ZLAB,Zai Lab Limited American Depositary Shares,NASDAQ
 ZM,"Zoom Communications, Inc. Class A Common Stock",NASDAQ
