@@ -106,6 +106,7 @@ AEBI,Aebi Schmidt Holding AG Common Stock,NASDAQ
 AEC,Anfield Energy Inc. Common Shares,NASDAQ
 AEE,Ameren Corporation,NYSE
 AEG,Aegon Ltd.,NYSE
+AEHL,Antelope Enterprise Holdings Limited Class A Ordinary Shares,NASDAQ
 AEHR,Aehr Test Systems Common Stock,NASDAQ
 AEI,Alset Inc. Common Stock (TX),NASDAQ
 AEIS,"Advanced Energy Industries, Inc. Common Stock",NASDAQ
@@ -155,6 +156,7 @@ AGPU,Axe Compute Inc. Common Stock,NASDAQ
 AGRO,ADECOAGRO S.A.,NYSE
 AGRZ,Agroz Inc. Class A Ordinary Shares,NASDAQ
 AGX,"Argan, Inc",NYSE
+AGXI,"Ace Green Holdings, Inc. Common Stock",NASDAQ
 AGYS,"Agilysys, Inc. Common Stock (DE)",NASDAQ
 AHCO,AdaptHealth Corp. Common Stock,NASDAQ
 AHG,Akso Health Group ADS,NASDAQ
@@ -750,7 +752,7 @@ BMRA,"Biomerica, Inc. Common Stock",NASDAQ
 BMRC,Bank of Marin Bancorp Common Stock,NASDAQ
 BMRN,BioMarin Pharmaceutical Inc. Common Stock,NASDAQ
 BMY,Bristol-Myers Squibb Co.,NYSE
-BN,Brookfield Corporation,NYSE
+BN,BROOKFIELD CORP LTD CL A LTD VOTING SHS,NYSE
 BNAI,Brand Engagement Network Inc. Common Stock,NASDAQ
 BNC,BNB Standard Corporation Common Stock,NASDAQ
 BNED,"Barnes & Noble Education, Inc",NYSE
@@ -760,7 +762,6 @@ BNKK,"Bonk, Inc. Common Stock",NASDAQ
 BNL,"Broadstone Net Lease, Inc.",NYSE
 BNR,Burning Rock Biotech Limited American Depositary Shares,NASDAQ
 BNS,Bank of Nova Scotia,NYSE
-BNT,Brookfield Wealth Solutions Ltd.,NYSE
 BNTC,Benitec Biopharma Inc. Common Stock,NASDAQ
 BNTX,BioNTech SE American Depositary Share,NASDAQ
 BNY,Bank of New York Mellon Corporation,NYSE
@@ -1641,6 +1642,7 @@ ELMT,The Elmet Group Co. Common Stock,NASDAQ
 ELOG,Eastern International Ltd. Ordinary Shares,NASDAQ
 ELOX,"Eloxx Pharmaceuticals, Inc. Common Stock",NASDAQ
 ELPC,Companhia Paranaense de Energia - COPEL American Depositary Shares (each representing four (4) Common Shares),NYSE
+ELRY,"Elroy Air, Inc. Common Stock",NASDAQ
 ELS,"Equity Lifestyle Properties, Inc.",NYSE
 ELTK,Eltek Ltd. Ordinary Shares,NASDAQ
 ELTX,"Elicio Therapeutics, Inc. Common Stock",NASDAQ
@@ -2607,7 +2609,6 @@ IPST,"IP Strategy Holdings, Inc. Common Stock",NASDAQ
 IPVV,"InterPrivate Investment Partners V, Inc. Class A Ordinary Shares",NASDAQ
 IPWR,Ideal Power Inc. Common Stock,NASDAQ
 IPX,IperionX Limited American Depositary Share,NASDAQ
-IPXG,Inflection Point Acquisition Corp. VII Class A Ordinary Shares,NASDAQ
 IQ,"iQIYI, Inc. American Depositary Shares",NASDAQ
 IQI,INVESCO QUALITY MUNICIPAL SECURITIES,NYSE
 IQMX,IQM Quantum Computers Oyj American Depositary Shares,NASDAQ
@@ -3527,6 +3528,7 @@ NTCL,NETCLASS TECHNOLOGY INC Class A Ordinary Shares,NASDAQ
 NTCT,"NetScout Systems, Inc. Common Stock",NASDAQ
 NTES,"NetEase, Inc. American Depositary Shares",NASDAQ
 NTGR,"NETGEAR, Inc. Common Stock",NASDAQ
+NTH,KENSINGTON CAP ACQUIST CORP VI ORD SHS CL A,NYSE
 NTHI,"NeOnc Technologies Holdings, Inc. Common Stock",NASDAQ
 NTIC,Northern Technologies International Corporation Common Stock,NASDAQ
 NTIP,"Network-1 Technologies, Inc.",AMEX
@@ -3556,7 +3558,7 @@ NVCR,NovoCure Limited Ordinary Shares,NASDAQ
 NVCT,"Nuvectis Pharma, Inc. Common Stock",NASDAQ
 NVDA,NVIDIA Corporation Common Stock,NASDAQ
 NVEC,NVE Corporation Common Stock,NASDAQ
-NVGS,NAVIGATOR HOLDINGS LTD.,NYSE
+NVGS,Navigator Gas plc,NYSE
 NVMI,Nova Ltd. Ordinary Shares,NASDAQ
 NVNO,enVVeno Medical Corporation Common Stock,NASDAQ
 NVO,Novo-Nordisk A/S,NYSE
@@ -4502,7 +4504,6 @@ SLBT,SL Science Holding Limited Ordinary Shares,NASDAQ
 SLDB,Solid Biosciences Inc. Common Stock,NASDAQ
 SLDE,"Slide Insurance Holdings, Inc. Common Stock",NASDAQ
 SLDP,"Solid Power, Inc. Class A Common Stock",NASDAQ
-SLE,"Super League Enterprise, Inc. Common Stock",NASDAQ
 SLF,Sun Life Financial Inc.,NYSE
 SLG,SL Green Realty Corp.,NYSE
 SLGB,Smart Logistics Global Limited Class A Ordinary Shares,NASDAQ
@@ -4705,6 +4706,7 @@ SUMA,SUMA Acquisition Corporation Class A Ordinary Shares,NASDAQ
 SUNB,"Sunbelt Rentals Holdings, Inc.",NYSE
 SUNE,"SUNation Energy, Inc. Common Stock",NASDAQ
 SUNS,"Sunrise Realty Trust, Inc. Common Stock",NASDAQ
+SUPA,"Superplanet, Inc. Common Stock",NASDAQ
 SUPN,"Supernus, Inc. Common Stock",NASDAQ
 SUPV,Grupo Supervielle S.A.,NYSE
 SUPX,SuperX AI Technology Limited Ordinary Shares,NASDAQ
