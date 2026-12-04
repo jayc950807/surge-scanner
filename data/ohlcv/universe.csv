@@ -975,7 +975,6 @@ CCEC,Capital Clean Energy Carriers Corp. Common Share,NASDAQ
 CCEL,Cryo-Cell International Inc.,AMEX
 CCEP,Coca-Cola Europacific Partners plc Ordinary Shares,NASDAQ
 CCG,Cheche Group Inc. Class A Ordinary Shares,NASDAQ
-CCHH,CCH Holdings Ltd Class A Ordinary Shares,NASDAQ
 CCI,Crown Castle Inc.,NYSE
 CCII,Cohen Circle Acquisition Corp. II Class A Ordinary Shares,NASDAQ
 CCJ,Cameco Corporation,NYSE
@@ -1620,7 +1619,7 @@ EGP,EastGroup Properties Inc.,NYSE
 EGY,"Vaalco Energy, Inc.",NYSE
 EH,EHang Holdings Limited ADS,NASDAQ
 EHC,Encompass Health Corporation Common Stock,NYSE
-EHGO,Eshallgo Inc. Class A Ordinary Shares,NASDAQ
+EHGO,Eshallgo International Inc Class A Ordinary Shares,NASDAQ
 EHLD,Euroholdings Ltd. Common Stock,NASDAQ
 EHTH,"eHealth, Inc. Common Stock",NASDAQ
 EIC,Eagle Point Income Company,NYSE
@@ -1837,6 +1836,7 @@ FDMT,"4D Molecular Therapeutics, Inc. Common Stock",NASDAQ
 FDS,Factset Research Systems,NYSE
 FDSB,"Fifth District Bancorp, Inc. Common Stock",NASDAQ
 FDUS,Fidus Investment Corporation Common Stock,NASDAQ
+FDVS,Foodverse Holding Limited Class A Ordinary Shares,NASDAQ
 FDX,FedEx Corporation,NYSE
 FDXF,"FedEx Freight Holding Company, Inc.",NYSE
 FE,FirstEnergy Corp.,NYSE
@@ -2193,7 +2193,6 @@ GPCR,Structure Therapeutics Inc. American Depositary Shares,NASDAQ
 GPGI,"GPGI, Inc.",NYSE
 GPI,"Group 1 Automotive, Inc.",NYSE
 GPK,Graphic Packaging Holding Company,NYSE
-GPMT,Granite Point Mortgage Trust Inc. Common Stock,NYSE
 GPN,"Global Payments, Inc.",NYSE
 GPOR,Gulfport Energy Corporation,NYSE
 GPRE,Green Plains Inc. Common Stock,NASDAQ
@@ -3127,7 +3126,7 @@ MDT,Medtronic plc,NYSE
 MDU,"MDU Resources Group, Inc.",NYSE
 MDWD,MediWound Ltd. Ordinary Shares,NASDAQ
 MDXG,"MiMedx Group, Inc Common Stock",NASDAQ
-MDXH,MDXHEALTH SA Ordinary Shares,NASDAQ
+MDXH,MDxHealth SA Ordinary Shares,NASDAQ
 MEC,"Mayville Engineering Company, Inc.",NYSE
 MED,"Medifast, Inc.",NYSE
 MEDP,"Medpace Holdings, Inc. Common Stock",NASDAQ
@@ -3528,7 +3527,7 @@ NTCL,NETCLASS TECHNOLOGY INC Class A Ordinary Shares,NASDAQ
 NTCT,"NetScout Systems, Inc. Common Stock",NASDAQ
 NTES,"NetEase, Inc. American Depositary Shares",NASDAQ
 NTGR,"NETGEAR, Inc. Common Stock",NASDAQ
-NTH,KENSINGTON CAP ACQUIST CORP VI ORD SHS CL A,NYSE
+NTH,NTH CYCLE HLDGS INC,NYSE
 NTHI,"NeOnc Technologies Holdings, Inc. Common Stock",NASDAQ
 NTIC,Northern Technologies International Corporation Common Stock,NASDAQ
 NTIP,"Network-1 Technologies, Inc.",AMEX
@@ -4478,7 +4477,6 @@ SIND,Sinda Ltd.,NYSE
 SINT,"SiNtx Technologies, Inc. Common Stock",NASDAQ
 SION,"Sionna Therapeutics, Inc. Common Stock",NASDAQ
 SIRI,SiriusXM Holdings Inc. Common Stock,NASDAQ
-SITC,SITE Centers Corp. Common Shares,NYSE
 SITE,"SiteOne Landscape Supply, Inc.",NYSE
 SITM,SiTime Corporation Common Stock,NASDAQ
 SJ,Scienjoy Holding Corporation Class A Ordinary Shares,NASDAQ
