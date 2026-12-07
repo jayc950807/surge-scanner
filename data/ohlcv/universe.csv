@@ -163,7 +163,6 @@ AHG,Akso Health Group ADS,NASDAQ
 AHMA,Ambitions Enterprise Management Co. L.L.C Class A Ordinary Shares,NASDAQ
 AHR,"American Healthcare REIT, Inc.",NYSE
 AHRT,"AH Realty Trust, Inc.",NYSE
-AHT,"Ashford Hospitality Trust, Inc.",NYSE
 AI,"C3.ai, Inc.",NYSE
 AIAI,AIAI Holdings Corporation Class A Common Stock,NASDAQ
 AIB,AIB Data Centers Inc.,AMEX
@@ -1996,7 +1995,6 @@ FTF,Franklin Limited Duration Income Trust Common Shrs. of Beneficial Interest,A
 FTFT,Future FinTech Group Inc. Common Stock,NASDAQ
 FTH,"Faeth Therapeutics, Inc. Common Stock",NASDAQ
 FTHA,Forefront Tech Holdings Acquisition Corp Class A Ordinary Shares,NASDAQ
-FTHM,Fathom Holdings Inc. Common Stock,NASDAQ
 FTI,TechnipFMC plc Ordinary Share,NYSE
 FTK,"Flotek Industries, Inc.",NYSE
 FTLF,"FitLife Brands, Inc. Common Stock",NASDAQ
@@ -3340,7 +3338,7 @@ MXCT,"MaxCyte, Inc. Common Stock",NASDAQ
 MXL,"MaxLinear, Inc. Common Stock",NASDAQ
 MYE,"Myers Industries, Inc.",NYSE
 MYGN,"Myriad Genetics, Inc. Common Stock",NASDAQ
-MYND,"Mynd.ai, Inc. American Depositary Shares, each representing ten (10) Class A Ordinary Shares",AMEX
+MYND,"Mynd.ai, Inc. American Depositary Shares, each representing seventy-five (75) Class A Ordinary Shares",AMEX
 MYO,Myomo Inc.,AMEX
 MYPS,"PLAYSTUDIOS, Inc. Class A Common Stock",NASDAQ
 MYRG,"MYR Group, Inc. Common Stock",NASDAQ
@@ -3460,7 +3458,6 @@ NMAD,"Nomad Power Solutions, Inc. Common Stock",NASDAQ
 NMAX,"Newsmax, Inc.",NYSE
 NMFC,New Mountain Finance Corporation Common Stock,NASDAQ
 NMG,Nouveau Monde Graphite Inc.,NYSE
-NMI,Nuveen Municipal Income,NYSE
 NMIH,NMI Holdings Inc. Common Stock,NASDAQ
 NMM,Navios Maritime Partners L.P.,NYSE
 NMP,NMP Acquisition Corp. Class A Ordinary Shares,NASDAQ
@@ -3702,7 +3699,7 @@ OPHI,OptiPhi Computing Ltd. Ordinary Shares,NASDAQ
 OPI,Office Properties Income Trust Common shares of beneficial interest,NASDAQ
 OPK,"OPKO Health, Inc. Common Stock",NASDAQ
 OPLN,"OPENLANE, Inc",NYSE
-OPRA,Opera Limited American Depositary Shares,NASDAQ
+OPRA,Opera Limited Ordinary Shares,NASDAQ
 OPRT,Oportun Financial Corporation Common Stock,NASDAQ
 OPRX,OptimizeRx Corporation Common Stock,NASDAQ
 OPTH,Optimi Health Corp. Common Shares,NASDAQ
@@ -4528,6 +4525,7 @@ SMBC,"Southern Missouri Bancorp, Inc. Common Stock",NASDAQ
 SMBK,"SmartFinancial, Inc.",NYSE
 SMC,Summit Midstream Corporation,NYSE
 SMCI,"Super Micro Computer, Inc. Common Stock",NASDAQ
+SMDS,"DS Smith plc American Depositary Shares, each representing five (5) ordinary shares",NYSE
 SMFG,"Sumitomo Mitsui Financial Group, Inc American Depositary Shares (each representing 1.2 shares of Common Stock)",NYSE
 SMG,The Scotts Miracle-Gro Company,NYSE
 SMHI,SEACOR Marine Holdings Inc. Common Stock,NYSE
@@ -4825,7 +4823,6 @@ TGB,Trekor Metals Limited,AMEX
 TGE,The Generation Essentials Group,NYSE
 TGEN,Tecogen Inc.,AMEX
 TGHL,The GrowHub Limited Class A Ordinary Shares,NASDAQ
-TGL,Treasure Global Inc. Common Stock,NASDAQ
 TGLS,Tecnoglass Holdings Inc.,NYSE
 TGS,Transportadora de Gas del Sur S.A. ADS,NYSE
 TGT,Target Corporation,NYSE
@@ -4963,6 +4960,7 @@ TSAT,Telesat Corporation Class A Common Shares and Class B Variable Voting Share
 TSBK,"Timberland Bancorp, Inc. Common Stock",NASDAQ
 TSCO,Tractor Supply Company Common Stock,NASDAQ
 TSEM,Tower Semiconductor Ltd. Ordinary Shares,NASDAQ
+TSGB,Treasure Global Inc. Common Stock,NASDAQ
 TSHA,"Taysha Gene Therapies, Inc. Common Stock",NASDAQ
 TSLA,"Tesla, Inc. Common Stock",NASDAQ
 TSLX,"Sixth Street Specialty Lending, Inc.",NYSE
