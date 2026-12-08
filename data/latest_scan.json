@@ -1,12 +1,12 @@
 {
-  "scan_date": "2026-12-07",
-  "scan_time": "2026-12-08 06:22:03 KST",
-  "strategy_1_count": 1,
+  "scan_date": "2026-12-08",
+  "scan_time": "2026-12-09 05:46:19 KST",
+  "strategy_1_count": 0,
   "strategy_3_count": 3,
-  "preclose_count": 2,
-  "total_count": 4,
+  "preclose_count": 3,
+  "total_count": 3,
   "dq_warnings": 0,
   "version": "v6",
   "data_source": "alpaca",
-  "mode": "afterclose"
+  "mode": "preclose"
 }
