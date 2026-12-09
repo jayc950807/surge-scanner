@@ -1,0 +1,2 @@
+strategy,ticker,date,scan_time,scan_type,price_1530,price,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,tp_price,sl_price
+3,LNZA,2026-12-09,05:46 KST,preclose,1.67,1.67,15.0,38.4,4,0.3,-19.3,-31.3,68102,1.75,1.34
