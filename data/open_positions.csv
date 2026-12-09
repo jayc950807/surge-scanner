@@ -1,8 +1,6 @@
 strategy,ticker,signal_date,signal_price,entry_date,entry_price,tp_price,sl_price,tp_pct,max_hold,status,current_price,max_price,max_price_date,min_price,min_price_date,change_pct,achievement_pct,days_held,last_updated,overnight_pct,method,judge,scan_type
-3,IPXG,2026-12-01,7.22,2026-12-01,7.22,7.58,5.78,0.05,2,OPEN,6.7,7.55,2026-12-02,6.42,2026-12-02,-7.2,93.1,1,2026-12-08,-3.08,v6_close_entry,minute,preclose
-3,BKV,2026-12-07,11.44,2026-12-07,11.44,12.01,9.15,0.05,2,OPEN,11.44,11.44,2026-12-07,11.44,2026-12-07,,,0,2026-12-08,,v6_close_entry,,preclose
-3,SDOT,2026-12-07,1.92,2026-12-07,1.92,2.02,1.54,0.05,2,OPEN,1.92,1.92,2026-12-07,1.92,2026-12-07,,,0,2026-12-08,,v6_close_entry,,preclose
-3,ANNX,2026-12-08,2.4,,,2.52,1.92,0.05,2,PENDING,,,,,,,,0,2026-12-08,,,,preclose
-3,CAN,2026-12-08,1.22,,,1.28,0.98,0.05,2,PENDING,,,,,,,,0,2026-12-08,,,,preclose
-3,IMUX,2026-12-08,1.17,,,1.23,0.94,0.05,2,PENDING,,,,,,,,0,2026-12-08,,,,preclose
+3,IPXG,2026-12-01,7.22,2026-12-01,7.22,7.58,5.78,0.05,2,OPEN,6.7,7.55,2026-12-02,6.42,2026-12-02,-7.2,93.1,1,2026-12-09,-3.08,v6_close_entry,minute,preclose
+3,ANNX,2026-12-08,2.36,2026-12-08,2.36,2.48,1.89,0.05,2,OPEN,2.36,2.36,2026-12-08,2.36,2026-12-08,,,0,2026-12-09,,v6_close_entry,,preclose
+3,CAN,2026-12-08,1.2,2026-12-08,1.2,1.26,0.96,0.05,2,OPEN,1.2,1.2,2026-12-08,1.2,2026-12-08,,,0,2026-12-09,,v6_close_entry,,preclose
+3,IMUX,2026-12-08,1.08,2026-12-08,1.08,1.13,0.86,0.05,2,OPEN,1.08,1.08,2026-12-08,1.08,2026-12-08,,,0,2026-12-09,,v6_close_entry,,preclose
 3,LNZA,2026-12-09,1.67,,,1.75,1.34,0.05,2,PENDING,,,,,,,,0,2026-12-09,,,,preclose
