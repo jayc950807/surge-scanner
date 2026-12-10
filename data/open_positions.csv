@@ -4,3 +4,4 @@ strategy,ticker,signal_date,signal_price,entry_date,entry_price,tp_price,sl_pric
 3,CAN,2026-12-08,1.2,2026-12-08,1.2,1.26,0.96,0.05,2,OPEN,1.2,1.2,2026-12-08,1.2,2026-12-08,,,0,2026-12-09,,v6_close_entry,,preclose
 3,IMUX,2026-12-08,1.08,2026-12-08,1.08,1.13,0.86,0.05,2,OPEN,1.08,1.08,2026-12-08,1.08,2026-12-08,,,0,2026-12-09,,v6_close_entry,,preclose
 3,LNZA,2026-12-09,1.67,,,1.75,1.34,0.05,2,PENDING,,,,,,,,0,2026-12-09,,,,preclose
+3,LOVE,2026-12-10,5.92,,,6.22,4.74,0.05,2,PENDING,,,,,,,,0,2026-12-10,,,,preclose
