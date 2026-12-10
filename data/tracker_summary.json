@@ -1,12 +1,12 @@
 {
-  "last_tracked": "2026-12-09 21:22:06",
-  "open_count": 4,
+  "last_tracked": "2026-12-10 21:22:22",
+  "open_count": 2,
   "pending_count": 1,
-  "closed_count": 384,
-  "win_count": 272,
-  "loss_count": 89,
+  "closed_count": 387,
+  "win_count": 274,
+  "loss_count": 90,
   "expired_count": 23,
-  "fail_count": 112,
+  "fail_count": 113,
   "live_stats": {
     "1": {
       "n": 114,
@@ -17,11 +17,11 @@
       "cost_pct": 1.0
     },
     "3": {
-      "n": 270,
-      "win_rate": 69.3,
-      "mean_pct": 1.42,
+      "n": 273,
+      "win_rate": 69.2,
+      "mean_pct": 1.36,
       "median_pct": 4.0,
-      "overnight_mean_pct": 1.73,
+      "overnight_mean_pct": 1.69,
       "cost_pct": 1.0
     }
   }
