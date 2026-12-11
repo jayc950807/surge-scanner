@@ -1,0 +1,26 @@
+name: Bot Ext (본장 밖 +20% 매도 주문)
+# 장후(16:08 ET) · 한국 낮 주간거래(10:03 KST) · 장전(04:02 ET) 에 스케줄러가 깨운다.
+# 보유 종목마다 "산 가격 +20%" 지정가 매도를 걸어 두고 끝난다. 2026-12-12 사용자 결정.
+on:
+  workflow_dispatch:
+concurrency:
+  group: bot-ext
+  cancel-in-progress: false
+jobs:
+  ext:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+      KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+      KIS_ACCOUNT: ${{ secrets.KIS_ACCOUNT }}
+      KIS_ENV: ${{ vars.KIS_ENV || 'real' }}
+      BOT_MODE: ${{ vars.BOT_MODE || 'dry' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: python core/bot.py ext

@@ -40,6 +40,8 @@ from kis import KIS, KISError, round_px, EXCG_ORDER
 
 TP, SL, MAX_HOLD = 0.05, -0.20, 2  # 손절 −20%: 2026-11-14 사용자 결정 (−10%는 반등 전 바닥에서 파는 경우가 많았음)
 LOC_CAP = 0.03
+EXT_TP = 0.20         # 본장 밖(장후·한국 낮 주간거래·장전)에서 산 가격 +20% 에 닿으면 매도 — 2026-12-12 사용자 결정
+                      # (과거 신호 160건 1분봉: 한 건당 평균 +0.5% → +1.6%, 17건 발동. 일찍 팔아 놓치는 갭 대박 5건 포함한 값)
 POLL_MIN = 1          # 손절 확인 간격(분). 2026-11-04 5→1 (1분봉 시뮬레이션: 194만→203만, −15% 넘는 손절 6→3건)
 
 
@@ -357,6 +359,15 @@ class Broker:
         log(f'  ✓ {why}: {sym} {"매수" if side == "buy" else "매도"} {tag} 주문 접수', f'  ✓ {why}: {sym} {side} {tag} {qty}주 @ {px} (#{odno})')
         return odno
 
+    def order_day(self, side, sym, ex, qty, px, why):
+        """한국 낮 주간거래 지정가 주문"""
+        if not self.live:
+            log(f'  [연습] {why}: {sym} 매도 지정가(주간)', f'  [연습] {why}: {sym} {side} 주간 {qty}주 @ {px}')
+            return 'DRY'
+        odno = self.k.daytime_order(side, sym, ex, qty, px)
+        log(f'  ✓ {why}: {sym} 매도 지정가(주간) 주문 접수', f'  ✓ {why}: {sym} {side} 주간 {qty}주 @ {px} (#{odno})')
+        return odno
+
     def cancel_sells(self, sym, orders=None):
         for o in (orders if orders is not None else self.open_orders()):
             if o['symbol'] == sym and o['side'] == 'sell':
@@ -524,6 +535,67 @@ def place_take_profits(b):
     return hold
 
 
+KST = timezone(timedelta(hours=9))
+
+
+def ext_session(now=None):
+    """지금이 본장 밖 어느 시간대인지: 'after'(장후 16:00~16:55 ET) · 'day'(주간거래, 한국 10:00~16:50) · 'pre'(장전 04:00~09:20 ET) · None.
+    한국투자 안내 기준: 주간 10:00~18:00(서머타임 ~17:00), 프리 18:00~23:30, 애프터 06:00~07:00(연장 신청 안 한 기본값)."""
+    n = now or now_et(); t = n.hour * 60 + n.minute
+    if n.weekday() < 5 and is_us_trading_day(n.date()):
+        if 16 * 60 <= t < 16 * 60 + 55: return 'after'
+        if 4 * 60 <= t < 9 * 60 + 20: return 'pre'
+    k = n.astimezone(KST); tk = k.hour * 60 + k.minute
+    if k.weekday() < 5 and is_us_trading_day(k.date()) and 10 * 60 <= tk < 16 * 60 + 50:   # 그날 밤 미국장이 열리는 날만
+        return 'day'
+    return None
+
+
+def ext_target(avg):
+    return round_px(avg * (1 + EXT_TP) - 1e-9, up=True)
+
+
+def run_ext(b, now=None):
+    """본장 밖 시간에 보유 종목마다 '산 가격 +20%' 지정가 매도를 걸어 둔다. 그 가격 위로 거래되면 팔린다.
+    주문은 시간대가 끝나면 증권사가 지움(주간·장후). 장전 주문은 본장으로 넘어가므로 감시 작업이 09:30 에 지우고 +5% 익절로 바꾼다."""
+    ses = ext_session(now); gh = os.environ.get('GITHUB_ACTIONS')
+    if not ses:
+        log('  지금은 본장 밖 거래 시간이 아님 → 종료'); return
+    name = {'after': '장후', 'day': '주간거래', 'pre': '장전'}[ses]
+    tries = 3 if ses == 'after' else 1        # 장후: 방금 마감에 산 종목이 잔고에 잡힐 때까지 조금 기다림
+    done = set()
+    for a in range(tries):
+        hold = b.holdings(); has_sell = {o['symbol'] for o in b.open_orders() if o['side'] == 'sell'}
+        todo = [h for h in hold if h['symbol'] not in done and h['symbol'] not in has_sell and h['avg'] > 0]
+        for h in todo:
+            if h['sellable'] <= 0:
+                continue
+            tgt = ext_target(h['avg']); why = f'{name} +{EXT_TP * 100:.0f}% 매도'
+            try:
+                if ses == 'day': b.order_day('sell', h['symbol'], h['excg'], h['sellable'], tgt, why)
+                else: b.order('sell', h['symbol'], h['excg'], h['sellable'], tgt, '00', why)
+                done.add(h['symbol'])
+                if gh: print(f'::notice title=ext-sell::{h["symbol"]} {why} 주문 접수')
+            except KISError as e:
+                msg = f'  {h["symbol"]} {why} 주문 실패: {str(e)[:80]}'; log(msg)
+                if gh: print(f'::warning title=ext-sell::{msg.strip()}')
+        if a + 1 < tries and b.live:
+            time.sleep(300)
+    log(f'  {name}: +{EXT_TP * 100:.0f}% 매도 {len(done)}건 걸어 둠')
+
+
+def cancel_ext_sells(b):
+    """장전에 걸어 둔 +20% 매도가 본장에 남아 있으면 지운다 — 남아 있으면 +5% 익절 주문을 못 건다."""
+    hold = {h['symbol']: h for h in b.holdings()}; orders = b.open_orders(); n = 0
+    for o in orders:
+        h = hold.get(o['symbol'])
+        if o['side'] == 'sell' and h and h['avg'] > 0 and abs(o['price'] - ext_target(h['avg'])) < 0.0051:   # 정확히 +20% 가격인 주문만(갭 상승 때 거는 '현재가 근처 매도'는 건드리지 않음)
+            b.cancel_sells(o['symbol'], [o]); n += 1
+    if n and b.live:
+        time.sleep(2)
+    return n
+
+
 def check_stops(b):
     """−20% 이하면 걸어 둔 매도 취소 → 현재가 −3% 지정가, 20초 뒤 남아 있으면 −7%"""
     hold = b.holdings()
@@ -600,6 +672,10 @@ def run_monitor(b, max_minutes=350):
     open_t = n0.replace(hour=9, minute=30, second=30, microsecond=0)
     sleep_until(open_t)
     log(f'  감시 시작 ET {now_et():%H:%M}')
+    try:
+        cancel_ext_sells(b)
+    except KISError as e:
+        print('  장전 매도 정리 실패:', str(e)[:80])
     place_take_profits(b)
     prev = _held_set(b); last_rec = time.time()
     nxt = max(now_et(), n0.replace(hour=9, minute=31, second=5, microsecond=0))
@@ -608,6 +684,8 @@ def run_monitor(b, max_minutes=350):
         if now_et() >= end:
             log('  15:40 ET — 감시 끝 (만기 매도는 마감 전 작업이 처리)'); return
         try:
+            if now_et() < open_t + timedelta(minutes=5):
+                cancel_ext_sells(b)    # 09:30 에 못 지웠으면(취소 실패 등) 처음 5분 동안 다시 시도
             check_stops(b)
             place_take_profits(b)      # 빠진 익절 주문(거부·실패·갭 상승) 다시 걸기 — 이미 걸려 있으면 건너뜀
         except KISError as e:
@@ -688,7 +766,7 @@ def run_check(b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['preclose', 'monitor', 'status', 'check', 'record'])
+    ap.add_argument('cmd', choices=['preclose', 'monitor', 'status', 'check', 'record', 'ext'])
     a = ap.parse_args()
     print(f'봇 {a.cmd} · 모드 {MODE}{" · 새 매수 중지" if PAUSE else ""} · ET {now_et():%Y-%m-%d %H:%M}')
     if MODE == 'off':
@@ -697,7 +775,7 @@ def main():
     if not b.has_keys:
         print('  KIS 키 없음 → 계좌 조회 없이 연습만')
     try:
-        {'preclose': run_preclose, 'monitor': run_monitor, 'status': run_status, 'check': run_check, 'record': run_record}[a.cmd](b)
+        {'preclose': run_preclose, 'monitor': run_monitor, 'status': run_status, 'check': run_check, 'record': run_record, 'ext': run_ext}[a.cmd](b)
     finally:
         flush_notes(a.cmd)
 

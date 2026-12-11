@@ -5,6 +5,7 @@ name: Scheduler (정확한 시각에 깨우기)
 #   09:27 ET  bot_monitor.yml   (장중 익절·손절)
 #   15:43 ET  preclose_scan.yml (15:46 마감 전 스캔 + 봇 매수/만기 매도)
 #   16:21 ET  scan.yml          (마감 뒤 스캔·추적)
+#   16:08 ET · 04:02 ET · 한국 10:03  bot_ext.yml (본장 밖 +20% 매도 주문)
 on:
   workflow_dispatch:
     inputs:
@@ -46,6 +47,14 @@ jobs:
               ('preclose', (15, 43), (15, 47), 'preclose_scan.yml'),
               ('afterclose', (16, 21), (23, 59), 'scan.yml'),
           ]
+          # 본장 밖 +20% 매도 주문 걸기 (bot_ext.yml). 지금이 맞는 시간대인지·휴장인지는 봇이 스스로 확인한다.
+          #   장후 16:08 ET / 장전 04:02 ET (월~금 ET) · 주간거래 한국 10:03 (월~금 한국 시각 = 일~목 저녁 ET)
+          KST = ZoneInfo('Asia/Seoul')
+          EXT_JOBS = [  # (이름, 시간대, 띄울 시각, 늦어도 이 시각까지)
+              ('ext_after', NY, (16, 8), (16, 35)),
+              ('ext_pre', NY, (4, 2), (9, 0)),
+              ('ext_day', KST, (10, 3), (16, 30)),
+          ]
           def dispatch(wf, inputs=None):
               body = {'ref': 'main'}
               if inputs: body['inputs'] = inputs
@@ -79,7 +88,15 @@ jobs:
           print('시작 ET', dt.datetime.now(NY).strftime('%Y-%m-%d %H:%M'), '| 이미 띄운 것', sorted(done))
           while time.time() - start < float(os.environ.get('MINUTES') or 350) * 60:
               now = dt.datetime.now(NY); day = now.strftime('%Y-%m-%d')
-              done = {x for x in done if x.startswith(day)}
+              kday = dt.datetime.now(KST).strftime('%Y-%m-%d')
+              done = {x for x in done if x.startswith(day) or x.startswith(kday)}
+              for name, tz, (h, m), (lh, lm) in EXT_JOBS:
+                  n2 = dt.datetime.now(tz); key = f'{n2:%Y-%m-%d}:{name}'
+                  if key in done or n2.weekday() >= 5: continue
+                  if n2.replace(hour=h, minute=m, second=0, microsecond=0) <= n2 <= n2.replace(hour=lh, minute=lm, second=0, microsecond=0):
+                      ok = dispatch('bot_ext.yml'); print(f'  ET {now:%H:%M:%S} {name} → bot_ext.yml: {"띄움" if ok else "실패"}')
+                      print(f'::notice title=scheduler::{key} {"OK" if ok else "FAIL"}')
+                      done.add(key)
               if trading_day(now.date()):
                   for name, (h, m), (lh, lm), wf in JOBS:
                       key = f'{day}:{name}'

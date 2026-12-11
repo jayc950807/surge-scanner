@@ -210,6 +210,15 @@ class KIS:
                           'SLL_TYPE': '00' if side == 'sell' else '', 'ORD_SVR_DVSN_CD': '0', 'ORD_DVSN': ord_dvsn})
         return (j.get('output') or {}).get('ODNO', '')
 
+    def daytime_order(self, side, symbol, excg, qty, price):
+        """미국 주간거래(한국 낮) 지정가 주문 — 일반 주문과 주소·TR 이 다름(v1_해외주식-026). 실전만, 지정가만."""
+        if self.env == 'demo':
+            raise KISError('모의투자는 주간거래 불가')
+        j, _ = self._req('POST', '/uapi/overseas-stock/v1/trading/daytime-order', 'TTTS6036U' if side == 'buy' else 'TTTS6037U',
+                         {'CANO': self.cano, 'ACNT_PRDT_CD': self.prod, 'OVRS_EXCG_CD': excg, 'PDNO': symbol, 'ORD_QTY': str(int(qty)),
+                          'OVRS_ORD_UNPR': f'{price:.4f}', 'CTAC_TLNO': '', 'MGCO_APTM_ODNO': '', 'ORD_SVR_DVSN_CD': '0', 'ORD_DVSN': '00'})
+        return (j.get('output') or {}).get('ODNO', '')
+
     def cancel(self, odno, symbol, excg, qty):
         self._req('POST', '/uapi/overseas-stock/v1/trading/order-rvsecncl', 'TTTT1004U',
                   {'CANO': self.cano, 'ACNT_PRDT_CD': self.prod, 'OVRS_EXCG_CD': excg, 'PDNO': symbol, 'ORGN_ODNO': odno,
