@@ -1,6 +1,5 @@
 strategy,ticker,signal_date,signal_price,entry_date,entry_price,tp_price,sl_price,tp_pct,max_hold,status,current_price,max_price,max_price_date,min_price,min_price_date,change_pct,achievement_pct,days_held,last_updated,overnight_pct,method,judge,scan_type
-3,IPXG,2026-12-01,7.22,2026-12-01,7.22,7.58,5.78,0.05,2,OPEN,6.7,7.55,2026-12-02,6.42,2026-12-02,-7.2,93.1,1,2026-12-10,-3.08,v6_close_entry,minute,preclose
-3,LNZA,2026-12-09,1.65,2026-12-09,1.65,1.73,1.32,0.05,2,OPEN,1.65,1.65,2026-12-09,1.65,2026-12-09,,,0,2026-12-10,,v6_close_entry,,preclose
-3,LOVE,2026-12-10,5.92,,,6.22,4.74,0.05,2,PENDING,,,,,,,,0,2026-12-10,,,,preclose
+3,IPXG,2026-12-01,7.22,2026-12-01,7.22,7.58,5.78,0.05,2,OPEN,6.7,7.55,2026-12-02,6.42,2026-12-02,-7.2,93.1,1,2026-12-11,-3.08,v6_close_entry,minute,preclose
+3,LOVE,2026-12-10,5.83,2026-12-10,5.83,6.12,4.66,0.05,2,OPEN,5.83,5.83,2026-12-10,5.83,2026-12-10,,,0,2026-12-11,,v6_close_entry,,preclose
 1,SDOT,2026-12-11,1.2,,,1.26,0.96,0.05,2,PENDING,,,,,,,,0,2026-12-11,,,,preclose
 3,SDOT,2026-12-11,1.2,,,1.26,0.96,0.05,2,PENDING,,,,,,,,0,2026-12-11,,,,preclose
