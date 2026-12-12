@@ -326,8 +326,14 @@ elif view == '현황':
                 AC['equity_usd'] = _num(AC['equity_usd']); AC = AC.sort_values('date')
                 d0 = AC['date'].iloc[0]
                 start_eq = AC['equity_usd'].iloc[0] - done[done['sell_date'] <= d0]['pnl_usd'].sum() - (hold_l['pnl_usd'].sum() if False else 0)
+                base_eq = start_eq                       # 처음 넣은 돈
+                DEP = _csv('data/live_deposits.csv')     # 나중에 더 넣은 돈(date, usd) — 원금에 더해서 수익처럼 보이지 않게
+                if not DEP.empty:
+                    DEP['usd'] = _num(DEP['usd']); DEP = DEP.dropna(subset=['usd'])
+                    start_eq = base_eq + DEP[DEP['date'] <= AC['date'].iloc[-1]]['usd'].sum()
                 now_eq = AC['equity_usd'].iloc[-1]
-                cv = pd.concat([pd.DataFrame({'date': [min(L['order_date'])], 'equity_usd': [start_eq]}), AC[['date', 'equity_usd']]], ignore_index=True)
+                cv = pd.concat([pd.DataFrame({'date': [min(L['order_date'])], 'equity_usd': [base_eq]}), AC[['date', 'equity_usd']]], ignore_index=True)
+                cv['principal'] = [base_eq + (DEP[DEP['date'] <= d_]['usd'].sum() if not DEP.empty else 0.0) for d_ in cv['date']]   # 그날까지 넣은 원금
                 cv['date'] = pd.to_datetime(cv['date'])
             else:
                 start_eq = now_eq = np.nan; cv = pd.DataFrame()
@@ -371,15 +377,15 @@ elif view == '현황':
             # ── 계좌 그래프 (시뮬레이션 그래프와 같은 모양, 실제 계좌 금액) ──
             if not cv.empty and len(cv) >= 2:
                 g = cv.copy(); g['won'] = g['equity_usd'] * (fx_now if not np.isnan(fx_now) else np.nan)
-                g['chg'] = (g['equity_usd'] / start_eq - 1) * 100
+                g['chg'] = (g['equity_usd'] / g['principal'] - 1) * 100
                 st.markdown(f'<div style="font-size:12px;color:{C["muted"]};margin-top:12px">내 계좌 금액 ($)</div>', unsafe_allow_html=True)
                 base = alt.Chart(g).encode(x=alt.X('date:T', title=None, axis=alt.Axis(format='%m/%d', labelColor=C['sub'], gridColor=C['line'], domainColor=C['line'], labelFontSize=10)))
                 line = base.mark_line(color=C['blue'], strokeWidth=2).encode(y=alt.Y('equity_usd:Q', title=None, scale=alt.Scale(zero=False), axis=alt.Axis(format='$,.0f', labelColor=C['sub'], gridColor=C['line'], domainColor=C['line'], labelFontSize=10)))
-                rule = alt.Chart(pd.DataFrame({'y': [start_eq]})).mark_rule(color=C['muted'], strokeDash=[4, 4]).encode(y='y:Q')
+                rule = base.mark_line(color=C['muted'], strokeDash=[4, 4], strokeWidth=1, interpolate='step-after').encode(y='principal:Q')   # 원금(더 넣으면 계단처럼 올라감)
                 hover = alt.selection_point(fields=['date'], nearest=True, on='mouseover', empty=False)
                 pts = base.mark_circle(size=60, color=C['blue']).encode(y='equity_usd:Q', opacity=alt.condition(hover, alt.value(1), alt.value(0)),
                                                                         tooltip=[alt.Tooltip('date:T', title='날짜', format='%Y-%m-%d'), alt.Tooltip('equity_usd:Q', title='계좌 $', format=',.2f'),
-                                                                                 alt.Tooltip('won:Q', title='원화', format=',.0f'), alt.Tooltip('chg:Q', title='원금 대비 %', format='+.1f')]).add_params(hover)
+                                                                                 alt.Tooltip('won:Q', title='원화', format=',.0f'), alt.Tooltip('principal:Q', title='원금 $', format=',.2f'), alt.Tooltip('chg:Q', title='원금 대비 %', format='+.1f')]).add_params(hover)
                 st.altair_chart((rule + line + pts).properties(height=200, background=C['surface']).configure_view(stroke=None), use_container_width=True)
                 st.markdown(f'<div style="font-size:10px;color:{C["muted"]};margin:-6px 0 10px">점선 = 원금 ${start_eq:,.2f}</div>', unsafe_allow_html=True)
             # ── 투자 중인 종목 ──
