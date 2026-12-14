@@ -293,15 +293,21 @@ class TestExtHours:
         assert k.orders == []
 
     def test_open_cancels_ext_then_places_tp(self, live):
-        k = FakeKIS(hold=[dict(self.H[0], sellable=0)], prices={'AAA': 2.02})
-        k.open = [{'odno': '7', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': 2.30, 'excg': 'NASD'}]
-        b = bot.Broker(k)
-        assert bot.cancel_ext_sells(b) == 1 and k.cancels == ['7']
-        k.open = []; k.hold[0]['sellable'] = 10
-        bot.place_take_profits(b)
-        assert k.orders == [('sell', 'AAA', 10, 2.10, '00')]
+        for px in (2.30, 2.40):      # 지금 기준(+15%) 주문도, 기준을 바꾸기 전에 걸린 +20% 주문도 지워야 함 (2026-12-14 SDOT)
+            k = FakeKIS(hold=[dict(self.H[0], sellable=0)], prices={'AAA': 2.02})
+            k.open = [{'odno': '7', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': px, 'excg': 'NASD'}]
+            b = bot.Broker(k)
+            assert bot.cancel_ext_sells(b) == {'7'} and k.cancels == ['7']
+            k.open = []; k.hold[0]['sellable'] = 10
+            bot.place_take_profits(b)
+            assert k.orders == [('sell', 'AAA', 10, 2.10, '00')]
 
     def test_open_keeps_normal_tp_order(self, live):
         k = FakeKIS(hold=[dict(self.H[0], sellable=0)])
         k.open = [{'odno': '7', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': 2.10, 'excg': 'NASD'}]
-        assert bot.cancel_ext_sells(bot.Broker(k)) == 0 and k.cancels == []
+        assert bot.cancel_ext_sells(bot.Broker(k)) == set() and k.cancels == []
+
+    def test_retry_only_touches_orders_seen_at_open(self, live):
+        k = FakeKIS(hold=[dict(self.H[0], sellable=0)])
+        k.open = [{'odno': '9', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': 2.60, 'excg': 'NASD'}]   # 봇이 갭 상승 때 새로 건 높은 매도
+        assert bot.cancel_ext_sells(bot.Broker(k), {'7'}) == set() and k.cancels == []
