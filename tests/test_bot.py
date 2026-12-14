@@ -275,17 +275,17 @@ class TestExtHours:
         assert bot.ext_session(datetime(2026, 12, 14, 12, 0, tzinfo=E)) is None          # 본장
         assert bot.ext_session(datetime(2026, 12, 24, 20, 5, tzinfo=E)) is None          # 한국 12/25 = 미국 휴장
 
-    def test_after_and_pre_place_plus20_limit(self, live):
+    def test_after_and_pre_place_ext_limit(self, live):
         for t in (datetime(2026, 12, 11, 16, 10, tzinfo=self.EST), datetime(2026, 12, 14, 4, 5, tzinfo=self.EST)):
             k = FakeKIS(hold=self.H)
             bot.run_ext(bot.Broker(k), t)
-            assert k.orders == [('sell', 'AAA', 10, 2.40, '00')]          # 팔 수 없는 BBB 는 건너뜀, 같은 종목 두 번 안 검
+            assert k.orders == [('sell', 'AAA', 10, 2.30, '00')]          # 팔 수 없는 BBB 는 건너뜀, 같은 종목 두 번 안 검
 
     def test_day_session_uses_daytime_api_and_skips_pending(self, live):
         k = FakeKIS(hold=self.H); k.hold[1]['sellable'] = 5
-        k.open = [{'odno': '9', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': 2.4, 'excg': 'NASD'}]
+        k.open = [{'odno': '9', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': 2.3, 'excg': 'NASD'}]
         bot.run_ext(bot.Broker(k), datetime(2026, 12, 13, 20, 5, tzinfo=self.EST))
-        assert k.orders == [('sell', 'BBB', 5, 4.80, 'DAY')]
+        assert k.orders == [('sell', 'BBB', 5, 4.60, 'DAY')]
 
     def test_not_in_session_does_nothing(self, live):
         k = FakeKIS(hold=self.H)
@@ -294,7 +294,7 @@ class TestExtHours:
 
     def test_open_cancels_ext_then_places_tp(self, live):
         k = FakeKIS(hold=[dict(self.H[0], sellable=0)], prices={'AAA': 2.02})
-        k.open = [{'odno': '7', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': 2.40, 'excg': 'NASD'}]
+        k.open = [{'odno': '7', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': 2.30, 'excg': 'NASD'}]
         b = bot.Broker(k)
         assert bot.cancel_ext_sells(b) == 1 and k.cancels == ['7']
         k.open = []; k.hold[0]['sellable'] = 10

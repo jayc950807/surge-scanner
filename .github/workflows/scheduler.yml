@@ -5,7 +5,7 @@ name: Scheduler (정확한 시각에 깨우기)
 #   09:27 ET  bot_monitor.yml   (장중 익절·손절)
 #   15:43 ET  preclose_scan.yml (15:46 마감 전 스캔 + 봇 매수/만기 매도)
 #   16:21 ET  scan.yml          (마감 뒤 스캔·추적)
-#   16:08 ET · 04:02 ET · 한국 10:03  bot_ext.yml (본장 밖 +20% 매도 주문)
+#   16:08 ET · 04:02 ET · 한국 10:03  bot_ext.yml (본장 밖 +15% 매도 주문)
 on:
   workflow_dispatch:
     inputs:
@@ -47,7 +47,7 @@ jobs:
               ('preclose', (15, 43), (15, 47), 'preclose_scan.yml'),
               ('afterclose', (16, 21), (23, 59), 'scan.yml'),
           ]
-          # 본장 밖 +20% 매도 주문 걸기 (bot_ext.yml). 지금이 맞는 시간대인지·휴장인지는 봇이 스스로 확인한다.
+          # 본장 밖 +15% 매도 주문 걸기 (bot_ext.yml). 지금이 맞는 시간대인지·휴장인지는 봇이 스스로 확인한다.
           #   장후 16:08 ET / 장전 04:02 ET (월~금 ET) · 주간거래 한국 10:03 (월~금 한국 시각 = 일~목 저녁 ET)
           KST = ZoneInfo('Asia/Seoul')
           EXT_JOBS = [  # (이름, 시간대, 띄울 시각, 늦어도 이 시각까지)
