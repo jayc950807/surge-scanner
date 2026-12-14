@@ -741,8 +741,9 @@ def run_check(b):
         for h in k.balance():
             px = k.price(h['symbol'], h['excg']) or h['price']
             pct = f'{(px / h["avg"] - 1) * 100:+.1f}%' if h['avg'] and px else '?'
-            sells = sum(1 for o in oo if o['symbol'] == h['symbol'] and o['side'] == 'sell')
-            out.append(f'{h["symbol"]} 평균 대비 {pct} · 팔 수 있음 {"예" if h["sellable"] > 0 else "아니오"} · 걸린 매도 {sells}건')
+            so = [o for o in oo if o['symbol'] == h['symbol'] and o['side'] == 'sell']; sells = len(so)
+            at = ' (' + ', '.join(f'${o["price"]:.2f} = 평균 {(o["price"] / h["avg"] - 1) * 100:+.1f}%' for o in so if h['avg']) + ')' if so else ''
+            out.append(f'{h["symbol"]} 평균 ${h["avg"]:.4f} · 현재 ${px:.4f} ({pct}) · 팔 수 있음 {"예" if h["sellable"] > 0 else "아니오"} · 걸린 매도 {sells}건{at}')
         return ' / '.join(out) or '없음'
     step('보유 상세(금액·수량 없음)', detail)
     def cash_detail():
