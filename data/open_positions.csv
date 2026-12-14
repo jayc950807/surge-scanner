@@ -3,3 +3,5 @@ strategy,ticker,signal_date,signal_price,entry_date,entry_price,tp_price,sl_pric
 3,LOVE,2026-12-10,5.83,2026-12-10,5.83,6.12,4.66,0.05,2,OPEN,5.83,5.83,2026-12-10,5.83,2026-12-10,,,0,2026-12-11,,v6_close_entry,,preclose
 1,SDOT,2026-12-11,1.2,,,1.26,0.96,0.05,2,PENDING,,,,,,,,0,2026-12-11,,,,preclose
 3,SDOT,2026-12-11,1.2,,,1.26,0.96,0.05,2,PENDING,,,,,,,,0,2026-12-11,,,,preclose
+1,BALY,2026-12-14,6.58,,,6.91,5.26,0.05,2,PENDING,,,,,,,,0,2026-12-14,,,,preclose
+3,BALY,2026-12-14,6.58,,,6.91,5.26,0.05,2,PENDING,,,,,,,,0,2026-12-14,,,,preclose
