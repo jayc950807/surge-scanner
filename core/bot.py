@@ -587,14 +587,15 @@ def run_ext(b, now=None):
 def cancel_ext_sells(b, only=None):
     """장전에 걸어 둔 본장 밖 매도가 본장에 남아 있으면 지운다 — 남아 있으면 +5% 익절 주문을 못 건다.
     가격이 '지금 설정값(+15%)과 정확히 같은지'로 고르지 않는다: 2026-12-14 에 기준을 +20%→+15% 로 바꾼 날, 앞서 걸린 +20% 주문을
-    못 알아보고 남겨 둬서 그날 익절 주문이 안 걸렸다. → 본장 시작 때 남아 있는, 평균가보다 8% 넘게 높은 매도 주문은 모두 지운다.
+    못 알아보고 남겨 둬서 그날 익절 주문이 안 걸렸다. → 본장 시작 때 남아 있는, 평균가보다 8% 넘게 높은 매도 주문은 모두 지운다
+    (본장 익절 +5% 주문은 그보다 낮아서 남는다. 갭 상승 때 봇이 건 높은 매도가 지워져도 바로 다음 줄에서 다시 건다).
     only: 주문번호 묶음 — 주면 그 주문만 다시 시도(봇이 본장에서 새로 건 주문은 건드리지 않게). 반환: 지우려 한 주문번호들"""
     hold = {h['symbol']: h for h in b.holdings()}; orders = b.open_orders(); hit = set()
     for o in orders:
         h = hold.get(o['symbol'])
         if o['side'] != 'sell' or not h or h['avg'] <= 0:
             continue
-        if (only is None and o['price'] >= h['avg'] * 1.08) or (only is not None and o['odno'] in only):
+        if (only is None and o['price'] >= h['avg'] * (1 + min(0.08, EXT_TP - 0.02))) or (only is not None and o['odno'] in only):
             b.cancel_sells(o['symbol'], [o]); hit.add(o['odno'])
     if hit and b.live:
         time.sleep(2)
