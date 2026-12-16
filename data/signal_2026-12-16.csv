@@ -1,0 +1,2 @@
+strategy,ticker,date,scan_time,scan_type,price_1530,price,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,tp_price,sl_price
+3,DUKR,2026-12-16,05:46 KST,preclose,1.76,1.76,24.3,21.6,6,2.92,-12.4,-21.8,83563,1.85,1.41
