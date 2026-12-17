@@ -1,7 +1,4 @@
 strategy,ticker,signal_date,signal_price,entry_date,entry_price,tp_price,sl_price,tp_pct,max_hold,status,current_price,max_price,max_price_date,min_price,min_price_date,change_pct,achievement_pct,days_held,last_updated,overnight_pct,method,judge,scan_type
-3,IPXG,2026-12-01,7.22,2026-12-01,7.22,7.58,5.78,0.05,2,OPEN,6.7,7.55,2026-12-02,6.42,2026-12-02,-7.2,93.1,1,2026-12-16,-3.08,v6_close_entry,minute,preclose
-3,GRAL,2026-12-15,87.0,2026-12-15,87.0,91.35,69.6,0.05,2,OPEN,87.0,87.0,2026-12-15,87.0,2026-12-15,,,0,2026-12-16,,v6_close_entry,,preclose
-3,SLS,2026-12-15,11.38,2026-12-15,11.38,11.95,9.1,0.05,2,OPEN,11.38,11.38,2026-12-15,11.38,2026-12-15,,,0,2026-12-16,,v6_close_entry,,preclose
-3,SONM,2026-12-15,1.43,2026-12-15,1.43,1.5,1.14,0.05,2,OPEN,1.43,1.43,2026-12-15,1.43,2026-12-15,,,0,2026-12-16,,v6_close_entry,,preclose
-3,DUKR,2026-12-16,1.76,,,1.85,1.41,0.05,2,PENDING,,,,,,,,0,2026-12-16,,,,preclose
+3,IPXG,2026-12-01,7.22,2026-12-01,7.22,7.58,5.78,0.05,2,OPEN,6.7,7.55,2026-12-02,6.42,2026-12-02,-7.2,93.1,1,2026-12-17,-3.08,v6_close_entry,minute,preclose
+3,DUKR,2026-12-16,1.79,2026-12-16,1.79,1.88,1.43,0.05,2,OPEN,1.79,1.79,2026-12-16,1.79,2026-12-16,,,0,2026-12-17,,v6_close_entry,,preclose
 1,TVGN,2026-12-17,1.41,,,1.48,1.13,0.05,2,PENDING,,,,,,,,0,2026-12-17,,,,preclose
