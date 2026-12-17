@@ -1,0 +1,2 @@
+strategy,ticker,date,scan_time,scan_type,price_1530,price,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,tp_price,sl_price
+1,TVGN,2026-12-17,05:46 KST,preclose,1.4111,1.41,17.9,26.4,6,0.79,-4.7,-49.1,52470,1.48,1.13
