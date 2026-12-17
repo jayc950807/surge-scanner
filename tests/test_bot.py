@@ -311,3 +311,22 @@ class TestExtHours:
         k = FakeKIS(hold=[dict(self.H[0], sellable=0)])
         k.open = [{'odno': '9', 'symbol': 'AAA', 'side': 'sell', 'qty_left': 10, 'price': 2.60, 'excg': 'NASD'}]   # 봇이 갭 상승 때 새로 건 높은 매도
         assert bot.cancel_ext_sells(bot.Broker(k), {'7'}) == set() and k.cancels == []
+
+
+class TestExpireEarly:
+    def test_sells_only_day2_holdings_now(self, live):
+        hold = [{'symbol': 'OLD', 'qty': 10, 'sellable': 0, 'avg': 2.0, 'price': 1.9, 'excg': 'NASD'},
+                {'symbol': 'NEW', 'qty': 5, 'sellable': 0, 'avg': 4.0, 'price': 4.1, 'excg': 'NYSE'}]
+        k = FakeKIS(hold=hold, prices={'OLD': 1.9, 'NEW': 4.1},
+                    fills=[{'date': '20261214', 'symbol': 'OLD', 'side': 'buy', 'qty': 10, 'price': 2.0},
+                           {'date': '20261215', 'symbol': 'NEW', 'side': 'buy', 'qty': 5, 'price': 4.0}])
+        k.open = [{'odno': '3', 'symbol': 'OLD', 'side': 'sell', 'qty_left': 10, 'price': 2.10, 'excg': 'NASD'},
+                  {'odno': '4', 'symbol': 'NEW', 'side': 'sell', 'qty_left': 5, 'price': 4.20, 'excg': 'NYSE'}]
+        b = bot.Broker(k); orig = k.balance
+        k.balance = lambda: [h for h in orig() if not (h['symbol'] == 'OLD' and any(o[1] == 'OLD' for o in k.orders))]   # 첫 매도 주문 뒤 다 팔린 것으로
+        import time as _t; real = _t.sleep; _t.sleep = lambda *_: None
+        try:
+            assert bot.expire_early(b, date(2026, 12, 16)) == ['OLD']      # 12/14 매수 → 12/16 이 2거래일째. NEW(12/15 매수)는 아직
+        finally:
+            _t.sleep = real
+        assert k.cancels == ['3'] and k.orders == [('sell', 'OLD', 10, 1.84, '00')]   # 익절 주문 지우고 현재가 −3% 로, NEW 는 그대로

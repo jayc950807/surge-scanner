@@ -612,22 +612,53 @@ def check_stops(b):
         if not px or px > h['avg'] * (1 + SL):
             continue
         log(f'  ▼ {h["symbol"]} {px / h["avg"] * 100 - 100:+.1f}% → 손절', f'  ▼ {h["symbol"]} 현재 {px} / 평균 {h["avg"]} → 손절')
-        b.cancel_sells(h['symbol']); time.sleep(1 if b.live else 0)
-        qty = h['qty']
-        for disc in (0.97, 0.93):
-            try:
-                b.order('sell', h['symbol'], h['excg'], qty, round_px(px * disc), '00', '−20% 손절')
-            except KISError as e:
-                log(f'  손절 주문 실패: {str(e)[:60]}'); break
-            if not b.live:
-                break
-            time.sleep(20)
-            left = next((x['qty'] for x in b.holdings() if x['symbol'] == h['symbol']), 0)
-            if left <= 0:
-                break
-            b.cancel_sells(h['symbol']); time.sleep(1)
-            qty = left; px = b.price(h['symbol'], h['excg']) or px
+        sell_now(b, h, px, '−20% 손절')
     return hold
+
+
+def sell_now(b, h, px, why):
+    """걸어 둔 매도를 지우고 바로 판다: 현재가 −3% 지정가, 20초 뒤 남아 있으면 −7%. 다 팔렸으면 True"""
+    b.cancel_sells(h['symbol']); time.sleep(1 if b.live else 0)
+    qty = h['qty']
+    for disc in (0.97, 0.93):
+        try:
+            b.order('sell', h['symbol'], h['excg'], qty, round_px(px * disc), '00', why)
+        except KISError as e:
+            log(f'  {why} 주문 실패: {str(e)[:60]}'); return False
+        if not b.live:
+            return True
+        time.sleep(20)
+        left = next((x['qty'] for x in b.holdings() if x['symbol'] == h['symbol']), 0)
+        if left <= 0:
+            return True
+        b.cancel_sells(h['symbol']); time.sleep(1)
+        qty = left; px = b.price(h['symbol'], h['excg']) or px
+    return False
+
+
+def expire_early(b, today):
+    """15:40 — 2거래일째 종목을 마감가(MOC)를 기다리지 않고 지금 판다. 2026-12-17 사용자 결정.
+    마감가 매도는 판 돈이 마감 뒤에야 들어와서 같은 날 15:46 새 매수에 못 썼다(12-16: BALY 만기 → DUKR 1주만 삼).
+    과거 신호 161건: 한 건당 평균 +2.21% → +2.10~2.17%(조금 낮음), 계좌는 돈이 하루 안 쉬어 조금 높음.
+    여기서 못 판 종목은 15:46 마감 전 작업이 예전처럼 마감가(MOC)로 판다."""
+    try:
+        import alpaca_data
+        if alpaca_data.have_keys() and alpaca_data.clock().get('is_open') is False:
+            log('  장이 닫혀 있음(조기 마감일 등) → 만기 매도 안 함'); return []
+    except Exception:
+        pass
+    entries = b.entry_dates(today); sold = []; gh = os.environ.get('GITHUB_ACTIONS')
+    for h in b.holdings():
+        d0 = entries.get(h['symbol'])
+        if d0 is None or trading_days_after(d0, today) < MAX_HOLD or h['qty'] <= 0:
+            continue
+        px = b.price(h['symbol'], h['excg']) or h['price']
+        if not px:
+            continue
+        ok = sell_now(b, h, px, '2일 만기(15:40)')
+        sold.append(h['symbol'])
+        if gh: print(f'::notice title=expiry::{h["symbol"]} 15:40 만기 매도 {"완료" if ok else "주문 — 남으면 마감가로"}')
+    return sold
 
 
 def redispatch():
@@ -689,7 +720,11 @@ def run_monitor(b, max_minutes=350):
     while True:
         sleep_until(nxt)
         if now_et() >= end:
-            log('  15:40 ET — 감시 끝 (만기 매도는 마감 전 작업이 처리)'); return
+            try:
+                expire_early(b, today)
+            except KISError as e:
+                print('  15:40 만기 매도 실패:', str(e)[:80])
+            log('  15:40 ET — 감시 끝 (못 판 만기 종목과 새 매수는 마감 전 작업이 처리)'); return
         try:
             if ext_left and now_et() < open_t + timedelta(minutes=5):
                 cancel_ext_sells(b, ext_left)    # 09:30 에 못 지웠으면(취소 실패 등) 처음 5분 동안 그 주문만 다시 시도
