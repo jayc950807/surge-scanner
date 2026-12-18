@@ -1,2 +1,4 @@
 strategy,ticker,date,scan_time,scan_type,price_1530,price,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,tp_price,sl_price
 3,BVC,2026-12-18,05:46 KST,preclose,4.12,4.12,25.4,20.9,4,0.0,-14.5,-27.8,17627,4.33,3.3
+3,BUUU,2026-12-18,06:22 KST,afterclose,,2.59,23.2,24.3,4,0.58,-15.6,-27.7,195915,2.72,2.07
+3,SNWV,2026-12-18,06:22 KST,afterclose,,1.15,19.7,22.3,5,2.68,-15.4,-27.2,54960,1.21,0.92
