@@ -312,7 +312,12 @@ def run_record(b):
     except Exception as e:
         print('  한글 종목명 갱신 실패:', type(e).__name__)
     # 계좌 금액 스냅샷 (하루 한 줄, 같은 날이면 덮어씀)
-    if b.has_keys:
+    missing = sorted(set(d.loc[d['status'] == 'holding', 'symbol']) - set(hold))
+    if b.has_keys and missing:
+        # 체결 기록으로는 들고 있는데 증권사 잔고에 안 보임(마감 뒤·주말 점검 시간대) → 이때 값을 쓰면 '주식 $0'으로 잘못 찍힌다
+        # (2026-12-18 BVC: 48주 보유인데 계좌 카드가 주식 $0·현금 $229 로 표시됨). 앞서 찍어 둔 값을 그대로 둔다.
+        print(f'  잔고에 안 보이는 보유 종목 {missing} → 계좌 금액은 이번에 갱신하지 않음')
+    elif b.has_keys:
         try:
             # 현금 = 주문가능금액. 외화예수금(frcr_dncl_amt_2)은 결제(T+1) 전 매수·매도가 반영되지 않아
             # 산 날에는 현금과 주식이 이중으로 잡힘(2026-10-28 UPC: 76 + 83 = 159 로 잘못 표시). 주문가능금액은 바로 반영되고 수수료도 빠짐.
