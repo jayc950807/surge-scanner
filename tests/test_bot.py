@@ -260,6 +260,16 @@ class TestLiveRecord:
         assert a.qty == '2' and a.result == '손절' and abs(float(a.sell_px) - 2.47) < 1e-6
         assert b2.qty == '19' and b2.result == '익절' and abs(float(b2.sell_px) - 2.57) < 1e-6 and abs(float(b2.sell_usd) - 48.83) < 0.01
 
+    def test_buy_at_close_then_sold_after_hours_same_day(self, live, monkeypatch):
+        # 2026-12-18 BVC: 마감에 48주 사고 같은 날 장후 +15% 에 팔림 → 끝난 거래로 기록돼야 함
+        bot.live_record_order('2026-12-18', 'BVC', 77.3, 3.31)
+        k = FakeKIS(fills=[{'date': '20261218', 'symbol': 'BVC', 'side': 'sell', 'qty': 48, 'price': 3.81},
+                           {'date': '20261218', 'symbol': 'BVC', 'side': 'buy', 'qty': 48, 'price': 3.31}])
+        monkeypatch.setattr(bot, 'now_et', lambda: datetime(2026, 12, 18, 21, 0, tzinfo=ET))
+        bot.run_record(bot.Broker(k))
+        r = pd.read_csv('data/live_trades.csv', dtype=str).iloc[0]
+        assert r.status == 'closed' and r.result == '익절' and abs(float(r.sell_px) - 3.81) < 1e-6 and r.qty == '48'
+
 
 class TestExtHours:
     H = [{'symbol': 'AAA', 'qty': 10, 'sellable': 10, 'avg': 2.00, 'price': 2.0, 'excg': 'NASD'},

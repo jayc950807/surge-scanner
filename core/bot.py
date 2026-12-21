@@ -204,16 +204,30 @@ def _match_lots(d, fills):
     """체결을 기록 행(주문)별로 나눔. 같은 종목을 팔고 다시 사도 섞이지 않게 (2026-11-25 SUPX: 손절 2주 판 돈이
     같은 날 다시 산 19주의 매도에 합쳐져 '만기 +4.3%'로 잘못 기록됨).
     - 매수 체결 → 주문일이 체결일 이하인 행 중 가장 최근 행
-    - 매도 체결 → 먼저 산 행부터 차례로(선입선출). 같은 날이면 매도가 먼저(봇은 장중·마감에 팔고, 새로 사는 건 마감 체결)
+    - 매도 체결 → 먼저 산 행부터 차례로(선입선출)
+    - 같은 날 매도와 매수가 섞이면: 매도는 먼저 '그 전부터 들고 있던 것'을 판 것으로 보고(봇은 장중·15:40 에 팔고 마감에 삼),
+      남는 매도 수량은 그날 산 것을 판 것으로 본다(마감에 사서 장후 +15% 에 바로 팔린 경우 — 2026-12-18 BVC:
+      예전에는 이 매도를 버려서 이미 판 종목이 '보유 중'으로 남았다).
     반환 {행 번호: (매수 체결들, 매도 체결들)}"""
     out = {}
     for sym, g in d[d['status'] != 'unfilled'].groupby('symbol'):
         rows = sorted(g.index, key=lambda i: (g.at[i, 'order_date'], i))
-        ev = sorted([f for f in fills if f['symbol'] == sym], key=lambda f: (f['date'], 0 if f['side'] == 'sell' else 1))
+        fs = [f for f in fills if f['symbol'] == sym]
         open_ = []                                   # [행, 남은 수량]
-        for f in ev:
-            fd = f['date']
-            if f['side'] == 'buy':
+
+        def sell(f, q):
+            for o in open_:
+                if q <= 0:
+                    break
+                if o[1] <= 0:
+                    continue
+                take = min(q, o[1]); o[1] -= take; q -= take
+                out.setdefault(o[0], ([], []))[1].append(dict(f, qty=take))
+            return q
+
+        for fd in sorted({f['date'] for f in fs}):
+            left = [(f, sell(f, f['qty'])) for f in fs if f['date'] == fd and f['side'] == 'sell']
+            for f in (f for f in fs if f['date'] == fd and f['side'] == 'buy'):
                 cand = [i for i in rows if g.at[i, 'order_date'].replace('-', '') <= fd]
                 if not cand:
                     continue
@@ -223,15 +237,9 @@ def _match_lots(d, fills):
                         o[1] += f['qty']; break
                 else:
                     open_.append([i, f['qty']])
-            else:
-                q = f['qty']
-                for o in open_:
-                    if q <= 0:
-                        break
-                    if o[1] <= 0:
-                        continue
-                    take = min(q, o[1]); o[1] -= take; q -= take
-                    out.setdefault(o[0], ([], []))[1].append(dict(f, qty=take))
+            for f, q in left:
+                if q > 0:
+                    sell(f, q)
     return out
 
 
@@ -314,10 +322,8 @@ def run_record(b):
     # 계좌 금액 스냅샷 (하루 한 줄, 같은 날이면 덮어씀)
     missing = sorted(set(d.loc[d['status'] == 'holding', 'symbol']) - set(hold))
     if b.has_keys and missing:
-        # 체결 기록으로는 들고 있는데 증권사 잔고에 안 보임(마감 뒤·주말 점검 시간대) → 이때 값을 쓰면 '주식 $0'으로 잘못 찍힌다
-        # (2026-12-18 BVC: 48주 보유인데 계좌 카드가 주식 $0·현금 $229 로 표시됨). 앞서 찍어 둔 값을 그대로 둔다.
-        print(f'  잔고에 안 보이는 보유 종목 {missing} → 계좌 금액은 이번에 갱신하지 않음')
-    elif b.has_keys:
+        print(f'  ::warning title=record::기록은 보유 중인데 잔고에 없는 종목 {missing} — 체결 짝짓기 확인 필요 (계좌 금액은 잔고 기준으로 적음)')
+    if b.has_keys:
         try:
             # 현금 = 주문가능금액. 외화예수금(frcr_dncl_amt_2)은 결제(T+1) 전 매수·매도가 반영되지 않아
             # 산 날에는 현금과 주식이 이중으로 잡힘(2026-10-28 UPC: 76 + 83 = 159 로 잘못 표시). 주문가능금액은 바로 반영되고 수수료도 빠짐.
