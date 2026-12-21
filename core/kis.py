@@ -157,6 +157,18 @@ class KIS:
                 pass
         return 0.0
 
+    def psamount_raw(self, symbol='SPY', excg='AMEX', price=500):
+        """매수가능금액 조회 원본(환율·환전 후 주문가능 등 포함)"""
+        j, _ = self._req('GET', '/uapi/overseas-stock/v1/trading/inquire-psamount', 'TTTS3007R',
+                         {'CANO': self.cano, 'ACNT_PRDT_CD': self.prod, 'OVRS_EXCG_CD': excg, 'OVRS_ORD_UNPR': f'{price}', 'ITEM_CD': symbol})
+        return j.get('output') or {}
+
+    def foreign_margin(self):
+        """해외증거금 통화별조회(해외주식-035) — 통화별 주문가능·통합주문가능금액·기준환율"""
+        j, _ = self._req('GET', '/uapi/overseas-stock/v1/trading/foreign-margin', 'TTTC2101R', {'CANO': self.cano, 'ACNT_PRDT_CD': self.prod})
+        o = j.get('output') or []
+        return o if isinstance(o, list) else [o]
+
     def present_balance(self):
         """체결기준 현재잔고(CTRP6504R) — 통화별 외화예수금 등. 반환: (output2 리스트, output3 dict)"""
         j, _ = self._req('GET', '/uapi/overseas-stock/v1/trading/inquire-present-balance', 'CTRP6504R',

@@ -834,6 +834,12 @@ def run_check(b):
         b_ = ', '.join(f'{k_}={o3.get(k_)}' for k_ in keys3 if k_ in o3)
         return f'USD: {a or "없음"} / 합계: {b_ or "없음"} / 주문가능(USD)={k.buying_power("SPY", "AMEX", 500)}'
     step('현금 상세(금액 공개 — 사용자 결정)', cash_detail)
+    def krw_detail():
+        o = k.psamount_raw(); a = ', '.join(f'{x}={o.get(x)}' for x in ('ord_psbl_frcr_amt', 'ovrs_ord_psbl_amt', 'frcr_ord_psbl_amt1', 'echm_af_ord_psbl_amt', 'sll_ruse_psbl_amt', 'exrt'))
+        m = [x for x in k.foreign_margin() if any(float(x.get(c) or 0) for c in ('frcr_dncl_amt1', 'frcr_ord_psbl_amt1', 'itgr_ord_psbl_amt', 'ustl_sll_amt'))]
+        b_ = ' | '.join(', '.join(f'{c}={x.get(c)}' for c in ('natn_name', 'crcy_cd', 'frcr_dncl_amt1', 'ustl_buy_amt', 'ustl_sll_amt', 'frcr_gnrl_ord_psbl_amt', 'frcr_ord_psbl_amt1', 'itgr_ord_psbl_amt', 'bass_exrt') if c in x) for x in m[:4])
+        return f'매수가능: {a} / 증거금: {b_ or "없음"}'
+    step('원화 환산 상세', krw_detail)
     def today_fills():
         d = now_et().strftime('%Y%m%d'); y = (now_et() - timedelta(days=4)).strftime('%Y%m%d')
         f = k.fills(y, d)
