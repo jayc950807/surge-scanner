@@ -1,17 +1,17 @@
 {
-  "last_tracked": "2026-12-18 21:22:37",
+  "last_tracked": "2026-12-21 21:22:15",
   "open_count": 2,
   "pending_count": 1,
-  "closed_count": 397,
-  "win_count": 280,
+  "closed_count": 398,
+  "win_count": 281,
   "loss_count": 90,
   "expired_count": 27,
   "fail_count": 117,
   "live_stats": {
     "1": {
-      "n": 116,
-      "win_rate": 74.1,
-      "mean_pct": 1.85,
+      "n": 117,
+      "win_rate": 74.4,
+      "mean_pct": 1.87,
       "median_pct": 4.0,
       "overnight_mean_pct": 1.04,
       "cost_pct": 1.0
