@@ -331,6 +331,10 @@ elif view == '현황':
                 if not DEP.empty:
                     DEP['usd'] = _num(DEP['usd']); DEP = DEP.dropna(subset=['usd'])
                     start_eq = base_eq + DEP[DEP['date'] <= AC['date'].iloc[-1]]['usd'].sum()
+                try:
+                    _stamp = f' <span style="color:{C["muted"]};font-size:10px">· 계좌 확인 {open("data/live_updated.txt").read().strip()[5:]}</span>'
+                except Exception:
+                    _stamp = ''
                 now_eq = AC['equity_usd'].iloc[-1]
                 cv = pd.concat([pd.DataFrame({'date': [min(L['order_date'])], 'equity_usd': [base_eq]}), AC[['date', 'equity_usd']]], ignore_index=True)
                 cv['principal'] = [base_eq + (DEP[DEP['date'] <= d_]['usd'].sum() if not DEP.empty else 0.0) for d_ in cv['date']]   # 그날까지 넣은 원금
@@ -360,7 +364,7 @@ elif view == '현황':
                 S14 = 'font-size:14px;font-weight:800'                # 큰 금액 (사용자 지정 14px)
                 st.markdown(
                     f'<div class="card" style="padding:16px 16px 14px">'
-                    f'<div style="{S12}">내 투자 ({last.get("date", "")})</div>'
+                    f'<div style="{S12}">내 투자 ({last.get("date", "")}){_stamp}</div>'
                     f'<div style="margin-top:4px"><span style="{S14}">${now_eq:,.2f}</span><span style="{S12};margin-left:6px">{won(now_eq)}</span></div>'
                     f'<div style="display:flex;gap:10px;margin-top:10px">'
                     f'<div style="flex:1;border:1px solid {C["line"]};border-radius:10px;padding:8px 10px">'

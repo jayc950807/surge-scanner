@@ -148,6 +148,7 @@ def live_check():
 LIVE_FILE = 'data/live_trades.csv'
 LIVE_COLS = ['order_date', 'symbol', 'weight_pct', 'limit_px', 'status', 'buy_date', 'buy_px', 'sell_date', 'sell_px', 'ret_pct', 'result', 'cur_pct', 'updated',
              'qty', 'buy_usd', 'sell_usd', 'pnl_usd', 'value_usd', 'buy_fx', 'sell_fx']
+STAMP_FILE = 'data/live_updated.txt'   # 마지막으로 실제 계좌를 조회해 기록한 시각(한국 시간)
 ACCT_FILE = 'data/live_account.csv'   # date, equity_usd, cash_usd, stock_usd, usdkrw (하루 한 줄)
 LIVE_START = os.environ.get('BOT_LIVE_START', '2026-10-26')   # 실매매 성적 시작일(미국 날짜) — 첫 실매매 BRAI(10/26 매수, 예전 10% 방식) 포함
 
@@ -312,6 +313,8 @@ def run_record(b):
             d.at[i, 'value_usd'] = f'{(bq - sq) * px:.2f}' if px else ''; d.at[i, 'pnl_usd'] = f'{(bq - sq) * (px - bpx):.2f}' if px else ''
         d.at[i, 'updated'] = ts
     d.to_csv(LIVE_FILE, index=False)
+    if b.has_keys:
+        open(STAMP_FILE, 'w').write(datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M'))   # 앱에 '계좌 확인 시각(한국)'으로 표시
     try:
         import glob as _g
         sig = sorted(_g.glob('data/signal_*.csv'))
@@ -593,6 +596,29 @@ def run_ext(b, now=None):
         if a + 1 < tries and b.live:
             time.sleep(300)
     log(f'  {name}: +{EXT_TP * 100:.0f}% 매도 {len(done)}건 걸어 둠')
+    if b.live and os.environ.get('GITHUB_ACTIONS'):
+        watch_ext(b, ses)
+
+
+def watch_ext(b, ses, max_minutes=330, poll=120):
+    """본장 밖 시간대가 끝날 때까지 2분마다 보유 종목을 확인하고, 팔려서 바뀌면 바로 기록을 올린다.
+    (2026-12-18 BVC: 장후에 +15% 로 팔렸는데 기록을 다음 날까지 안 고쳐서 앱에 '보유 중'으로 남았다)
+    주문은 내지 않는다 — 보고 기록만 한다."""
+    start = time.time(); prev = _held_set(b)
+    while prev and ext_session() == ses:
+        if time.time() - start > max_minutes * 60:
+            log('  작업 시간 한도 → 다음 작업으로 넘김'); redispatch('bot_ext.yml'); return
+        time.sleep(poll)
+        cur = _held_set(b)
+        if cur is None or cur == prev:
+            continue
+        log('  보유 종목이 바뀜 → 기록 갱신')
+        try:
+            run_record(b); live_commit(f'live: {now_et():%Y-%m-%d %H:%M} ET 본장 밖 갱신')
+        except Exception as e:
+            print('  기록 갱신 실패:', type(e).__name__, str(e)[:80])
+        prev = cur
+    log('  본장 밖 지켜보기 끝')
 
 
 def cancel_ext_sells(b, only=None):
@@ -672,13 +698,13 @@ def expire_early(b, today):
     return sold
 
 
-def redispatch():
+def redispatch(wf='bot_monitor.yml'):
     """GitHub Actions 한 작업은 6시간까지라, 다 못 했으면 같은 워크플로를 다시 띄운다"""
     repo, tok = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_TOKEN')
     if not (repo and tok):
         return
     try:
-        r = requests.post(f'https://api.github.com/repos/{repo}/actions/workflows/bot_monitor.yml/dispatches', timeout=20,
+        r = requests.post(f'https://api.github.com/repos/{repo}/actions/workflows/{wf}/dispatches', timeout=20,
                           headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'}, json={'ref': 'main'})
         print('  다음 감시 작업 예약:', r.status_code)
     except Exception as e:
@@ -692,7 +718,7 @@ def live_commit(msg):
     import subprocess
     run = lambda *a: subprocess.run(list(a), capture_output=True, text=True)
     run('git', 'config', 'user.name', 'github-actions[bot]'); run('git', 'config', 'user.email', 'github-actions[bot]@users.noreply.github.com')
-    run('git', 'add', LIVE_FILE, ACCT_FILE, NAMES_FILE)
+    run('git', 'add', LIVE_FILE, ACCT_FILE, NAMES_FILE, STAMP_FILE)
     if run('git', 'diff', '--staged', '--quiet').returncode == 0:
         return
     run('git', 'commit', '-m', msg)
