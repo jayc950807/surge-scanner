@@ -359,13 +359,16 @@ elif view == '현황':
                 last = AC.iloc[-1]
                 cash_now = float(_num(pd.Series([last.get('cash_usd')])).iloc[0]); stock_now = float(_num(pd.Series([last.get('stock_usd')])).iloc[0])
                 diff = now_eq - start_eq
+                # 합계 원화 = 한국투자가 계산한 '총자산'(원) 그대로 — 앱이 따로 환산하지 않음. 없으면(옛 기록) 고시 환율로 환산
+                _kt = _num(pd.Series([last.get('krw_total', '')])).iloc[0]
+                tot_won = f'{_kt:,.0f}원' if not np.isnan(_kt) and _kt > 0 else won(now_eq)
                 sgn = lambda v: '+' if v > 0 else ('−' if v < 0 else '')
                 S12 = f'font-size:12px;color:{C["muted"]}'          # 설명·원화 (사용자 지정 12px)
                 S14 = 'font-size:14px;font-weight:800'                # 큰 금액 (사용자 지정 14px)
                 st.markdown(
                     f'<div class="card" style="padding:16px 16px 14px">'
                     f'<div style="{S12}">내 투자 ({last.get("date", "")}){_stamp}</div>'
-                    f'<div style="margin-top:4px"><span style="{S14}">${now_eq:,.2f}</span><span style="{S12};margin-left:6px">{won(now_eq)}</span></div>'
+                    f'<div style="margin-top:4px"><span style="{S14}">${now_eq:,.2f}</span><span style="{S12};margin-left:6px">{tot_won}</span></div>'
                     f'<div style="display:flex;gap:10px;margin-top:10px">'
                     f'<div style="flex:1;border:1px solid {C["line"]};border-radius:10px;padding:8px 10px">'
                     f'<div style="{S12}">투자 중 (주식)</div><div><span style="{S14}">${stock_now:,.2f}</span><span style="{S12};margin-left:6px">{won(stock_now)}</span></div></div>'
