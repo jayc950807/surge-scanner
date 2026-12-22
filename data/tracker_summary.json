@@ -1,9 +1,9 @@
 {
-  "last_tracked": "2026-12-21 21:22:15",
+  "last_tracked": "2026-12-22 21:22:37",
   "open_count": 2,
   "pending_count": 1,
-  "closed_count": 398,
-  "win_count": 281,
+  "closed_count": 399,
+  "win_count": 282,
   "loss_count": 90,
   "expired_count": 27,
   "fail_count": 117,
@@ -17,11 +17,11 @@
       "cost_pct": 1.0
     },
     "3": {
-      "n": 281,
-      "win_rate": 69.0,
-      "mean_pct": 1.33,
+      "n": 282,
+      "win_rate": 69.1,
+      "mean_pct": 1.38,
       "median_pct": 4.0,
-      "overnight_mean_pct": 1.66,
+      "overnight_mean_pct": 1.71,
       "cost_pct": 1.0
     }
   }

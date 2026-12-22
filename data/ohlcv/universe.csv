@@ -18,6 +18,7 @@ AAPL,Apple Inc. Common Stock,NASDAQ
 AARD,"Aardvark Therapeutics, Inc. Common Stock",NASDAQ
 AASE,Agassi Sports Entertainment Corp. Common Stock,NASDAQ
 AAT,"AMERICAN ASSETS TRUST, INC.",NYSE
+AATD,"Serapha Bio, Inc. Common Stock",NASDAQ
 AAUC,Allied Gold Corporation,NYSE
 AB,"AllianceBernstein Holding, L.P.",NYSE
 ABAT,American Battery Technology Company Common Stock,NASDAQ
@@ -770,7 +771,6 @@ BOE,BlackRock Enhanced Global Dividend Trust,NYSE
 BOF,BranchOut Food Inc. Common Stock,NASDAQ
 BOH,Bank of Hawaii Corp.,NYSE
 BOKF,BOK Financial Corporation Common Stock,NASDAQ
-BOLD,"Boundless Bio, Inc. Common Stock",NASDAQ
 BOLT,"Bolt Biotherapeutics, Inc. Common Stock",NASDAQ
 BON,Bon Natural Life Limited Class A Ordinary Shares,NASDAQ
 BOOM,DMC Global Inc. Common Stock,NASDAQ
@@ -1259,7 +1259,6 @@ CRGO,Freightos Limited Ordinary shares,NASDAQ
 CRGY,Crescent Energy Company,NYSE
 CRH,CRH Public Limited Company,NYSE
 CRI,Carter's Inc.,NYSE
-CRIS,"Curis, Inc. Common Stock",NASDAQ
 CRK,"Comstock Resources, Inc.",NYSE
 CRL,"Charles River Laboratories International, Inc.",NYSE
 CRM,"Salesforce, Inc.",NYSE
@@ -1660,6 +1659,7 @@ EMR,Emerson Electric Co.,NYSE
 ENB,"Enbridge, Inc",NYSE
 ENGN,enGene Therapeutics Inc. Common Stock,NASDAQ
 ENGS,Energys Group Limited Ordinary Shares,NASDAQ
+ENGY,"Expion Energy, Inc. Common Stock",NASDAQ
 ENHA,Enhanced Group Inc.,NYSE
 ENJ,"Entergy New Orleans, LLC First Mortgage Bonds, 5.0% Series due December 1, 2052",NYSE
 ENLT,Enlight Renewable Energy Ltd. Ordinary Shares,NASDAQ
@@ -5424,7 +5424,6 @@ XPEV,"XPeng Inc. American depositary shares, each representing two Class A ordin
 XPL,Solitario Resources Corp.,AMEX
 XPO,"XPO, Inc.",NYSE
 XPOF,"Xponential Fitness, Inc.",NYSE
-XPON,"Expion Energy, Inc. Common Stock",NASDAQ
 XPRO,Expro Ltd,NYSE
 XRAY,DENTSPLY SIRONA Inc. Common Stock,NASDAQ
 XRN,Chiron Real Estate Inc.,NYSE
