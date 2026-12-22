@@ -87,7 +87,11 @@ jobs:
           KIS_ACCOUNT: ${{ secrets.KIS_ACCOUNT }}
           KIS_ENV: ${{ vars.KIS_ENV || 'real' }}
           BOT_MODE: ${{ vars.BOT_MODE || 'dry' }}
-        run: if [ -f data/live_trades.csv ]; then python core/bot.py record; fi
+        run: |
+          # 한국투자 응답이 늦어 실패하면 1분 쉬고 다시(최대 5번) — 2026-12-22 시간 초과로 그날 매수가 앱에 안 나왔음
+          if [ -f data/live_trades.csv ]; then
+            for i in 1 2 3 4 5; do python core/bot.py record && break; echo "다시 시도 $i"; sleep 60; done
+          fi
       - name: Summary
         if: always()
         run: |

@@ -1,0 +1,33 @@
+name: Bot Record (실제 계좌 → 앱 기록, 조회만)
+# 실제 계좌를 조회해 앱이 읽는 기록 파일만 고친다. 주문은 하지 않는다. 1~2분이면 끝남.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bot-record
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+      KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+      KIS_ACCOUNT: ${{ secrets.KIS_ACCOUNT }}
+      KIS_ENV: ${{ vars.KIS_ENV || 'real' }}
+      BOT_MODE: ${{ vars.BOT_MODE || 'dry' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Record (실패하면 다시)
+        run: for i in 1 2 3 4 5; do python core/bot.py record && break; echo "다시 시도 $i"; sleep 45; done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/live_trades.csv data/live_account.csv data/live_updated.txt data/names_kr.csv 2>/dev/null || true
+          git diff --staged --quiet || { git commit -m "live: 계좌 기록 갱신"; for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done; }

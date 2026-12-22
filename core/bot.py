@@ -602,24 +602,37 @@ def run_ext(b, now=None):
         watch_ext(b, ses)
 
 
-def watch_ext(b, ses, max_minutes=330, poll=120):
-    """본장 밖 시간대가 끝날 때까지 2분마다 보유 종목을 확인하고, 팔려서 바뀌면 바로 기록을 올린다.
-    (2026-12-18 BVC: 장후에 +15% 로 팔렸는데 기록을 다음 날까지 안 고쳐서 앱에 '보유 중'으로 남았다)
-    주문은 내지 않는다 — 보고 기록만 한다."""
+def record_and_commit(b, msg, tries=3):
+    """계좌를 조회해 기록을 고치고 저장소에 올린다. 한국투자 응답이 늦으면(ConnectTimeout 등) 조금 쉬었다 다시. 됐으면 True"""
+    for i in range(tries):
+        try:
+            run_record(b); live_commit(msg); return True
+        except Exception as e:
+            print(f'  기록 갱신 실패({i + 1}/{tries}):', type(e).__name__, str(e)[:80])
+            time.sleep(20)
+    return False
+
+
+def watch_ext(b, ses, max_minutes=330, poll=120, every=600):
+    """본장 밖 시간대가 끝날 때까지 2분마다 보유 종목을 확인하고, 바뀌면 바로 기록을 올린다. 주문은 내지 않는다 — 보고 기록만.
+    - 시작하자마자 한 번 기록(마감에 산 종목이 앱에 바로 나오게. 2026-12-22 LGVN: 마감 뒤 기록이 한국투자 시간 초과로 실패해
+      산 종목이 앱에 안 나왔고, 다시 시도하는 곳이 없었다)
+    - 바뀐 게 없어도 10분마다 한 번(앱의 '계좌 확인 시각'이 오래되지 않게), 실패하면 다음 2분 뒤에 다시"""
     start = time.time(); prev = _held_set(b)
+    ok = record_and_commit(b, f'live: {now_et():%Y-%m-%d %H:%M} ET 본장 밖 갱신'); last = time.time()
     while prev and ext_session() == ses:
         if time.time() - start > max_minutes * 60:
             log('  작업 시간 한도 → 다음 작업으로 넘김'); redispatch('bot_ext.yml'); return
         time.sleep(poll)
         cur = _held_set(b)
-        if cur is None or cur == prev:
+        if cur is None:
             continue
-        log('  보유 종목이 바뀜 → 기록 갱신')
-        try:
-            run_record(b); live_commit(f'live: {now_et():%Y-%m-%d %H:%M} ET 본장 밖 갱신')
-        except Exception as e:
-            print('  기록 갱신 실패:', type(e).__name__, str(e)[:80])
-        prev = cur
+        if cur != prev or not ok or time.time() - last > every:
+            if cur != prev: log('  보유 종목이 바뀜 → 기록 갱신')
+            ok = record_and_commit(b, f'live: {now_et():%Y-%m-%d %H:%M} ET 본장 밖 갱신', tries=1); last = time.time()
+            prev = cur
+    if not ok:
+        record_and_commit(b, f'live: {now_et():%Y-%m-%d %H:%M} ET 본장 밖 갱신')
     log('  본장 밖 지켜보기 끝')
 
 
