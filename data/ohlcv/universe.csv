@@ -523,6 +523,7 @@ AXG,Solowin Holdings Class A Ordinary Share,NASDAQ
 AXGN,"Axogen, Inc. Common Stock",NASDAQ
 AXIL,"AXIL Brands, Inc.",AMEX
 AXIN,Axiom Intelligence Acquisition Corp 1 Class A Ordinary Shares,NASDAQ
+AXMVV,"Axiom Solutions International, Inc. Common Stock When Issued",NASDAQ
 AXNX,Axonex AI Group Limited Class A Ordinary Shares,NASDAQ
 AXON,"Axon Enterprise, Inc. Common Stock",NASDAQ
 AXP,American Express Company,NYSE
@@ -1215,7 +1216,6 @@ COUR,"Coursera, Inc.",NYSE
 COYA,"Coya Therapeutics, Inc. Common Stock",NASDAQ
 CP,Canadian Pacific Kansas City Limited,NYSE
 CPA,"Copa Holdings, S.A.",NYSE
-CPAC,CEMENTOS PACASMAYO S.A.A.,NYSE
 CPAY,"Corpay, Inc.",NYSE
 CPB,The Campbell's Company Common Stock,NASDAQ
 CPBI,"Central Plains Bancshares, Inc. Common Stock",NASDAQ
@@ -1886,6 +1886,7 @@ FJET,"Starfighters Space, Inc.",AMEX
 FKWL,Franklin Wireless Corp. Common Stock,NASDAQ
 FLD,"Fold Holdings, Inc. Class A Common Stock",NASDAQ
 FLEX,Flex Ltd. Ordinary Shares,NASDAQ
+FLEXV,Flex Ltd. Ex Distribution When Issued Ordinary Shares,NASDAQ
 FLG,"Flagstar Bank, National Association",NYSE
 FLGT,"Fulgent Genetics, Inc. Common Stock",NASDAQ
 FLL,"Full House Resorts, Inc. Common Stock",NASDAQ
@@ -3303,6 +3304,7 @@ MTSI,"MACOM Technology Solutions Holdings, Inc. Common Stock",NASDAQ
 MTUS,Metallus Inc.,NYSE
 MTVA,MetaVia Inc. Common Stock,NASDAQ
 MTX,Minerals Technologies Inc,NYSE
+MTXL,"Eos SENOLYTIX, Inc. Common Stock",NASDAQ
 MTZ,"MasTec, Inc.",NYSE
 MU,"Micron Technology, Inc. Common Stock",NASDAQ
 MUFG,"Mitsubishi UFJ Financial Group, Inc.",NYSE
@@ -4023,7 +4025,6 @@ PTOR,Praetorian Acquisition Corp. Class A Ordinary Shares,NASDAQ
 PTRN,Pattern Group Inc. Series A Common Stock,NASDAQ
 PUBM,"PubMatic, Inc. Class A Common Stock",NASDAQ
 PUK,PRUDENTIAL PLC ADS (REP 2 ORD SHARES),NYSE
-PULM,"Pulmatrix, Inc. Common Stock",NASDAQ
 PUMP,ProPetro Holding Corp.,NYSE
 PURR,Hyperliquid Strategies Inc Common Stock,NASDAQ
 PUSA,Powerus Corporation Common Stock,NASDAQ
@@ -5062,7 +5063,6 @@ UP,Wheels Up Experience Inc.,NYSE
 UPB,"Upstream Bio, Inc. Common Stock",NASDAQ
 UPBD,"Upbound Group, Inc. Common Stock",NASDAQ
 UPC,Universe Pharmaceuticals Inc. Class A Ordinary Shares,NASDAQ
-UPLD,"Upland Software, Inc. Common Stock",NASDAQ
 UPS,"United Parcel Service, Inc. Class B",NYSE
 UPST,"Upstart Holdings, Inc. Common stock",NASDAQ
 UPWK,Upwork Inc. Common Stock,NASDAQ
@@ -5228,7 +5228,7 @@ VSTM,"Verastem, Inc. Common Stock",NASDAQ
 VSTS,Vestis Corporation,NYSE
 VSXY,Victorias Secret & Co.,NYSE
 VTEX,VTEX,NYSE
-VTGN,"VistaGen Therapeutics, Inc. Common Stock",NASDAQ
+VTGN,"Vistagen Therapeutics, Inc. Common Stock",NASDAQ
 VTIX,Virtuix Holdings Inc. Class A Common Stock,NASDAQ
 VTMX,"Corporacion Inmobiliaria Vesta, S.A.B de C.V., American Depositary Shares, each representing ten (10) Common Shares",NYSE
 VTN,Invesco  Trust for Investment Grade New York Municipals,NYSE
