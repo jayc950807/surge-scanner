@@ -264,6 +264,7 @@ AMBO,Ambow Education Holding Ltd. American Depository Shares (each representing 
 AMBP,Ardagh Metal Packaging S.A.,NYSE
 AMBQ,"Ambiq Micro, Inc.",NYSE
 AMBR,Amber International Holding Limited American Depositary Shares,NASDAQ
+AMBX,"Ambros Therapeutics, Inc. Common Stock",NASDAQ
 AMC,"AMC ENTERTAINMENT HOLDINGS, INC.",NYSE
 AMCI,AMC Robotics Corporation Common Stock,NASDAQ
 AMCR,Amcor plc Ordinary Shares,NYSE
@@ -1613,6 +1614,7 @@ EHLD,Euroholdings Ltd. Common Stock,NASDAQ
 EHTH,"eHealth, Inc. Common Stock",NASDAQ
 EIC,Eagle Point Income Company,NYSE
 EIG,"Employers Holdings, Inc.",NYSE
+EIGQ,"EigenQ Holdings, Inc. Common Stock",NASDAQ
 EIKN,"Eikon Therapeutics, Inc. Common Stock",NASDAQ
 EIX,Edison International,NYSE
 EL,The Estee Lauder Companies Inc. Class A,NYSE
@@ -1797,7 +1799,6 @@ FBIO,"Fortress Biotech, Inc. Common Stock",NASDAQ
 FBIZ,"First Business Financial Services, Inc. Common Stock",NASDAQ
 FBK,FB Financial Corporation,NYSE
 FBLA,"FB Bancorp, Inc. Common Stock",NASDAQ
-FBLG,"FibroBiologics, Inc. Common Stock",NASDAQ
 FBLL,Football Manager SPAC Inc. Class A ordinary shares,NASDAQ
 FBNC,First Bancorp Common Stock,NASDAQ
 FBP,First BanCorp.,NYSE
@@ -2140,6 +2141,7 @@ GLP,Global Partners LP,NYSE
 GLPI,"Gaming and Leisure Properties, Inc. Common Stock",NASDAQ
 GLRE,"Greenlight Capital Re, Ltd. Class A Ordinary Shares",NASDAQ
 GLSI,"Greenwich LifeSciences, Inc. Common Stock",NASDAQ
+GLTK,GlobalTech Corporation Common Stock,NASDAQ
 GLU,The Gabelli Utility & Income Trust,AMEX
 GLUE,"Monte Rosa Therapeutics, Inc. Common Stock",NASDAQ
 GLXG,Galaxy Payroll Group Limited Class A Ordinary Shares,NASDAQ
@@ -2363,7 +2365,6 @@ HOUR,"Hour Loop, Inc. Common Stock",NASDAQ
 HOV,"Hovnanian Enterprises, Inc. Class A",NYSE
 HOVNP,Hovnanian Enterprises Inc Dep Shr Srs A Pfd,NASDAQ
 HOVR,New Horizon Aircraft Ltd. Class A Ordinary Share,NASDAQ
-HOWL,"Werewolf Therapeutics, Inc. Common Stock",NASDAQ
 HP,"Helmerich & Payne, Inc.",NYSE
 HPAI,Helport AI Limited Ordinary Shares,NASDAQ
 HPE,Hewlett Packard Enterprise Company,NYSE
@@ -2394,12 +2395,12 @@ HST,"Host Hotels & Resorts, Inc. Common Stock",NASDAQ
 HSTM,"HealthStream, Inc. Common Stock",NASDAQ
 HSY,The Hershey Company,NYSE
 HTB,"HomeTrust Bancshares, Inc.",NYSE
-HTCO,High-Trend International Group Class A Ordinary Shares,NASDAQ
 HTCR,"Heartcore Enterprises, Inc. Common Stock",NASDAQ
 HTFL,"Heartflow, Inc. Common Stock",NASDAQ
 HTGC,"Hercules Capital, Inc.",NYSE
 HTH,HILLTOP HOLDINGS INC.,NYSE
 HTHT,H World Group Limited American Depositary Shares,NASDAQ
+HTI,High-Trend International Group Class A Ordinary Shares,NASDAQ
 HTLD,"Heartland Express, Inc. Common Stock",NASDAQ
 HTLM,HomesToLife Ltd Ordinary Shares,NASDAQ
 HTO,H2O America Common Stock,NASDAQ
@@ -4524,7 +4525,6 @@ SMR,NuScale Power Corporation,NYSE
 SMRT,"SmartRent, Inc.",NYSE
 SMSI,"Smith Micro Software, Inc. Common Stock",NASDAQ
 SMTC,Semtech Corporation Common Stock,NASDAQ
-SMTI,Sanara MedTech Inc. Common Stock,NASDAQ
 SMTK,"SmartKem, Inc. Common Stock",NASDAQ
 SMWB,Similarweb Ltd.,NYSE
 SMX,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ
@@ -4694,7 +4694,6 @@ SUPX,SuperX AI Technology Limited Ordinary Shares,NASDAQ
 SURG,"SurgePays, Inc. Common Stock",NASDAQ
 SUZ,Suzano S.A. American Depositary Shares (each representing one Ordinary Share ) representing one Ordinary Share),NYSE
 SVA,"Sinovac Biotech, Ltd. Ordinary Shares",NASDAQ
-SVAQ,Silicon Valley Acquisition Corp. Class A Ordinary Shares,NASDAQ
 SVC,Service Properties Trust Common Shares of Beneficial Interest,NASDAQ
 SVCC,Stellar V Capital Corp. Class A Ordinary Shares,NASDAQ
 SVCO,"Silvaco Group, Inc. Common Stock",NASDAQ
@@ -5208,7 +5207,6 @@ VRCA,Verrica Pharmaceuticals Inc. Common Stock,NASDAQ
 VRDN,"Viridian Therapeutics, Inc. Common Stock",NASDAQ
 VREX,Varex Imaging Corporation Common Stock,NASDAQ
 VRM,"Vroom, Inc. Common Stock",NASDAQ
-VRNS,"Varonis Systems, Inc. Common Stock",NASDAQ
 VRRM,Verra Mobility Corporation Class A Common Stock,NASDAQ
 VRSA,Versa Bancorp Common Stock,NASDAQ
 VRSK,"Verisk Analytics, Inc. Common Stock",NASDAQ
