@@ -1,0 +1,32 @@
+name: Fetch close prints (검증용 — 주문·계좌와 무관)
+# 신호가 난 날의 종가 경매 체결가를 거래 내역(틱)에서 받아 data/close_prints.csv 로 저장한다. 시세 자료만 읽는다.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+  ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+concurrency:
+  group: scanner-push
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: python core/fetch_close_prints.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/close_prints.csv
+          git diff --staged --quiet && exit 0
+          git commit -m "data: 종가 경매 체결 기록"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && exit 0; git rebase --abort 2>/dev/null || true; sleep 7; done
+          exit 1
