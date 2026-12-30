@@ -1,0 +1,27 @@
+name: Build sim data (시뮬레이션용 데이터 — 주문·계좌와 무관)
+# 과거 날짜마다 '그날 15:46 에 봇이 봤을 신호'를 지금 스캐너 코드로 다시 만들고, 신호 종목의 1분봉(장전·장후 포함)을 받아
+# simdata 브랜치에 저장한다. 손으로만 실행.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+  ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: python core/build_sim_data.py
+      - name: Push to simdata branch
+        run: |
+          cd /tmp/simdata && ls -la && git init -q -b simdata && git add . \
+            && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm simdata \
+            && git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} simdata
