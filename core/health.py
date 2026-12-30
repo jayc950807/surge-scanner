@@ -62,6 +62,30 @@ def parse_preclose_log(text):
     return day, rows, ordered
 
 
+KIS_PATH = [('inquire-balance', '잔고 조회'), ('inquire-present-balance', '잔고 조회'), ('inquire-ccnl', '체결 내역 조회'), ('inquire-nccs', '미체결 주문 조회'),
+            ('inquire-psamount', '살 수 있는 금액 조회'), ('order-rvsecncl', '주문 취소'), ('daytime-order', '주간거래 주문'), ('order', '주문'), ('tokenP', '접속 토큰 받기'),
+            ('quotations', '시세 조회')]
+
+
+def cause_of(text):
+    """실패한 작업의 로그에서 원인 한 줄을 쉬운 말로. 못 찾으면 ''. (계좌번호·키는 로그에 원래 안 찍힌다)"""
+    lines = [re.sub(r'^\d{4}-\d\d-\d\dT[\d:.]+Z\s?', '', l).rstrip() for l in text.split('\n')]
+    for l in reversed(lines):
+        m = re.search(r'KISError: (\S+) 요청 실패\((\w+)', l)
+        if m:
+            what = next((kr for key, kr in KIS_PATH if key in m.group(1)), '조회')
+            why = '응답이 없었어요(연결 시간 초과)' if 'Timeout' in m.group(2) else ('접속이 끊겼어요' if 'Connection' in m.group(2) else f'요청이 실패했어요({m.group(2)})')
+            return f'한국투자 {what} {why}'
+        m = re.search(r'KISError: (.{0,80})', l)
+        if m:
+            return '한국투자 요청 실패: ' + re.sub(r'\d{6,}', '…', m.group(1))
+    for l in reversed(lines):
+        m = re.search(r'^(\w+(?:Error|Exception)): (.{0,80})', l.strip())
+        if m:
+            return f'{m.group(1)}: ' + re.sub(r'\d{6,}', '…', m.group(2))
+    return ''
+
+
 def merge_skips(new_rows):
     old = pd.read_csv(SKIPS, dtype=str, keep_default_na=False) if os.path.exists(SKIPS) else pd.DataFrame(columns=SKIP_COLS)
     df = pd.concat([old, pd.DataFrame(new_rows, columns=SKIP_COLS)], ignore_index=True)
@@ -93,7 +117,7 @@ def gh(path, raw=False):
         h['Authorization'] = f'Bearer {tok}'
     r = requests.get(f'{API}/repos/{REPO}{path}', headers=h, timeout=30)
     r.raise_for_status()
-    return r.text if raw else r.json()
+    return r.content.decode('utf-8', errors='replace') if raw else r.json()      # 로그는 UTF-8(한글) — r.text 는 글자가 깨진다
 
 
 def recent_runs(wf, days):
@@ -107,7 +131,7 @@ def kst(iso):
 
 
 def build_health(days=4):
-    """최근 며칠 봇 작업 중 실패한 것. 같은 작업이 30분 안에 다시 성공했으면 recovered=True"""
+    """최근 며칠 봇 작업 중 실패한 것. 같은 작업이 30분 안에 다시 성공했으면 recovered=True, 그 뒤 언제든 다시 성공했으면 later_ok=True, cause=로그에서 읽은 원인"""
     problems = []; last_ok = {}
     for wf, name in WATCH.items():
         try:
@@ -121,8 +145,15 @@ def build_health(days=4):
             if r.get('conclusion') in BAD:
                 t = kst(r['created_at'])
                 rec = any(0 <= (o - t).total_seconds() <= 1800 for o in oks)
+                cause = ''
+                try:                                           # 실패한 작업의 로그에서 원인 한 줄
+                    for jb in gh(f"/actions/runs/{r['id']}/jobs").get('jobs', []):
+                        if jb.get('conclusion') in BAD:
+                            cause = cause_of(gh(f"/actions/jobs/{jb['id']}/logs", raw=True)); break
+                except Exception:
+                    pass
                 problems.append(dict(workflow=wf, name=name, when_kst=t.strftime('%Y-%m-%d %H:%M'), conclusion=r['conclusion'], recovered=rec,
-                                     url=r.get('html_url', ''), step=''))
+                                     later_ok=any(o > t for o in oks), cause=cause, url=r.get('html_url', ''), step=''))
     # 작업은 '성공'으로 끝났지만 봇의 매수 단계가 중간에 죽은 경우(로그로만 알 수 있음) — 마감 전 작업만 확인
     skips = []
     try:

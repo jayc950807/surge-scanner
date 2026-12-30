@@ -338,6 +338,105 @@ def plan_buys(sigs, held, cash, max_pos=None, max_new=None, exiting=0):
     return orders, skipped
 
 
+# ─── 종가 경매 체결가(틱 기록) ────────────────────────────────────────────────
+# 봇은 종가에 사는 주문을 내고, 실제 체결가는 그날 종가 경매 가격이다. 1분 가격 기록·일봉에는 100주 미만 체결이 안 잡혀서
+# 경매가 작게 열린 날은 16:00 봉이 없고 종가도 '마지막 큰 체결가'로 남는다. 틱 기록의 경매 체결('6')은 수량과 관계없이 남는다.
+# 대조(2026-12-30): 실제 계좌 매수 65건의 체결가 = 틱 기록의 경매 체결가, 65건 전부 일치(1분 기록으로는 60건만 일치).
+CLOSE_PRINTS = 'data/close_prints.csv'
+PRINT_COLS = ['date', 'ticker', 't_et', 'px', 'size', 'cond', 'exch']
+PRINTS = {}          # {(ticker, 'YYYY-MM-DD'): (가격, '6' = 종가 경매 체결 · 'M' = 경매 없이 공식 종가만, 수량)} — main() 이 채운다
+LISTING = ('Q', 'N', 'A')   # 상장 거래소(Nasdaq · NYSE · NYSE American). 다른 거래소(P·T)가 내는 'M'은 그 거래소 안의 마지막 가격일 뿐이다
+REAL_LIMIT = {}      # {(ticker, 'YYYY-MM-DD'): 실제로 낸 매수 주문의 한도} — 실제 주문이 있던 신호는 추정(1분 기록의 15:46 가격 × 1.03) 대신 이것을 쓴다
+FACTS_FILE = 'data/live_trade_facts.json'
+LIVE_TRADES = 'data/live_trades.csv'
+
+
+def load_real_limits(facts_path=FACTS_FILE, trades_path=LIVE_TRADES):
+    """실제 매수 주문의 한도: 체결된 주문은 한국투자 체결 내역의 주문가, 안 사진 주문은 봇이 주문 때 남긴 한도."""
+    out = {}
+    if os.path.exists(trades_path):
+        t = pd.read_csv(trades_path, dtype=str, keep_default_na=False)
+        for r in t.itertuples():
+            try:
+                if r.limit_px:
+                    out[(r.symbol, r.order_date)] = float(r.limit_px)
+            except ValueError:
+                pass
+    if os.path.exists(facts_path):
+        for k, v in json.load(open(facts_path)).items():
+            if v.get('buy') and v['buy'][0].get('cap'):
+                d, t = k.split('|'); out[(t, d)] = float(v['buy'][0]['cap'])
+    return out
+
+
+def load_close_prints(path=CLOSE_PRINTS):
+    """data/close_prints.csv → {(ticker, date): (px, kind, size)}. 경매 체결('6')이 있으면 그 가격(여러 개면 상장 거래소·수량 큰 것), 없으면 상장 거래소의 공식 종가('M')."""
+    if not os.path.exists(path):
+        return {}
+    c = pd.read_csv(path, dtype=str, keep_default_na=False)
+    c = c[c['px'] != ''].copy()
+    c['p'] = c['px'].astype(float); c['s'] = pd.to_numeric(c['size'], errors='coerce').fillna(0); c['six'] = c['cond'].str.contains('6'); c['home'] = c['exch'].isin(LISTING)
+    out = {}
+    for (d, t), g in c.groupby(['date', 'ticker']):
+        a = g[g['six']]
+        if len(a):
+            r = a.sort_values(['home', 's'], ascending=[False, False]).iloc[0]; out[(t, d)] = (float(r['p']), '6', int(r['s']))
+        else:
+            m = g[g['home']]
+            if len(m):
+                r = m.sort_values('s', ascending=False).iloc[0]; out[(t, d)] = (float(r['p']), 'M', int(r['s']))
+    return out
+
+
+def fetch_close_prints(signals, path=CLOSE_PRINTS, refetch=False):
+    """신호가 난 날의 마감 1분 전 ~ 20분 뒤 체결 중 종가 표시('6'·'M')가 붙은 것을 받아 path 에 더한다(시세 조회만). 이미 있는 (날짜, 종목)은 건너뜀."""
+    import alpaca_data as ad
+    utc = timezone.utc
+    old = pd.read_csv(path, dtype=str, keep_default_na=False) if os.path.exists(path) and not refetch else pd.DataFrame(columns=PRINT_COLS)
+    have = set(zip(old['date'], old['ticker']))
+    todo = [(str(r.date)[:10], r.ticker) for r in signals.itertuples() if (str(r.date)[:10], r.ticker) not in have]
+    if not todo:
+        return 0
+    cal = {}
+    try:
+        for c in ad.calendar(min(d for d, _ in todo), max(d for d, _ in todo)).itertuples():
+            cal[str(c.date)[:10]] = str(c.close)
+    except Exception as e:
+        print('  달력 조회 실패(16:00 마감으로 봄):', type(e).__name__)
+    rows = []; none = 0; bad = 0
+    for day, sym in todo:
+        cm = (int(cal[day][:2]) * 60 + int(cal[day][3:5])) if cal.get(day) else 960
+        d = datetime.strptime(day, '%Y-%m-%d')
+        t0 = datetime(d.year, d.month, d.day, cm // 60, cm % 60, tzinfo=ad.NY) - timedelta(minutes=1)
+        q = dict(start=t0.astimezone(utc).strftime('%Y-%m-%dT%H:%M:%SZ'), end=(t0 + timedelta(minutes=21)).astimezone(utc).strftime('%Y-%m-%dT%H:%M:%SZ'), feed='sip', limit=10000)
+        got = []; ok = True
+        try:
+            while True:
+                j = ad.get(f'{ad.DATA_URL}/v2/stocks/{sym}/trades', q, allow_400=True)
+                if j is None:
+                    ok = False; break
+                for t in j.get('trades') or []:
+                    c = t.get('c') or []
+                    if '6' in c or 'M' in c:
+                        ts = pd.Timestamp(t['t']).tz_convert(ad.NY)
+                        got.append((day, sym, ts.strftime('%H:%M:%S.%f')[:12], repr(float(t['p'])), str(int(t.get('s') or 0)), ''.join(c), t.get('x', '')))
+                if not j.get('next_page_token'):
+                    break
+                q['page_token'] = j['next_page_token']
+        except Exception as e:
+            print(f'  {day} {sym} 종가 체결 조회 실패: {type(e).__name__}'); ok = False
+        if not ok:
+            bad += 1; continue
+        if not got:
+            got = [(day, sym, '', '', '', '', '')]; none += 1          # 기록이 없음(다시 묻지 않도록 빈 줄)
+        rows += got
+    df = pd.concat([old, pd.DataFrame(rows, columns=PRINT_COLS)], ignore_index=True).drop_duplicates().sort_values(['date', 'ticker', 't_et']).reset_index(drop=True)
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    df.to_csv(path, index=False)
+    print(f'종가 경매 체결 기록: 새로 {len(todo)}건 확인(기록 없음 {none} · 실패 {bad}) → {path} {len(df)}행')
+    return len(todo) - bad
+
+
 # ─── 신호 하나를 '샀다면' (계좌와 무관한 건별 결과) ──────────────────────────
 def fees(fee=None):
     """(매수 비율, 매도 비율). fee 를 주면 양쪽 같은 값"""
@@ -346,8 +445,9 @@ def fees(fee=None):
 
 def solo(sig, bars, official, early, ext=True, slip=None, fee=None, ext_strict=False, need_cross=False, solo_usd=None):
     """solo_usd: 건별 결과를 볼 때 가정하는 매수 금액(달러). 주면 그 금액만큼의 수량이 팔릴 거래량이 있어야 지정가 체결로 본다.
-    need_cross: True 면 '종가 경매 체결(16:00 봉)이 없는 날'은 안 사진 것으로 본다(민감도 확인용).
-    실제 계좌에서 체결된 매수 65번: 16:00 봉이 있던 60번은 전부 공식 종가에 체결. 없던 날의 주문 6번 중 5번은 체결(마지막 거래가보다 평균 2.8% 싸게), 1번은 미체결."""
+    need_cross: True 면 '종가 경매가 없었거나 100주 미만으로 열린 날'은 안 사진 것으로 본다(민감도 확인용 — 큰 주문은 작은 경매에서 다 안 사질 수 있다).
+    매수가 = 틱 기록의 종가 경매 체결가(PRINTS). 실제 계좌의 매수 65번 전부 이 가격에 체결됐고, 한도보다 높아 안 사진 6번도 이 가격으로 설명된다.
+    틱 기록이 없는 신호(자료를 아직 못 받은 날)만 예전 방식: 16:00 봉이 있으면 공식 종가, 없으면 마지막 거래가."""
     d = datetime.strptime(sig['date'], '%Y-%m-%d').date()
     rec = dict(signal_date=sig['date'], ticker=sig['ticker'], strategy=sig['strategy'], n_strat=int(sig['n']), src=sig['src'], px1530=sig['px1530'])
     if bars is None or bars.day(d, 570, 959) is None:
@@ -355,12 +455,15 @@ def solo(sig, bars, official, early, ext=True, slip=None, fee=None, ext_strict=F
     if sig['date'] in early:
         rec.update(solo='early_close'); return rec
     px = bars.last_close(d, T_BUY - 1) or sig['px1530']       # 15:46:00 의 현재가(15:45 봉까지의 마지막 거래가)
-    lim = round_px(px * (1 + LOC_CAP), up=True)
-    x16 = bars.day(d, 960, 960); cross = x16 is not None      # 16:00 봉 = 종가 경매 체결이 있었음
-    # 종가: 경매가 있었으면 공식 종가(없으면 16:00 봉의 첫 가격 = 경매 체결가), 경매가 없었으면 마지막 거래가
-    close = (official.get((sig['ticker'], d)) or float(x16[1][0])) if cross else bars.last_close(d, 959)
-    rec.update(px1546=px, limit=lim, close=close, cross=cross)
-    if close > lim + 1e-9 or (need_cross and not cross):
+    lim = REAL_LIMIT.get((sig['ticker'], sig['date'])) or round_px(px * (1 + LOC_CAP), up=True)      # 실제로 낸 주문이 있으면 그 한도
+    cp = PRINTS.get((sig['ticker'], sig['date']))
+    if cp:                                                    # 틱 기록: 종가 경매 체결가('6'), 경매가 없던 날은 상장 거래소 공식 종가('M')
+        close, cross, csz = cp[0], cp[1] == '6', cp[2]
+    else:
+        x16 = bars.day(d, 960, 960); cross = x16 is not None; csz = 100 if cross else 0
+        close = (official.get((sig['ticker'], d)) or float(x16[1][0])) if cross else bars.last_close(d, 959)
+    rec.update(px1546=px, limit=lim, close=close, cross=cross, cross_sz=csz)
+    if close > lim + 1e-9 or (need_cross and (not cross or csz < 100)):
         rec.update(solo='unfilled'); return rec
     oc = {k[1]: v for k, v in official.items() if k[0] == sig['ticker']}
     ex = position_path(bars, d, close, early=early, official_close=oc, ext=ext, slip=slip, ext_strict=ext_strict, qty=(solo_usd / close if solo_usd else None))
@@ -620,6 +723,7 @@ def summarize(T, E, S, signals):
         solo_win=float((fd['ret_pct'] > 0).mean()) if len(fd) else None,
         buy_days=int(b['signal_date'].nunique()) if len(b) else 0, one_stock_days=int((b.groupby('signal_date').size() == 1).sum()) if len(b) else 0,
         no_cross=int((b['cross'] == False).sum()) if len(b) and 'cross' in b.columns else 0,
+        small_cross=int(((b['cross'] == True) & (b['cross_sz'] < 100)).sum()) if len(b) and 'cross_sz' in b.columns else 0,
         month=month,
         rules=dict(tp=TP, ext_tp=EXT_TP, sl=SL, hold=MAX_HOLD, loc_cap=LOC_CAP, max_pos=MAX_POS, fee_buy=FEE_BUY, fee_sell=FEE_SELL, slip=SLIP, slip_sl=SLIP * SLIP_SL_X),
         updated=datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))
@@ -629,10 +733,10 @@ VARIANTS = (('ext_off', '본장 밖 매도가 한 번도 안 됐다면', dict(ex
             ('ext_strict', '본장 밖 매도를 더 까다롭게(그 분이 목표 위에서 끝나야 체결)', dict(ext_strict=True)),
             ('slip_half', '급하게 팔 때 손해가 절반이라면', dict(slip=SLIP / 2)),
             ('slip_double', '급하게 팔 때 손해가 2배라면', dict(slip=SLIP * 2)),
-            ('need_cross', '종가 경매 체결이 없던 날은 못 샀다면', dict(need_cross=True)),
+            ('need_cross', '종가 경매가 없었거나 100주 미만으로 열린 날은 못 샀다면', dict(need_cross=True)),
             ('tiny', '주문이 아주 작아서 지정가에 닿으면 늘 다 팔린다면', dict(liq=False)))
 MAIN_WORLD = os.environ.get('SIM_WORLD', 'live')
-OUT_COLS = ['signal_date', 'ticker', 'strategy', 'n_strat', 'src', 'status', 'why', 'solo', 'px1530', 'px1546', 'limit', 'close', 'cross', 'qty', 'entry',
+OUT_COLS = ['signal_date', 'ticker', 'strategy', 'n_strat', 'src', 'status', 'why', 'solo', 'px1530', 'px1546', 'limit', 'close', 'cross', 'cross_sz', 'qty', 'entry',
             'acct_exit', 'acct_exit_time', 'acct_exit_px', 'acct_ret_pct', 'cost', 'proceeds', 'pnl', 'exit', 'exit_time', 'exit_px', 'ret_pct', 'hold_days']
 
 
@@ -663,10 +767,15 @@ def live_compare(minutes, official, early):
 
 def live_detail(minutes):
     """실제로 산 종목이 들고 있는 동안 어디까지 갔었나(시장 가격 기록) → data/live_detail.csv
-    산 날 16:00 부터 판 시각까지의 1분봉 최고·최저. 100주 미만 거래는 1분봉 가격에 안 잡힌다."""
+    한국투자 체결 내역에는 '주문을 낸 시각'만 있고 '체결된 시각'은 없다. 그래서 체결 시각은 1분 가격 기록으로 추정한다:
+      주문 뒤 처음으로 체결가 이상에서 거래된 분(없으면 주문 시각). fill_kst 열이 그 추정값.
+    최고·최저는 산 날 16:00 부터 그 시각까지. 100주 미만 거래는 1분 가격 기록에 안 잡힌다."""
     if not os.path.exists('data/live_trade_facts.json'):
         return 0
     F = json.load(open('data/live_trade_facts.json'))
+    hm_of = lambda t: t.hour * 60 + t.minute
+    ses = lambda t: '장전' if 240 <= hm_of(t) < 570 else ('본장' if 570 <= hm_of(t) < 960 else ('장후' if 960 <= hm_of(t) < 1200 else '주간거래'))
+    kst_s = lambda t: t.replace(tzinfo=NY).astimezone(KST).strftime('%m-%d %H:%M')
     rows = []
     for key, v in F.items():
         b = minutes.get((v['symbol'], v['order_date']))
@@ -674,34 +783,110 @@ def live_detail(minutes):
             continue
         d0 = datetime.strptime(v['order_date'], '%Y-%m-%d').date()
         t0 = datetime(d0.year, d0.month, d0.day, 16, 0)
-        t1 = max((datetime.strptime(x['et'], '%Y-%m-%d %H:%M') for x in v.get('sell', []) if x.get('et')), default=None) if v.get('closed') else None
-        hi = lo = None
-        for dd in sorted(b.by):
-            hm, o, h, l, c, vol = b.by[dd]
-            for j in range(len(hm)):
-                t = ts(dd, int(hm[j]))
-                if t < t0 or (t1 is not None and t > t1):
-                    continue
-                if hi is None or h[j] > hi[0]:
-                    hi = (float(h[j]), t)
-                if lo is None or l[j] < lo[0]:
-                    lo = (float(l[j]), t)
-        if hi is None:
+        bars = [(ts(dd, int(hm)), float(h), float(l)) for dd in sorted(b.by) for hm, h, l in zip(b.by[dd][0], b.by[dd][2], b.by[dd][3])]
+        t1 = None; est = False
+        if v.get('closed') and v.get('sell'):
+            last = max(v['sell'], key=lambda x: x['et'])
+            t_ord = datetime.strptime(last['et'], '%Y-%m-%d %H:%M'); t1 = t_ord
+            if last['kind'] in ('익절 +5%', '익절(시작가)') or '+' in last['kind']:      # 걸어 두는 지정가: 주문 뒤 그 가격 이상에서 처음 거래된 분
+                nxt = [t for t, h, l in bars if t >= t_ord and t <= t_ord + timedelta(hours=16) and h >= float(last['px']) - 1e-9]
+                if nxt:
+                    t1 = nxt[0]; est = t1 != t_ord
+        win = [(t, h, l) for t, h, l in bars if t >= t0 and (t1 is None or t <= t1)]
+        if not win:
             continue
-        ses = lambda t: '장전' if 240 <= t.hour * 60 + t.minute < 570 else ('본장' if 570 <= t.hour * 60 + t.minute < 960 else ('장후' if 960 <= t.hour * 60 + t.minute < 1200 else '주간거래'))
-        kst_s = lambda t: t.replace(tzinfo=NY).astimezone(KST).strftime('%m-%d %H:%M')
+        hi = max(win, key=lambda x: x[1]); lo = min(win, key=lambda x: x[2])
         px = float(v['buy_px'])
-        rows.append(dict(order_date=v['order_date'], symbol=v['symbol'], max_px=round(hi[0], 4), max_pct=round((hi[0] / px - 1) * 100, 1), max_kst=kst_s(hi[1]), max_ses=ses(hi[1]),
-                         min_px=round(lo[0], 4), min_pct=round((lo[0] / px - 1) * 100, 1), min_kst=kst_s(lo[1]), min_ses=ses(lo[1])))
+        rows.append(dict(order_date=v['order_date'], symbol=v['symbol'], max_px=round(hi[1], 4), max_pct=round((hi[1] / px - 1) * 100, 1), max_kst=kst_s(hi[0]), max_ses=ses(hi[0]),
+                         min_px=round(lo[2], 4), min_pct=round((lo[2] / px - 1) * 100, 1), min_kst=kst_s(lo[0]), min_ses=ses(lo[0]),
+                         fill_kst=kst_s(t1) if (t1 is not None and est) else '', fill_ses=ses(t1) if (t1 is not None and est) else ''))
     if rows:
         pd.DataFrame(rows).to_csv('data/live_detail.csv', index=False)
     return len(rows)
+
+
+def fidelity(minutes, facts_path=FACTS_FILE, trades_path=LIVE_TRADES):
+    """시뮬레이션의 가정을 실제 계좌 기록과 맞춰 본다(앱에 그대로 보여 준다). 실제 기록이 없으면 None.
+      buy_px   실제 매수 체결가 = 시뮬레이션 매수가(틱 기록의 종가 경매 체결가)인 건수
+      buy_fill 실제 주문(체결 + 미체결)의 체결 여부 = '종가 경매 가격 ≤ 주문 한도' 로 맞는 건수
+      tp       실제 본장 익절 중, 그날 1분 기록에 그 가격 이상의 거래가 있는 건수
+      tp_miss  반대 경우: 1분 기록으로는 +5% 목표가 위 거래가 있었는데(시뮬레이션이라면 익절) 실제로는 안 팔린 것 — 시뮬레이션이 실제보다 좋게 나오는 쪽"""
+    if not (os.path.exists(facts_path) and os.path.exists(trades_path)):
+        return None
+    F = json.load(open(facts_path)); lt = pd.read_csv(trades_path, dtype=str, keep_default_na=False)
+    out = dict(buy_n=0, buy_px_ok=0, buy_px_diff=[], order_n=0, order_fill_ok=0, order_fill_diff=[], tp_n=0, tp_ok=0, tp_diff=[], other_n=0, tp_miss=[])
+    for k, v in F.items():
+        d, t = k.split('|'); cp = PRINTS.get((t, d))
+        if not v.get('buy'):
+            continue
+        out['buy_n'] += 1
+        if cp and abs(cp[0] - float(v['buy_px'])) < 0.00051:
+            out['buy_px_ok'] += 1
+        else:
+            out['buy_px_diff'].append(dict(key=k, real=v['buy_px'], sim=cp[0] if cp else None))
+    for r in lt.itertuples():
+        lim = REAL_LIMIT.get((r.symbol, r.order_date)); cp = PRINTS.get((r.symbol, r.order_date))
+        if lim is None or cp is None or r.status not in ('closed', 'open', 'unfilled'):
+            continue
+        out['order_n'] += 1; real = r.status != 'unfilled'; sim = cp[0] <= lim + 1e-9
+        if real == sim:
+            out['order_fill_ok'] += 1
+        else:
+            out['order_fill_diff'].append(dict(key=f'{r.order_date}|{r.symbol}', real='체결' if real else '미체결', close=cp[0], limit=lim))
+    for k, v in F.items():
+        if not v.get('closed'):
+            continue
+        d, t = k.split('|'); bars = minutes.get((t, d))
+        if bars is None:
+            continue
+        d0 = datetime.strptime(d, '%Y-%m-%d').date(); avg = float(v['buy_px']); tgt = round_px(avg * (1 + TP) + 1e-9)
+        last = max(v['sell'], key=lambda x: x['et']); t_exit = datetime.strptime(last['et'], '%Y-%m-%d %H:%M')
+        if v['kind'] in ('익절 +5%', '익절(시작가)'):                # 실제 본장 익절 → 그날 1분 기록에 그 가격 이상 거래가 있나
+            out['tp_n'] += 1; ok = True
+            for s_ in v['sell']:
+                if not s_['kind'].startswith('익절'):
+                    continue
+                x = bars.day(datetime.strptime(s_['et'][:10], '%Y-%m-%d').date(), 570, 959)
+                if x is None or not (x[2] >= float(s_['px']) - 0.0051).any():
+                    ok = False
+            out['tp_ok'] += ok
+            if not ok:
+                out['tp_diff'].append(k)
+            continue
+        if v['kind'].startswith('직접 매도') or '+' in v['kind']:      # 사람이 직접 판 것 · 본장 밖 매도는 본장 익절과 견줄 수 없음
+            continue
+        out['other_n'] += 1
+        dd = d0; hit = None
+        while hit is None:
+            dd = next_day(dd)
+            if dd > t_exit.date():
+                break
+            x = bars.day(dd, 570, 959)
+            if x is None:
+                continue
+            for j in range(len(x[0])):
+                tm = datetime(dd.year, dd.month, dd.day, int(x[0][j]) // 60, int(x[0][j]) % 60)
+                if tm >= t_exit:
+                    break
+                first = int(x[0][j]) == 570                       # 09:30 봉: 주문이 30초쯤 들어가므로 시작가가 목표 위이거나 그 분이 목표 위에서 끝났을 때만
+                if (first and (x[1][j] >= tgt - 1e-9 or x[4][j] > tgt + 1e-9)) or (not first and through(x[2][j], tgt)):
+                    hit = dict(key=k, when=tm.strftime('%Y-%m-%d %H:%M'), high=float(x[2][j]), target=tgt, vol=int(x[5][j]), real=v['kind'], real_pct=v['ret_pct']); break
+        if hit:
+            out['tp_miss'].append(hit)
+    return out
 
 
 def main():
     sigs = {w: load_signals(w) for w in ('live', 'fix')}
     union = pd.concat(sigs.values()).drop_duplicates(['date', 'ticker'])
     src = os.environ.get('SIM_DATA', '')
+    if not src:                                              # GitHub Actions: 새 신호의 종가 경매 체결 기록을 받아 둔다(시세 조회만)
+        try:
+            fetch_close_prints(union)
+        except Exception as e:
+            print('  종가 경매 체결 기록 받기 실패(있는 것만 씀):', type(e).__name__, str(e)[:100])
+    PRINTS.clear(); PRINTS.update(load_close_prints())
+    REAL_LIMIT.clear(); REAL_LIMIT.update(load_real_limits())
     minutes, official, early, _ = load_dir(src) if src else fetch_inputs(union)
     out = {}
     for w, sig in sigs.items():
@@ -743,6 +928,7 @@ def main():
     try:                                                     # 실제 계좌와 나란히 볼 것 + 보유 중 최고·최저가
         J['live_compare'] = live_compare(minutes, official, early)
         J['live_detail_rows'] = live_detail(minutes)
+        J['fidelity'] = fidelity(minutes)
     except Exception as e:
         print('  실제 계좌 비교 자료 만들기 실패:', type(e).__name__, str(e)[:120]); J['live_compare'] = None
     json.dump(J, open('data/sim_realistic.json', 'w'), ensure_ascii=False, indent=1, default=str)

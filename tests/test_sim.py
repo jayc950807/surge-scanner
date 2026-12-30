@@ -328,3 +328,80 @@ def test_overnight_minutes_come_from_overnight_venue_only():
     X = S.merge_overnight(M, B).sort_values('t')
     assert list(X['t'].dt.strftime('%d %H:%M')) == ['14 15:59', '14 22:00', '15 04:00'] and list(X['h']) == [2, 3, 2]
     assert len(S.merge_overnight(M, None)) == 2                                  # 야간 거래소 자료가 없으면 야간 봉은 아예 없음
+
+
+# ─── 매수가 = 종가 경매 체결가(틱 기록) · 실제 주문 한도 ──────────────────────
+def _prints_csv(tmp_path, rows):
+    p = tmp_path / 'close_prints.csv'
+    pd.DataFrame(rows, columns=S.PRINT_COLS).to_csv(p, index=False)
+    return str(p)
+
+
+def test_close_print_pick(tmp_path):
+    p = _prints_csv(tmp_path, [
+        # 실제 사례(IPXG 2026-12-01): Arca 의 'M'은 마지막 큰 체결가(7.22), 상장 거래소 경매 체결은 25주 7.13 → 7.13
+        ('2026-12-01', 'IPXG', '16:00:00.130', '7.22', '350', '@M', 'P'), ('2026-12-01', 'IPXG', '16:00:00.291', '7.13', '25', '@6I', 'Q'), ('2026-12-01', 'IPXG', '16:00:00.291', '7.13', '25', '@M', 'Q'),
+        # 경매 체결이 둘(다른 거래소의 작은 것 + 상장 거래소의 큰 것) → 상장 거래소 것
+        ('2026-07-30', 'CVLG', '16:00:00.536', '36.83', '150', ' 6X', 'T'), ('2026-07-30', 'CVLG', '16:00:03.073', '36.85', '55418', ' 6', 'N'),
+        # 경매가 없던 날: 상장 거래소의 공식 종가('M')만 — Arca·다른 거래소 것은 쓰지 않는다
+        ('2026-06-05', 'SORA', '16:00:00.131', '2.41', '215', '@M', 'P'), ('2026-06-05', 'SORA', '16:00:00.659', '2.29', '1', '@M', 'Q'),
+        ('2026-01-02', 'NONE', '', '', '', '', '')])                      # 기록 없음(빈 줄) → 결과에 없음
+    P = S.load_close_prints(p)
+    assert P[('IPXG', '2026-12-01')] == (7.13, '6', 25)
+    assert P[('CVLG', '2026-07-30')] == (36.85, '6', 55418)
+    assert P[('SORA', '2026-06-05')] == (2.29, 'M', 1)
+    assert ('NONE', '2026-01-02') not in P
+
+
+def test_solo_uses_auction_print_and_real_limit():
+    sig = dict(date='2026-10-19', ticker='AAA', n=1, strategy='1', px1530=2.0, src='t')
+    bars = S.Bars(mkv([(D0, '09:30', 2, 2, 2, 2, 100), (D0, '15:45', 2, 2, 2, 2, 100), (D0, '15:59', 2.10, 2.10, 2.10, 2.10, 100)]), D0)   # 16:00 봉 없음, 마지막 거래 2.10
+    try:
+        S.PRINTS[('AAA', '2026-10-19')] = (2.03, '6', 25)               # 작은 경매 체결(1분 기록에 안 잡힘)
+        r = S.solo(sig, bars, {}, set())
+        assert r['solo'] == 'filled' and r['entry'] == 2.03 and r['cross'] and r['cross_sz'] == 25 and r['limit'] == 2.06
+        assert S.solo(sig, bars, {}, set(), need_cross=True)['solo'] == 'unfilled'      # 100주 미만 경매 → 큰 주문은 못 산 것으로 보는 가정
+        S.PRINTS[('AAA', '2026-10-19')] = (2.07, '6', 500)              # 종가가 추정 한도(2.06)보다 높음 → 안 사짐
+        assert S.solo(sig, bars, {}, set())['solo'] == 'unfilled'
+        S.REAL_LIMIT[('AAA', '2026-10-19')] = 2.08                      # 실제로 낸 주문의 한도가 2.08 이었다면 사진 것
+        r = S.solo(sig, bars, {}, set())
+        assert r['solo'] == 'filled' and r['entry'] == 2.07 and r['limit'] == 2.08
+        S.PRINTS[('AAA', '2026-10-19')] = (2.00, 'M', 10)               # 경매가 없던 날: 공식 종가에 산 것으로(가정) — need_cross 면 못 산 것
+        r = S.solo(sig, bars, {}, set())
+        assert r['solo'] == 'filled' and r['entry'] == 2.00 and not r['cross']
+        assert S.solo(sig, bars, {}, set(), need_cross=True)['solo'] == 'unfilled'
+    finally:
+        S.PRINTS.clear(); S.REAL_LIMIT.clear()
+
+
+def test_real_limits_loader(tmp_path):
+    import json
+    t = tmp_path / 'lt.csv'; f = tmp_path / 'facts.json'
+    pd.DataFrame([dict(order_date='2026-11-18', symbol='SGLD', limit_px='2.53', status='unfilled'), dict(order_date='2026-12-15', symbol='SONM', limit_px='', status='closed')]).to_csv(t, index=False)
+    json.dump({'2026-12-15|SONM': dict(buy=[dict(cap=1.33, px=1.31, qty=11)])}, open(f, 'w'))
+    L = S.load_real_limits(str(f), str(t))
+    assert L == {('SGLD', '2026-11-18'): 2.53, ('SONM', '2026-12-15'): 1.33}
+
+
+def test_fidelity_counts(tmp_path):
+    import json
+    # 실제 거래 둘: A 는 다음 날 목표가(2.10)에 익절, B 는 목표가 위 거래가 한 번 있었지만(1분 기록) 실제로는 만기까지 감
+    f = tmp_path / 'facts.json'; t = tmp_path / 'lt.csv'
+    json.dump({'2026-10-19|AAA': dict(buy=[dict(cap=2.06, px=2.0, qty=1)], buy_px=2.0, closed=True, kind='익절 +5%', ret_pct=5.0,
+                                      sell=[dict(et='2026-10-20 09:30', px=2.10, kind='익절 +5%', qty=1)]),
+               '2026-10-19|BBB': dict(buy=[dict(cap=2.06, px=2.0, qty=1)], buy_px=2.0, closed=True, kind='만기', ret_pct=-5.0,
+                                      sell=[dict(et='2026-10-21 15:40', px=1.90, kind='만기', qty=1)])}, open(f, 'w'))
+    pd.DataFrame([dict(order_date='2026-10-19', symbol='AAA', limit_px='', status='closed'), dict(order_date='2026-10-19', symbol='BBB', limit_px='', status='closed'),
+                  dict(order_date='2026-10-19', symbol='CCC', limit_px='2.06', status='unfilled')]).to_csv(t, index=False)
+    a = S.Bars(mkv([(D0, '15:45', 2, 2, 2, 2, 100), (D1, '09:30', 2, 2, 2, 2, 100), (D1, '10:00', 2.05, 2.12, 2.05, 2.11, 500)]), D0)
+    b = S.Bars(mkv([(D0, '15:45', 2, 2, 2, 2, 100), (D1, '09:30', 2, 2, 2, 2, 100), (D1, '09:56', 2.2, 2.2, 2.2, 2.2, 1000), (D2, '15:39', 1.9, 1.9, 1.9, 1.9, 100)]), D0)
+    try:
+        S.PRINTS.update({('AAA', '2026-10-19'): (2.0, '6', 300), ('BBB', '2026-10-19'): (2.0, '6', 300), ('CCC', '2026-10-19'): (2.10, '6', 300)})
+        S.REAL_LIMIT.update(S.load_real_limits(str(f), str(t)))
+        r = S.fidelity({('AAA', '2026-10-19'): a, ('BBB', '2026-10-19'): b}, str(f), str(t))
+    finally:
+        S.PRINTS.clear(); S.REAL_LIMIT.clear()
+    assert (r['buy_n'], r['buy_px_ok']) == (2, 2)
+    assert (r['order_n'], r['order_fill_ok']) == (3, 3)                # 체결 2 + 미체결 1(종가 2.10 > 한도 2.06) 모두 설명됨
+    assert (r['tp_n'], r['tp_ok']) == (1, 1)
+    assert r['other_n'] == 1 and len(r['tp_miss']) == 1 and r['tp_miss'][0]['key'] == '2026-10-19|BBB' and r['tp_miss'][0]['when'] == '2026-10-20 09:56'

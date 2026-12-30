@@ -23,7 +23,7 @@
 "qty": 3,
 "px": 3.05,
 "ord_px": 3.05,
-"kind": "익절(시작가)",
+"kind": "직접 매도(앱)",
 "media": "모바일"
 }
 ],
@@ -32,10 +32,10 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 2.79,
-"net": 2.74,
+"net": 2.7441,
 "ret_pct": 43.87,
 "net_pct": 43.15,
-"kind": "익절(시작가)"
+"kind": "직접 매도(앱)"
 },
 "2026-10-28|UPC": {
 "order_date": "2026-10-28",
@@ -66,11 +66,11 @@
 }
 ],
 "sold": 43,
-"sell_amt": 69.06,
+"sell_amt": 69.058,
 "sell_cost": 0.18,
 "closed": true,
-"gross": -13.93,
-"net": -14.32,
+"gross": -13.932,
+"net": -14.3195,
 "ret_pct": -16.79,
 "net_pct": -17.25,
 "kind": "손절"
@@ -108,7 +108,7 @@
 "sell_cost": 0.09,
 "closed": true,
 "gross": 1.53,
-"net": 1.36,
+"net": 1.3593,
 "ret_pct": 4.74,
 "net_pct": 4.21,
 "kind": "익절 +5%"
@@ -146,7 +146,7 @@
 "sell_cost": 0.08,
 "closed": true,
 "gross": -3.8,
-"net": -3.96,
+"net": -3.9631,
 "ret_pct": -11.43,
 "net_pct": -11.92,
 "kind": "손절"
@@ -184,7 +184,7 @@
 "sell_cost": 0.05,
 "closed": true,
 "gross": 0.85,
-"net": 0.76,
+"net": 0.7566,
 "ret_pct": 4.9,
 "net_pct": 4.36,
 "kind": "익절 +5%"
@@ -218,11 +218,11 @@
 }
 ],
 "sold": 11,
-"sell_amt": 9.4,
+"sell_amt": 9.405,
 "sell_cost": 0.03,
 "closed": true,
-"gross": -8.42,
-"net": -8.49,
+"gross": -8.415,
+"net": -8.4895,
 "ret_pct": -47.22,
 "net_pct": -47.64,
 "kind": "손절"
@@ -260,7 +260,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.35,
-"net": 0.31,
+"net": 0.3124,
 "ret_pct": 4.96,
 "net_pct": 4.43,
 "kind": "익절 +5%"
@@ -289,7 +289,7 @@
 "qty": 5,
 "px": 1.35,
 "ord_px": 1.35,
-"kind": "손절",
+"kind": "익절(시작가)",
 "media": "OpenAPI"
 }
 ],
@@ -298,10 +298,10 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.25,
-"net": 0.21,
+"net": 0.2137,
 "ret_pct": 3.85,
 "net_pct": 3.29,
-"kind": "손절"
+"kind": "익절(시작가)"
 },
 "2026-11-03|ICU": {
 "order_date": "2026-11-03",
@@ -336,7 +336,7 @@
 "sell_cost": 0.14,
 "closed": true,
 "gross": -2.32,
-"net": -2.61,
+"net": -2.605,
 "ret_pct": -4.0,
 "net_pct": -4.49,
 "kind": "만기(종가)"
@@ -374,7 +374,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": 0.14,
-"net": 0.12,
+"net": 0.1227,
 "ret_pct": 4.79,
 "net_pct": 4.2,
 "kind": "익절 +5%"
@@ -412,7 +412,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": 0.09,
-"net": 0.08,
+"net": 0.0752,
 "ret_pct": 4.69,
 "net_pct": 3.92,
 "kind": "익절 +5%"
@@ -422,7 +422,7 @@
 "symbol": "DRIO",
 "qty": 11,
 "buy_px": 2.375,
-"buy_amt": 26.12,
+"buy_amt": 26.125,
 "buy_fee": 0.0653,
 "buy": [
 {
@@ -446,11 +446,11 @@
 }
 ],
 "sold": 11,
-"sell_amt": 22.1,
+"sell_amt": 22.105,
 "sell_cost": 0.06,
 "closed": true,
 "gross": -4.02,
-"net": -4.15,
+"net": -4.1453,
 "ret_pct": -15.39,
 "net_pct": -15.87,
 "kind": "손절"
@@ -460,7 +460,7 @@
 "symbol": "SCAG",
 "qty": 27,
 "buy_px": 0.9824,
-"buy_amt": 26.52,
+"buy_amt": 26.5248,
 "buy_fee": 0.0663,
 "buy": [
 {
@@ -484,11 +484,11 @@
 }
 ],
 "sold": 27,
-"sell_amt": 23.09,
+"sell_amt": 23.0877,
 "sell_cost": 0.06,
 "closed": true,
-"gross": -3.44,
-"net": -3.56,
+"gross": -3.4371,
+"net": -3.5634,
 "ret_pct": -12.96,
 "net_pct": -13.43,
 "kind": "손절"
@@ -526,7 +526,7 @@
 "sell_cost": 0.07,
 "closed": true,
 "gross": 1.1,
-"net": 0.97,
+"net": 0.9684,
 "ret_pct": 4.46,
 "net_pct": 3.93,
 "kind": "익절 +5%"
@@ -564,7 +564,7 @@
 "sell_cost": 0.05,
 "closed": true,
 "gross": -2.64,
-"net": -2.75,
+"net": -2.7455,
 "ret_pct": -11.89,
 "net_pct": -12.37,
 "kind": "손절"
@@ -602,7 +602,7 @@
 "sell_cost": 0.05,
 "closed": true,
 "gross": -1.41,
-"net": -1.51,
+"net": -1.5068,
 "ret_pct": -7.53,
 "net_pct": -8.05,
 "kind": "만기(종가)"
@@ -640,7 +640,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 0.56,
-"net": 0.5,
+"net": 0.5019,
 "ret_pct": 4.98,
 "net_pct": 4.47,
 "kind": "만기(종가)"
@@ -678,7 +678,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 0.45,
-"net": 0.39,
+"net": 0.3939,
 "ret_pct": 4.31,
 "net_pct": 3.77,
 "kind": "익절 +5%"
@@ -716,7 +716,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": -0.91,
-"net": -0.95,
+"net": -0.946,
 "ret_pct": -14.2,
 "net_pct": -14.76,
 "kind": "만기(종가)"
@@ -754,7 +754,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": -0.35,
-"net": -0.41,
+"net": -0.4069,
 "ret_pct": -3.26,
 "net_pct": -3.78,
 "kind": "만기(종가)"
@@ -764,7 +764,7 @@
 "symbol": "FKWL",
 "qty": 1,
 "buy_px": 1.425,
-"buy_amt": 1.43,
+"buy_amt": 1.425,
 "buy_fee": 0.0036,
 "buy": [
 {
@@ -791,8 +791,8 @@
 "sell_amt": 1.49,
 "sell_cost": 0.01,
 "closed": true,
-"gross": 0.06,
-"net": 0.05,
+"gross": 0.065,
+"net": 0.0514,
 "ret_pct": 4.56,
 "net_pct": 3.61,
 "kind": "익절 +5%"
@@ -830,7 +830,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": -0.09,
-"net": -0.1,
+"net": -0.1044,
 "ret_pct": -5.14,
 "net_pct": -5.96,
 "kind": "만기(종가)"
@@ -868,7 +868,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": -0.19,
-"net": -0.2,
+"net": -0.2035,
 "ret_pct": -13.38,
 "net_pct": -14.33,
 "kind": "만기(종가)"
@@ -906,7 +906,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": 0.09,
-"net": 0.08,
+"net": 0.0755,
 "ret_pct": 5.0,
 "net_pct": 4.19,
 "kind": "익절 +5%"
@@ -940,11 +940,11 @@
 }
 ],
 "sold": 2,
-"sell_amt": 2.6,
+"sell_amt": 2.6004,
 "sell_cost": 0.01,
 "closed": true,
-"gross": 0.14,
-"net": 0.12,
+"gross": 0.1404,
+"net": 0.1243,
 "ret_pct": 5.71,
 "net_pct": 5.05,
 "kind": "익절 +5%"
@@ -982,7 +982,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": 0.08,
-"net": 0.07,
+"net": 0.0659,
 "ret_pct": 4.88,
 "net_pct": 4.02,
 "kind": "익절 +5%"
@@ -1020,7 +1020,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": 0.09,
-"net": 0.08,
+"net": 0.0752,
 "ret_pct": 4.66,
 "net_pct": 3.9,
 "kind": "익절 +5%"
@@ -1058,7 +1058,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": -0.19,
-"net": -0.21,
+"net": -0.2069,
 "ret_pct": -6.93,
 "net_pct": -7.55,
 "kind": "만기(종가)"
@@ -1134,7 +1134,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.24,
-"net": 0.21,
+"net": 0.2073,
 "ret_pct": 4.72,
 "net_pct": 4.08,
 "kind": "익절 +5%"
@@ -1172,7 +1172,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": 0.17,
-"net": 0.15,
+"net": 0.151,
 "ret_pct": 4.75,
 "net_pct": 4.22,
 "kind": "익절 +5%"
@@ -1206,11 +1206,11 @@
 }
 ],
 "sold": 3,
-"sell_amt": 2.97,
+"sell_amt": 2.9682,
 "sell_cost": 0.01,
 "closed": true,
-"gross": -0.96,
-"net": -0.98,
+"gross": -0.9618,
+"net": -0.9816,
 "ret_pct": -24.47,
 "net_pct": -24.98,
 "kind": "손절"
@@ -1248,7 +1248,7 @@
 "sell_cost": 0.01,
 "closed": true,
 "gross": 0.17,
-"net": 0.15,
+"net": 0.1515,
 "ret_pct": 4.99,
 "net_pct": 4.44,
 "kind": "익절 +5%"
@@ -1286,7 +1286,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.32,
-"net": 0.29,
+"net": 0.2874,
 "ret_pct": 6.35,
 "net_pct": 5.7,
 "kind": "익절 +5%"
@@ -1324,7 +1324,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.18,
-"net": 0.15,
+"net": 0.1503,
 "ret_pct": 4.64,
 "net_pct": 3.87,
 "kind": "익절 +5%"
@@ -1362,7 +1362,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.46,
-"net": 0.43,
+"net": 0.4297,
 "ret_pct": 11.17,
 "net_pct": 10.43,
 "kind": "익절(시작가)"
@@ -1400,7 +1400,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.24,
-"net": 0.21,
+"net": 0.207,
 "ret_pct": 4.62,
 "net_pct": 3.98,
 "kind": "익절 +5%"
@@ -1438,7 +1438,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.3,
-"net": 0.27,
+"net": 0.2681,
 "ret_pct": 6.29,
 "net_pct": 5.62,
 "kind": "익절(시작가)"
@@ -1472,11 +1472,11 @@
 }
 ],
 "sold": 3,
-"sell_amt": 6.23,
+"sell_amt": 6.2304,
 "sell_cost": 0.02,
 "closed": true,
-"gross": 0.62,
-"net": 0.59,
+"gross": 0.6204,
+"net": 0.5864,
 "ret_pct": 11.06,
 "net_pct": 10.45,
 "kind": "익절(시작가)"
@@ -1514,7 +1514,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.3,
-"net": 0.27,
+"net": 0.2679,
 "ret_pct": 6.22,
 "net_pct": 5.56,
 "kind": "익절 +5%"
@@ -1552,7 +1552,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.78,
-"net": 0.74,
+"net": 0.745,
 "ret_pct": 13.0,
 "net_pct": 12.42,
 "kind": "익절(시작가)"
@@ -1590,7 +1590,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 0.39,
-"net": 0.34,
+"net": 0.3404,
 "ret_pct": 4.98,
 "net_pct": 4.35,
 "kind": "익절 +5%"
@@ -1628,7 +1628,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 0.4,
-"net": 0.35,
+"net": 0.3499,
 "ret_pct": 4.98,
 "net_pct": 4.35,
 "kind": "익절 +5%"
@@ -1666,7 +1666,7 @@
 "sell_cost": 0.02,
 "closed": true,
 "gross": 0.35,
-"net": 0.31,
+"net": 0.3115,
 "ret_pct": 4.73,
 "net_pct": 4.21,
 "kind": "익절 +5%"
@@ -1704,7 +1704,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 0.45,
-"net": 0.4,
+"net": 0.3974,
 "ret_pct": 4.97,
 "net_pct": 4.39,
 "kind": "익절 +5%"
@@ -1742,7 +1742,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 0.4,
-"net": 0.35,
+"net": 0.3492,
 "ret_pct": 4.82,
 "net_pct": 4.21,
 "kind": "익절 +5%"
@@ -1780,7 +1780,7 @@
 "sell_cost": 0.13,
 "closed": true,
 "gross": -1.32,
-"net": -1.47,
+"net": -1.4656,
 "ret_pct": -21.09,
 "net_pct": -23.41,
 "kind": "손절"
@@ -1790,7 +1790,7 @@
 "symbol": "SUPX",
 "qty": 19,
 "buy_px": 2.455,
-"buy_amt": 46.65,
+"buy_amt": 46.645,
 "buy_fee": 0.1166,
 "buy": [
 {
@@ -1817,8 +1817,8 @@
 "sell_amt": 48.83,
 "sell_cost": 0.13,
 "closed": true,
-"gross": 2.18,
-"net": 1.94,
+"gross": 2.185,
+"net": 1.9384,
 "ret_pct": 4.68,
 "net_pct": 4.16,
 "kind": "익절 +5%"
@@ -1856,7 +1856,7 @@
 "sell_cost": 0.13,
 "closed": true,
 "gross": 2.4,
-"net": 2.15,
+"net": 2.1474,
 "ret_pct": 4.89,
 "net_pct": 4.38,
 "kind": "익절 +5%"
@@ -1894,7 +1894,7 @@
 "sell_cost": 0.14,
 "closed": true,
 "gross": 2.48,
-"net": 2.22,
+"net": 2.2152,
 "ret_pct": 4.97,
 "net_pct": 4.44,
 "kind": "익절 +5%"
@@ -1932,7 +1932,7 @@
 "sell_cost": 0.07,
 "closed": true,
 "gross": 1.9,
-"net": 1.77,
+"net": 1.7728,
 "ret_pct": 8.3,
 "net_pct": 7.75,
 "kind": "익절(시작가)"
@@ -1970,7 +1970,7 @@
 "sell_cost": 0.07,
 "closed": true,
 "gross": -4.64,
-"net": -4.79,
+"net": -4.7868,
 "ret_pct": -15.1,
 "net_pct": -15.58,
 "kind": "만기(종가)"
@@ -2008,7 +2008,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 0.44,
-"net": 0.39,
+"net": 0.3864,
 "ret_pct": 4.66,
 "net_pct": 4.09,
 "kind": "익절 +5%"
@@ -2046,7 +2046,7 @@
 "sell_cost": 0.03,
 "closed": true,
 "gross": 0.49,
-"net": 0.44,
+"net": 0.439,
 "ret_pct": 5.83,
 "net_pct": 5.23,
 "kind": "익절 +5%"
@@ -2080,11 +2080,11 @@
 }
 ],
 "sold": 7,
-"sell_amt": 5.98,
+"sell_amt": 5.9822,
 "sell_cost": 0.02,
 "closed": true,
-"gross": -1.58,
-"net": -1.62,
+"gross": -1.5778,
+"net": -1.6167,
 "ret_pct": -20.87,
 "net_pct": -21.38,
 "kind": "손절"
@@ -2122,7 +2122,7 @@
 "sell_cost": 0.06,
 "closed": true,
 "gross": 0.96,
-"net": 0.85,
+"net": 0.8505,
 "ret_pct": 4.85,
 "net_pct": 4.3,
 "kind": "익절 +5%"
@@ -2160,7 +2160,7 @@
 "sell_cost": 0.13,
 "closed": true,
 "gross": 2.32,
-"net": 2.07,
+"net": 2.0734,
 "ret_pct": 4.97,
 "net_pct": 4.45,
 "kind": "익절 +5%"
@@ -2198,7 +2198,7 @@
 "sell_cost": 0.15,
 "closed": true,
 "gross": 2.64,
-"net": 2.36,
+"net": 2.3558,
 "ret_pct": 4.92,
 "net_pct": 4.39,
 "kind": "익절 +5%"
@@ -2236,7 +2236,7 @@
 "sell_cost": 0.42,
 "closed": true,
 "gross": -26.1,
-"net": -27.0,
+"net": -27.0022,
 "ret_pct": -13.53,
 "net_pct": -14.0,
 "kind": "만기(종가)"
@@ -2283,7 +2283,7 @@
 "sell_cost": 0.05,
 "closed": true,
 "gross": 0.7,
-"net": 0.61,
+"net": 0.614,
 "ret_pct": 4.86,
 "net_pct": 4.26,
 "kind": "익절 +5%"
@@ -2317,11 +2317,11 @@
 }
 ],
 "sold": 1,
-"sell_amt": 1.62,
+"sell_amt": 1.625,
 "sell_cost": 0.01,
 "closed": true,
-"gross": -0.17,
-"net": -0.18,
+"gross": -0.165,
+"net": -0.1795,
 "ret_pct": -9.22,
 "net_pct": -10.03,
 "kind": "만기"
@@ -2359,7 +2359,7 @@
 "sell_cost": 0.5,
 "closed": true,
 "gross": 26.23,
-"net": 25.3,
+"net": 25.3015,
 "ret_pct": 15.3,
 "net_pct": 14.76,
 "kind": "장전 +15%"
@@ -2397,7 +2397,7 @@
 "sell_cost": 0.85,
 "closed": true,
 "gross": 24.0,
-"net": 22.75,
+"net": 22.7528,
 "ret_pct": 15.11,
 "net_pct": 14.32,
 "kind": "장후 +15%"
@@ -2435,7 +2435,7 @@
 "sell_cost": 0.61,
 "closed": true,
 "gross": 29.11,
-"net": 27.97,
+"net": 27.9657,
 "ret_pct": 13.62,
 "net_pct": 13.09,
 "kind": "익절(시작가)"
@@ -2473,7 +2473,7 @@
 "sell_cost": 0.67,
 "closed": true,
 "gross": 11.1,
-"net": 9.8,
+"net": 9.7973,
 "ret_pct": 4.39,
 "net_pct": 3.87,
 "kind": "익절 +5%"

@@ -137,13 +137,18 @@ def et_of(kr_date, kr_time):
         return None
 
 
-def sell_kind(et, ord_px, price, avg):
-    """매도 한 건이 '어떤 주문'이었는지 — 주문 시각과 주문가(한국투자 원본)로만 판단한다.
+def sell_kind(et, ord_px, price, avg, media=''):
+    """매도 한 건이 '어떤 주문'이었는지 — 주문 시각·주문가·주문 경로(한국투자 원본)로만 판단한다.
+    주문 경로가 OpenAPI 가 아님(모바일 등) = 봇이 아니라 사람이 앱에서 직접 낸 주문
     장전(04:00~09:30)·한국 낮 주간거래(20:00~04:00)·장후(16:00~20:00)에 낸 주문 = 본장 밖 지정가(+15%, 예전 +20%)
-    본장: 주문가 0 = 종가에 파는 주문(만기) · 주문가가 +5% 목표와 같음 = 익절 · 목표보다 높음 = 시작가가 이미 목표 위라 현재가 근처에 판 것
-          주문가가 목표보다 낮음 = 바로 파는 주문 → 15:40 이후면 만기, 그 전이면 손절"""
+    본장: 주문가 0 = 종가에 파는 주문(만기) · 주문가가 +5% 목표와 같음 = 익절
+          주문가가 목표와 다르지만 산 값 이상 = 장 시작가가 이미 목표 위라 현재가 근처에 판 것
+            (지금 규칙은 목표가 아래로는 안 내지만, 2026-11 초에는 '현재가 −1%'라 목표보다 조금 낮을 수 있었다 — 11-03 XTND 로그로 확인)
+          주문가가 산 값보다 낮음 = 바로 파는 주문 → 15:40 이후면 만기, 그 전이면 손절"""
     if et is None or not avg:
         return ''
+    if media and media != 'OpenAPI':
+        return '직접 매도(앱)'
     hm = et.hour * 60 + et.minute
     tgt = int(avg * 1.05 * 100 + 1e-6) / 100 if avg >= 1 else int(avg * 1.05 * 10000 + 1e-6) / 10000
     pct = round((ord_px / avg - 1) * 100) if ord_px else 0
@@ -155,8 +160,10 @@ def sell_kind(et, ord_px, price, avg):
         return f'장후 +{pct}%'
     if not ord_px:
         return '만기(종가)'
-    if ord_px >= tgt - 1e-9:
-        return '익절 +5%' if ord_px <= tgt + 1e-9 else '익절(시작가)'
+    if abs(ord_px - tgt) <= 1e-9:
+        return '익절 +5%'
+    if ord_px >= avg - 1e-9:
+        return '익절(시작가)'
     return '만기' if hm >= 15 * 60 + 40 else '손절'
 
 
@@ -178,7 +185,7 @@ def trade_facts(df, rz):
         if not buys:
             continue
         bq = sum(f['qty'] for f in buys); bamt = sum(f['qty'] * f['price'] for f in buys); avg = bamt / bq
-        rec = dict(order_date=r['order_date'], symbol=r['symbol'], qty=bq, buy_px=round(avg, 4), buy_amt=round(bamt, 2), buy_fee=round(bamt * BUY_FEE, 4), buy=[], sell=[])
+        rec = dict(order_date=r['order_date'], symbol=r['symbol'], qty=bq, buy_px=round(avg, 4), buy_amt=round(bamt, 4), buy_fee=round(bamt * BUY_FEE, 4), buy=[], sell=[])
         for f in buys:
             et = et_of(f['kr_date'], f['kr_time'])
             rec['buy'].append(dict(kr=f"{f['kr_date']} {f['kr_time'][:5]}", et=et.strftime('%Y-%m-%d %H:%M') if et else '', qty=f['qty'], px=f['price'], cap=f['ord_px'], media=f['media']))
@@ -186,7 +193,7 @@ def trade_facts(df, rz):
         for f in sells:
             et = et_of(f['kr_date'], f['kr_time'])
             rec['sell'].append(dict(kr=f"{f['kr_date']} {f['kr_time'][:5]}", et=et.strftime('%Y-%m-%d %H:%M') if et else '', qty=f['qty'], px=f['price'], ord_px=f['ord_px'],
-                                    kind=sell_kind(et, f['ord_px'], f['price'], avg), media=f['media']))
+                                    kind=sell_kind(et, f['ord_px'], f['price'], avg, f['media']), media=f['media']))
             samt += f['qty'] * f['price']; sq += f['qty']
             # 한국투자가 계산한 매도 제비용: 같은 종목·같은 매도일·같은 매수 평균가의 행에서 수량만큼 가져온다
             sd = f"{f['date'][:4]}-{f['date'][4:6]}-{f['date'][6:]}"; need = f['qty']
@@ -197,9 +204,10 @@ def trade_facts(df, rz):
                     break
             if need > 0:
                 rec['cost_missing'] = True
-        rec.update(sold=sq, sell_amt=round(samt, 2), sell_cost=round(cost, 4))
+        # 금액은 센트 아래 4자리까지 둔다(거래마다 센트로 반올림하면 합이 한국투자 합계와 1~2센트 어긋난다 — 65건 합 45.01 vs 45.03)
+        rec.update(sold=sq, sell_amt=round(samt, 4), sell_cost=round(cost, 4))
         if sq >= bq:
-            rec.update(closed=True, gross=round(samt - bamt, 2), net=round(samt - bamt - cost - bamt * BUY_FEE, 2), ret_pct=round((samt / bamt - 1) * 100, 2),
+            rec.update(closed=True, gross=round(samt - bamt, 4), net=round(samt - bamt - cost - bamt * BUY_FEE, 4), ret_pct=round((samt / bamt - 1) * 100, 2),
                        net_pct=round((samt - bamt - cost - bamt * BUY_FEE) / bamt * 100, 2), kind=max(rec['sell'], key=lambda x: x['qty'])['kind'])
         else:
             rec.update(closed=False)
@@ -347,5 +355,25 @@ def main():
         audit(df)
 
 
+def rebuild_offline():
+    """한국투자에 묻지 않고, 이미 저장된 체결 내역·잔고·기간 손익 파일로 거래별 사실과 요약만 다시 만든다(분류 규칙을 고쳤을 때)."""
+    df = pd.read_csv(FILLS, dtype=str, keep_default_na=False)
+    for c in ('qty', 'price', 'ord_px', 'amount'):
+        df[c] = pd.to_numeric(df[c], errors='coerce').fillna(0.0)
+    rz = pd.read_csv(REALIZED)
+    bal = json.load(open(BAL)); tot = json.load(open(REALIZED_TOT))
+    facts = trade_facts(df, rz)
+    json.dump(facts, open(FACTS, 'w'), ensure_ascii=False, indent=0)
+    old = json.load(open(SUMMARY)) if os.path.exists(SUMMARY) else {}
+    sm = summary(bal, df, rz, tot, facts)
+    sm['checked_kst'] = old.get('checked_kst', sm.get('checked_kst'))      # 계좌를 본 시각은 그대로(지금 새로 본 것이 아니므로)
+    json.dump(sm, open(SUMMARY, 'w'), ensure_ascii=False, indent=1)
+    print(f"다시 만듦(조회 없음): 거래 {len(facts)}건 · 판 돈−산 돈 ${sm['gross_closed']} · 번 돈 ${sm['net_pnl']} · 넣은 돈 ${sm['principal']}")
+    return facts, sm
+
+
 if __name__ == '__main__':
-    main()
+    if '--offline' in sys.argv:
+        rebuild_offline()
+    else:
+        main()

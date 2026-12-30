@@ -1,5 +1,5 @@
 {
- "checked_kst": "2026-12-30 16:26",
+ "checked_kst": "2026-12-30 16:38",
  "days": 4,
  "problems": [
   {
@@ -8,6 +8,8 @@
    "when_kst": "2026-12-30 06:08",
    "conclusion": "failure",
    "recovered": false,
+   "later_ok": true,
+   "cause": "한국투자 잔고 조회 응답이 없었어요(연결 시간 초과)",
    "url": "https://github.com/jayc950807/surge-scanner/actions/runs/52614132031",
    "step": ""
   },
@@ -17,6 +19,8 @@
    "when_kst": "2026-12-29 10:03",
    "conclusion": "failure",
    "recovered": false,
+   "later_ok": true,
+   "cause": "한국투자 잔고 조회 응답이 없었어요(연결 시간 초과)",
    "url": "https://github.com/jayc950807/surge-scanner/actions/runs/52421887165",
    "step": ""
   }
