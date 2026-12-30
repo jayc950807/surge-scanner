@@ -16,6 +16,8 @@ from kis import KIS, KISError
 
 FILLS = 'data/live_fills.csv'
 BAL = 'data/live_balance.json'
+REALIZED = 'data/live_realized.csv'          # 한국투자가 계산한 매도 건별 실현손익
+REALIZED_TOT = 'data/live_realized.json'
 KST = timezone(timedelta(hours=9))
 COLS = ['ord_date', 'ord_time', 'kr_date', 'kr_time', 'symbol', 'side', 'ord_qty', 'ord_px', 'qty', 'price', 'amount', 'excg', 'market', 'kind']
 
@@ -89,6 +91,29 @@ def balance(k):
     return out
 
 
+def realized(k, start, end):
+    """한국투자가 계산한 기간 손익(해외주식 기간손익 조회) — 매도 건별 실현손익과 제비용. 조회만."""
+    rows = []; tot = {}; fk = nk = ''; cont = ''
+    for _ in range(30):
+        j, cont_h = k._req('GET', '/uapi/overseas-stock/v1/trading/inquire-period-profit', 'TTTS3039R',
+                           {'CANO': k.cano, 'ACNT_PRDT_CD': k.prod, 'OVRS_EXCG_CD': '', 'NATN_CD': '', 'CRCY_CD': 'USD', 'PDNO': '',
+                            'INQR_STRT_DT': start, 'INQR_END_DT': end, 'WCRC_FRCR_DVSN_CD': '01', 'CTX_AREA_FK200': fk, 'CTX_AREA_NK200': nk}, cont)
+        for o in j.get('output1') or []:
+            f = lambda key: float(o.get(key) or 0)
+            rows.append(dict(sell_date=_d(o.get('trad_day')), symbol=o.get('ovrs_pdno', ''), qty=int(f('slcl_qty')), buy_avg=f('pchs_avg_pric'), buy_amt=f('frcr_pchs_amt1'),
+                             sell_avg=f('avg_sll_unpr'), sell_amt=f('frcr_sll_amt_smtl1'), cost=f('stck_sll_tlex'), pnl=f('ovrs_rlzt_pfls_amt'), ret_pct=f('pftrt')))
+        o2 = j.get('output2') or {}
+        if isinstance(o2, list):
+            o2 = o2[0] if o2 else {}
+        if o2:
+            tot = {kk: o2.get(kk) for kk in ('stck_sll_amt_smtl', 'stck_buy_amt_smtl', 'smtl_fee1', 'excc_dfrm_amt', 'ovrs_rlzt_pfls_tot_amt', 'tot_pftrt')}
+        if cont_h not in ('F', 'M'):
+            break
+        fk, nk, cont = j.get('ctx_area_fk200', ''), j.get('ctx_area_nk200', ''), 'N'
+    df = pd.DataFrame(rows, columns=['sell_date', 'symbol', 'qty', 'buy_avg', 'buy_amt', 'sell_avg', 'sell_amt', 'cost', 'pnl', 'ret_pct'])
+    return df.sort_values(['sell_date', 'symbol']).reset_index(drop=True), tot
+
+
 def audit(df):
     """data/live_trades.csv 를 체결 내역으로 처음부터 다시 나눠 보고(지금의 나누는 방법 그대로), 저장된 값과 다른 행을 출력한다."""
     import bot
@@ -157,6 +182,18 @@ def main():
         print(f"잔고: 예수금 ${b.get('usd_cash')} · 주문가능 ${b.get('usd_orderable')} · 주식 ${b.get('usd_stock')} · 총자산 {b.get('krw_total')}원 · 환율 {b.get('usdkrw')} · 보유 {len(b['holdings'])}종목 · 미체결 {len(b['open_orders'] or [])}건")
     except KISError as e:
         print('잔고 조회 실패:', str(e)[:80])
+    try:                                                     # 한국투자가 계산한 실현손익(수수료 포함) — 있으면 저장
+        rz, tot = realized(k, first, end)
+        if len(rz):
+            rz.to_csv(REALIZED, index=False)
+            json.dump(dict(tot, rows=len(rz), sum_pnl=round(float(rz['pnl'].sum()), 2), sum_cost=round(float(rz['cost'].sum()), 2),
+                           sum_buy=round(float(rz['buy_amt'].sum()), 2), sum_sell=round(float(rz['sell_amt'].sum()), 2),
+                           checked_kst=datetime.now(KST).strftime('%Y-%m-%d %H:%M')), open(REALIZED_TOT, 'w'), ensure_ascii=False, indent=1)
+            print(f"기간 손익(한국투자 계산) {len(rz)}건 · 실현손익 합 ${rz['pnl'].sum():,.2f} · 제비용 합 ${rz['cost'].sum():,.2f} · 매수 ${rz['buy_amt'].sum():,.2f} · 매도 ${rz['sell_amt'].sum():,.2f} · 합계 행 {tot}")
+        else:
+            print('기간 손익: 받은 행 없음', tot)
+    except Exception as e:
+        print('기간 손익 조회 실패:', type(e).__name__, str(e)[:120])
     if '--audit' in sys.argv and df is not None:
         audit(df)
 

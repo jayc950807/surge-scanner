@@ -33,5 +33,5 @@ jobs:
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/live_fills.csv data/live_balance.json 2>/dev/null || true
+          git add data/live_fills.csv data/live_balance.json data/live_realized.csv data/live_realized.json 2>/dev/null || true
           git diff --staged --quiet || { git commit -m "live: 체결 내역·잔고(조회)"; for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done; }
