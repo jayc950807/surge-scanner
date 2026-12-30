@@ -50,6 +50,7 @@ from shared_config import is_us_trading_day
 FEE = float(os.environ.get('SIM_FEE', '0.0028'))     # 한쪽 비용(수수료+제비용). 실제 계좌에서 잰 값
 SLIP = float(os.environ.get('SIM_SLIP', '0.01'))     # 15:40 만기처럼 '지금 바로' 팔 때 현재가보다 불리한 정도
 SLIP_SL_X = 1.5                                      # 손절은 급락 중이라 더 불리: SLIP 의 1.5배(=1.5%). 실제 손절 3건(ATHR·SUPX·IMUX)의 평균 1.4%
+HOLD = 0.0055                                        # 주문가능금액 = 현금 ÷ 1.0055 (실제 계좌 2026-12-30: 현금 268.27 → 주문가능 266.80)
 LIVE_FROM = '2026-10-26'                             # 실제 마감 전 스캔이 시작된 날
 START_KRW = 1_000_000.0; USDKRW = 1350.0             # 100만 원 → 달러(주 수 계산용). 결과는 같은 환율로 다시 원으로 → 환율 변동은 뺀 값
 PRE0, PRE1 = 4 * 60 + 3, 9 * 60 + 30                 # 장전 +15% 주문이 살아 있는 시간(분): 04:03 ~ 09:30
@@ -404,7 +405,7 @@ def simulate(signals, minutes, official, early=(), start_usd=START_KRW / USDKRW,
         if sigs:
             meta = {rec['ticker']: rec for rec in todays}
             hold_val = sum(remaining(p, t_buy) * (minutes[p['key']].last_close(d, T_BUY - 1) or minutes[p['key']].last_any(d) or p['avg']) for p in still)
-            orderable = cash / (1 + fee)                         # 한국투자 '주문가능금액'은 수수료만큼 덜 잡힌다
+            orderable = cash / (1 + HOLD)                        # 한국투자 '주문가능금액'은 현금보다 조금 적게 잡힌다
             if orderable + hold_val < start_usd * (1 - MAX_DD):
                 dd_stop_days += 1
                 for s, _ in sigs:
