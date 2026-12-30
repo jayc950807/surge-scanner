@@ -455,6 +455,9 @@ def load_dir(path):
     cal = pd.read_csv(os.path.join(path, 'calendar.csv'), dtype=str) if os.path.exists(os.path.join(path, 'calendar.csv')) else pd.DataFrame()
     early = set(cal.loc[cal['close'].astype(str).str[:5] < '16:00', 'date']) if len(cal) else set()
     D = pd.read_parquet(os.path.join(path, 'daily.parquet'))
+    bp = os.environ.get('SIM_BOATS', os.path.join(path, 'boats.parquet'))
+    if os.path.exists(bp):
+        M = merge_overnight(M, pd.read_parquet(bp))
     return build_inputs(M, D, sp, early)
 
 
@@ -476,6 +479,39 @@ def build_inputs(M, D, sp, early):
     return minutes, official, set(early), sp
 
 
+def fetch_overnight(signals):
+    """한국 낮 주간거래가 체결되는 야간 거래소(Blue Ocean, 뉴욕 20:00~04:00)의 1분봉 — Alpaca feed=boats. 신호일 저녁 ~ +10일."""
+    import alpaca_data as ad
+    parts = []
+    for r in signals.itertuples():
+        d0 = datetime.strptime(r.date, '%Y-%m-%d')
+        try:
+            m = ad.bars([r.ticker], '1Min', d0.replace(hour=20, minute=0, tzinfo=ad.NY).isoformat(),
+                        ad.end_cap((d0 + timedelta(days=10)).replace(hour=4, minute=0, tzinfo=ad.NY)), 'raw', feed='boats', chunk=1)
+        except Exception as e:
+            print(f'  {r.ticker} {r.date} 야간 1분봉 실패: {type(e).__name__} {str(e)[:80]}'); continue
+        if m.empty:
+            continue
+        m = m[['t', 'o', 'h', 'l', 'c', 'v']].copy(); m['t'] = m['t'].dt.tz_convert(ad.NY).dt.tz_localize(None); m['sym'] = r.ticker; m['sd'] = r.date
+        parts.append(m)
+    B = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=['t', 'o', 'h', 'l', 'c', 'v', 'sym', 'sd'])
+    return B
+
+
+def merge_overnight(M, B):
+    """통합 시세(M)에 야간 거래소 봉(B)을 더한다. 야간 시간대(20:00~04:00)에 같은 분의 봉이 둘 다 있으면 통합 시세 것을 쓴다(2026-12 부터 통합 시세에도 야간이 들어옴)."""
+    if B is None or not len(B):
+        return M
+    B = B.copy(); B['t'] = pd.to_datetime(B['t'])
+    hm = B['t'].dt.hour * 60 + B['t'].dt.minute
+    B = B[(hm >= 20 * 60) | (hm < 4 * 60)]
+    if not len(M):
+        return B
+    key = set(zip(M['sym'], M['sd'], pd.to_datetime(M['t'])))
+    B = B[[k not in key for k in zip(B['sym'], B['sd'], B['t'])]]
+    return pd.concat([M, B[M.columns.intersection(B.columns)]], ignore_index=True)
+
+
 def fetch_inputs(signals):
     """Alpaca 에서 직접 받기 (GitHub Actions). 신호마다 신호일 04:00 ~ +10일 1분봉(장전·장후 포함) + 공식 종가 + 분할 + 달력."""
     import alpaca_data as ad
@@ -491,6 +527,7 @@ def fetch_inputs(signals):
         m = m[['t', 'o', 'h', 'l', 'c', 'v']].copy(); m['t'] = m['t'].dt.tz_convert(ad.NY).dt.tz_localize(None); m['sym'] = r.ticker; m['sd'] = r.date
         parts.append(m)
     M = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=['t', 'o', 'h', 'l', 'c', 'v', 'sym', 'sd'])
+    M = merge_overnight(M, fetch_overnight(signals))
     syms = sorted(set(signals['ticker'])); a = signals['date'].min(); today = ad.now_ny().date()
     db = ad.daily_bars(syms, a, today, adjustment='raw', chunk=200)
     lost = [t for t in syms if t not in set(db['symbol'])] if len(db) else syms

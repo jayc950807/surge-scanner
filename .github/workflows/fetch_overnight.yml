@@ -1,0 +1,25 @@
+name: Fetch overnight data (검증용 — 주문·계좌와 무관)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+  ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: python core/fetch_overnight.py
+      - name: Push to simboats branch
+        run: |
+          cd /tmp/simboats && git init -q -b simboats && git add . \
+            && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm simboats \
+            && git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} simboats
