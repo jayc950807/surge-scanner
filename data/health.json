@@ -1,0 +1,38 @@
+{
+ "checked_kst": "2026-12-30 16:26",
+ "days": 4,
+ "problems": [
+  {
+   "workflow": "bot_ext.yml",
+   "name": "본장 밖 +15% 주문",
+   "when_kst": "2026-12-30 06:08",
+   "conclusion": "failure",
+   "recovered": false,
+   "url": "https://github.com/jayc950807/surge-scanner/actions/runs/52614132031",
+   "step": ""
+  },
+  {
+   "workflow": "bot_ext.yml",
+   "name": "본장 밖 +15% 주문",
+   "when_kst": "2026-12-29 10:03",
+   "conclusion": "failure",
+   "recovered": false,
+   "url": "https://github.com/jayc950807/surge-scanner/actions/runs/52421887165",
+   "step": ""
+  }
+ ],
+ "last_ok": {
+  "preclose_scan.yml": "2026-12-30 07:36",
+  "bot_monitor.yml": "2026-12-30 05:18",
+  "bot_ext.yml": "2026-12-30 10:03",
+  "scan.yml": "2026-12-30 12:32",
+  "scheduler.yml": "2026-12-30 06:19"
+ },
+ "names": {
+  "preclose_scan.yml": "마감 전 신호 확인·매수",
+  "bot_monitor.yml": "본장 감시(익절·손절·만기)",
+  "bot_ext.yml": "본장 밖 +15% 주문",
+  "scan.yml": "마감 뒤 정리",
+  "scheduler.yml": "시간 맞춰 깨우기"
+ }
+}

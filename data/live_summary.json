@@ -1,0 +1,21 @@
+{
+ "usd_total": 268.27,
+ "usd_cash": 268.27,
+ "usd_stock": 0.0,
+ "krw_total": 357552.0,
+ "usdkrw": 1332.8,
+ "usd_orderable": 266.8,
+ "n_closed": 65,
+ "n_open": 0,
+ "buy_sum": 1895.9,
+ "sell_sum": 1940.93,
+ "gross_closed": 45.01,
+ "kis_gross": 45.0321,
+ "sell_cost": 5.72,
+ "buy_fee": 4.74,
+ "unrealized": 0.0,
+ "net_pnl": 34.57,
+ "principal": 233.7,
+ "net_pct": 14.79,
+ "checked_kst": "2026-12-30 16:26"
+}
