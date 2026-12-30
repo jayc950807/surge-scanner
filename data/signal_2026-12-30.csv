@@ -1,0 +1,2 @@
+strategy,ticker,date,scan_time,scan_type,price_1530,price,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,tp_price,sl_price
+3,HOST,2026-12-30,05:46 KST,preclose,1.82,1.82,22.8,23.3,7,1.11,-15.7,-23.2,83556,1.91,1.46
