@@ -1,16 +1,22 @@
 name: Bot Record (실제 계좌 → 앱 기록, 조회만)
-# 실제 계좌를 조회해 앱이 읽는 기록 파일만 고친다. 주문은 하지 않는다. 1~2분이면 끝남.
+# 실제 계좌를 조회해 앱이 읽는 기록 파일만 고친다. 주문·취소는 하지 않는다. 2~3분이면 끝남.
+#   1) 기록 갱신(bot.py record)  2) 체결 내역·잔고·한국투자 손익 그대로 받기(live_facts.py)  3) 작업 상태·안 산 이유(health.py)
+# 실행: 직접(또는 앱의 '계좌 다시 확인') · 마감 뒤 정리(Daily Surge Scan)가 끝나면 자동으로 한 번
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Daily Surge Scan"]
+    types: [completed]
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: bot-record
   cancel-in-progress: false
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
       KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
@@ -24,10 +30,34 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
       - run: pip install -r requirements.txt
+      - name: 봇이 주문을 내는 시간대는 피한다 (한국투자 접속 토큰은 1분에 한 번만 받을 수 있어서, 봇과 겹치면 봇이 실패할 수 있음)
+        run: |
+          python - <<'PY'
+          import time
+          from datetime import datetime, timedelta, timezone
+          from zoneinfo import ZoneInfo
+          NY = ZoneInfo('America/New_York'); KST = timezone(timedelta(hours=9))
+          def busy(now):
+              et = now.astimezone(NY); k = now.astimezone(KST); m = et.hour * 60 + et.minute; km = k.hour * 60 + k.minute
+              wins = [(9 * 60 + 24, 9 * 60 + 35), (15 * 60 + 37, 15 * 60 + 52), (16 * 60 + 4, 16 * 60 + 13), (3 * 60 + 58, 4 * 60 + 7)]
+              return any(a <= m <= b for a, b in wins) or (10 * 60 <= km <= 10 * 60 + 8)
+          for _ in range(60):
+              if not busy(datetime.now(timezone.utc)):
+                  break
+              print('봇이 주문을 내는 시간대 → 30초 기다림', flush=True); time.sleep(30)
+          PY
       - name: Record (실패하면 다시)
-        run: for i in 1 2 3 4 5; do python core/bot.py record && break; echo "다시 시도 $i"; sleep 45; done
+        run: for i in 1 2 3 4 5; do python core/bot.py record && break; echo "다시 시도 $i"; sleep 65; done
+      - name: 체결 내역·잔고 그대로 받기 (조회만)
+        continue-on-error: true
+        run: sleep 65; for i in 1 2 3; do python core/live_facts.py --audit && break; echo "다시 시도 $i"; sleep 65; done
+      - name: 작업 상태·안 산 이유 (GitHub 기록 읽기)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python core/health.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/live_trades.csv data/live_account.csv data/live_updated.txt data/names_kr.csv 2>/dev/null || true
+          git add data/live_trades.csv data/live_account.csv data/live_updated.txt data/names_kr.csv data/live_fills.csv data/live_balance.json data/live_realized.csv data/live_realized.json data/live_trade_facts.json data/live_summary.json data/live_equity.csv data/health.json data/live_skips.csv 2>/dev/null || true
           git diff --staged --quiet || { git commit -m "live: 계좌 기록 갱신"; for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done; }
