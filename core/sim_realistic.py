@@ -22,7 +22,7 @@
   · 09:30 봉: 주문이 30초에 들어가므로 시가가 목표 위면 '현재가 −1%' 매도(실제 13건과 평균 0.5% 차이, 시뮬레이션이 낮게),
     아니면 그 봉이 목표 위에서 끝났을 때만 체결.
   · 손절·만기처럼 바로 파는 주문: 현재가보다 SLIP(만기 1%) · SLIP×1.5(손절 1.5%) 불리하게 (실제 손절 3건 평균 1.4%).
-  · 수수료·제비용: 한쪽 FEE 0.28% (실제 계좌 2026-12-11~12-23 에서 잰 값).
+  · 수수료: 매수 0.25% · 매도 0.29% (한국투자 체결 내역·기간손익과 계좌 현금 변화를 맞춰서 확인한 값, 2026-12-30).
   · 한국 낮 주간거래(한국 10:04 ~ 뉴욕 04:00)의 +15% 매도: 야간 거래소(Blue Ocean) 1분봉(Alpaca feed=boats)으로 같은 방식으로 판정.
   · 보유 중 액면분할·병합이 있으면 그 뒤 가격을 분할 전 기준으로 되돌려서 본다(가짜 급등·급락 방지).
   알려진 한계: 1분봉에는 100주 미만 거래가 가격에 안 잡힌다. 실제로는 그런 거래로 본장 밖 +15% 가 체결된 적이 있다(2026-12-18 BVC).
@@ -49,7 +49,9 @@ from kis import round_px
 from bot import TP, SL, MAX_HOLD, LOC_CAP, EXT_TP, MAX_POS, MAX_NEW, MAX_DD
 from shared_config import is_us_trading_day
 
-FEE = float(os.environ.get('SIM_FEE', '0.0028'))     # 한쪽 비용(수수료+제비용). 실제 계좌에서 잰 값
+FEE_BUY = 0.0025                                     # 매수 수수료 0.25% — 실제 계좌의 현금 변화와 체결 내역을 맞춰 보면 1센트 안에서 맞음(2026-12-18~12-23)
+FEE_SELL = 0.0029                                    # 매도 제비용 0.29% — 한국투자 기간손익의 제비용 ÷ 매도 금액, 100달러 넘는 매도 5건 합계(본장·장전 0.25%, 장후 1건 0.46%)
+FEE = None                                           # 숫자를 주면 양쪽에 같은 비율(민감도·테스트용)
 SLIP = float(os.environ.get('SIM_SLIP', '0.01'))     # 15:40 만기처럼 '지금 바로' 팔 때 현재가보다 불리한 정도
 SLIP_SL_X = 1.5                                      # 손절은 급락 중이라 더 불리: SLIP 의 1.5배(=1.5%). 실제 손절 3건(ATHR·SUPX·IMUX)의 평균 1.4%
 HOLD = 0.0055                                        # 주문가능금액 = 현금 ÷ 1.0055 (실제 계좌 2026-12-30: 현금 268.27 → 주문가능 266.80)
@@ -337,11 +339,15 @@ def plan_buys(sigs, held, cash, max_pos=None, max_new=None, exiting=0):
 
 
 # ─── 신호 하나를 '샀다면' (계좌와 무관한 건별 결과) ──────────────────────────
+def fees(fee=None):
+    """(매수 비율, 매도 비율). fee 를 주면 양쪽 같은 값"""
+    return (FEE_BUY, FEE_SELL) if fee is None else (fee, fee)
+
+
 def solo(sig, bars, official, early, ext=True, slip=None, fee=None, ext_strict=False, need_cross=False, solo_usd=None):
     """solo_usd: 건별 결과를 볼 때 가정하는 매수 금액(달러). 주면 그 금액만큼의 수량이 팔릴 거래량이 있어야 지정가 체결로 본다.
     need_cross: True 면 '종가 경매 체결(16:00 봉)이 없는 날'은 안 사진 것으로 본다(민감도 확인용).
     실제 계좌에서 체결된 매수 65번: 16:00 봉이 있던 60번은 전부 공식 종가에 체결. 없던 날의 주문 6번 중 5번은 체결(마지막 거래가보다 평균 2.8% 싸게), 1번은 미체결."""
-    fee = FEE if fee is None else fee
     d = datetime.strptime(sig['date'], '%Y-%m-%d').date()
     rec = dict(signal_date=sig['date'], ticker=sig['ticker'], strategy=sig['strategy'], n_strat=int(sig['n']), src=sig['src'], px1530=sig['px1530'])
     if bars is None or bars.day(d, 570, 959) is None:
@@ -372,7 +378,8 @@ def _path(ex, bars, entry, fee, d0, pre):
     if ex['left'] > 1e-9:
         out[pre + 'exit'] = 'holding'; out[pre + 'ret_pct'] = np.nan
     else:
-        out[pre + 'ret_pct'] = ((ex['px'] * (1 - fee)) / (entry * (1 + fee)) - 1) * 100
+        fb, fs = fees(fee)
+        out[pre + 'ret_pct'] = ((ex['px'] * (1 - fs)) / (entry * (1 + fb)) - 1) * 100
         if not pre:
             out['hold_days'] = trading_days_after(d0, ex['time'].date())
     return out
@@ -384,10 +391,13 @@ def remaining(p, t):
     return p['qty'] - sum(q for ft, _, q in p['fills'] if ft <= t)
 
 
-def simulate(signals, minutes, official, early=(), start_usd=START_KRW / USDKRW, ext=True, slip=None, fee=None, ext_strict=False, end_day=None, need_cross=False, solo_usd='start', liq=True):
+def simulate(signals, minutes, official, early=(), start_usd=START_KRW / USDKRW, ext=True, slip=None, fee=None, ext_strict=False, end_day=None, need_cross=False, solo_usd='start', liq=True,
+             deposits=None, dd_base=None):
     """signals: load_signals() 결과. minutes: {(ticker, 'YYYY-MM-DD'): Bars}. official: {(ticker, date): 공식 종가}. early: 조기 마감일 문자열 집합.
+    deposits: {'YYYY-MM-DD': 달러} — 그날 장 시작 전에 계좌에 더 넣은 돈(실제 계좌와 나란히 볼 때)
     반환 (신호별 DataFrame, 날짜별 잔고 DataFrame, 요약 dict)"""
-    fee = FEE if fee is None else fee
+    fb, fs = fees(fee)
+    deposits = dict(deposits or {})
     early = set(early)
     solo_usd = start_usd if solo_usd == 'start' else solo_usd       # 건별 결과: '시작 금액을 한 종목에 다 넣었을 때' 기준(가장 까다로운 수량)
     if not liq:                                                     # liq=False: 주문이 아주 작아서 지정가 위에서 거래되기만 하면 전부 팔린다고 봄
@@ -424,7 +434,7 @@ def simulate(signals, minutes, official, early=(), start_usd=START_KRW / USDKRW,
             meta = {rec['ticker']: rec for rec in todays}
             hold_val = sum(remaining(p, t_buy) * (minutes[p['key']].last_close(d, T_BUY - 1) or minutes[p['key']].last_any(d) or p['avg']) for p in still)
             orderable = cash / (1 + HOLD)                        # 한국투자 '주문가능금액'은 현금보다 조금 적게 잡힌다
-            if orderable + hold_val < start_usd * (1 - MAX_DD):
+            if orderable + hold_val < (dd_base or start_usd) * (1 - MAX_DD):
                 dd_stop_days += 1
                 for s, _ in sigs:
                     meta[s].update(status='skipped', why=f'계좌가 시작 대비 −{MAX_DD * 100:.0f}% 아래(봇이 매수 중지)')
@@ -437,7 +447,7 @@ def simulate(signals, minutes, official, early=(), start_usd=START_KRW / USDKRW,
                     rec = meta[sym]; rec.update(qty=qty)
                     if rec['solo'] == 'unfilled':
                         rec.update(status='unfilled', why='종가가 한도(+3%)보다 높아 안 사짐'); continue
-                    cost = qty * rec['entry'] * (1 + fee); cash -= cost
+                    cost = qty * rec['entry'] * (1 + fb); cash -= cost
                     ex = position_path(minutes[(sym, ds)], d, rec['entry'], early=early, official_close=rec['_oc'], ext=ext, slip=slip, ext_strict=ext_strict, qty=qty if liq else None)
                     rec.update(_path(ex, minutes[(sym, ds)], rec['entry'], fee, d, 'acct_'))
                     fl = [(f[0], f[1], f[2] * qty) for f in ex['fills']] if ex else []          # (시각, 가격, 수량)
@@ -445,10 +455,12 @@ def simulate(signals, minutes, official, early=(), start_usd=START_KRW / USDKRW,
                     p = dict(sym=sym, qty=qty, avg=rec['entry'], d0=d, key=(sym, ds), fills=fl, end=ex['time'] if closed else None, kind=ex['kind'] if ex else '')
                     pos.append(p); rec.update(status='bought' if closed else 'holding', cost=cost)
                     for t, px, q in fl:
-                        pend.append((t, q * px * (1 - fee)))
+                        pend.append((t, q * px * (1 - fs)))
                     if closed:
-                        proceeds = sum(q * px for _, px, q in fl) * (1 - fee)
+                        proceeds = sum(q * px for _, px, q in fl) * (1 - fs)
                         rec.update(proceeds=proceeds, pnl=proceeds - cost)
+        if ds in deposits:
+            cash += deposits.pop(ds); peak += 0.0
         # 그날 끝(20:00): 잔고 = 현금 + 판 돈 + 보유 종목 평가(가장 최근 정규장 종가)
         eod = ts(d, 20 * 60)
         pos = [p for p in pos if p['end'] is None or p['end'] > eod]
@@ -609,7 +621,7 @@ def summarize(T, E, S, signals):
         buy_days=int(b['signal_date'].nunique()) if len(b) else 0, one_stock_days=int((b.groupby('signal_date').size() == 1).sum()) if len(b) else 0,
         no_cross=int((b['cross'] == False).sum()) if len(b) and 'cross' in b.columns else 0,
         month=month,
-        rules=dict(tp=TP, ext_tp=EXT_TP, sl=SL, hold=MAX_HOLD, loc_cap=LOC_CAP, max_pos=MAX_POS, fee=FEE, slip=SLIP, slip_sl=SLIP * SLIP_SL_X),
+        rules=dict(tp=TP, ext_tp=EXT_TP, sl=SL, hold=MAX_HOLD, loc_cap=LOC_CAP, max_pos=MAX_POS, fee_buy=FEE_BUY, fee_sell=FEE_SELL, slip=SLIP, slip_sl=SLIP * SLIP_SL_X),
         updated=datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))
 
 
@@ -622,6 +634,68 @@ VARIANTS = (('ext_off', '본장 밖 매도가 한 번도 안 됐다면', dict(ex
 MAIN_WORLD = os.environ.get('SIM_WORLD', 'live')
 OUT_COLS = ['signal_date', 'ticker', 'strategy', 'n_strat', 'src', 'status', 'why', 'solo', 'px1530', 'px1546', 'limit', 'close', 'cross', 'qty', 'entry',
             'acct_exit', 'acct_exit_time', 'acct_exit_px', 'acct_ret_pct', 'cost', 'proceeds', 'pnl', 'exit', 'exit_time', 'exit_px', 'ret_pct', 'hold_days']
+
+
+def live_compare(minutes, official, early):
+    """실제 계좌와 나란히 볼 것: 같은 날 같은 돈으로 시작해 '지금 규칙'으로 굴렸다면의 잔고 → data/sim_live_equity.csv
+    시작 금액·입금은 data/live_summary.json(넣은 돈) · data/live_deposits.csv 에서. 실제 주문이 작으므로 '닿으면 다 팔림'(liq=False)으로 본다."""
+    if not (os.path.exists('data/live_summary.json') and os.path.exists('data/live_balance.json')):
+        return None
+    sm = json.load(open('data/live_summary.json')); bal = json.load(open('data/live_balance.json'))
+    H = (bal['usd_cash'] / bal['usd_orderable']) if bal.get('usd_cash') and bal.get('usd_orderable') and not bal.get('holdings') else 1.0055
+    dep = {}
+    if os.path.exists('data/live_deposits.csv'):
+        x = pd.read_csv('data/live_deposits.csv', dtype=str, keep_default_na=False)
+        dep = {r.date: float(r.usd) * H for r in x.itertuples() if r.usd}       # 기록된 입금액은 '주문가능' 기준 → 실제 예수금 기준으로
+    start = float(sm['principal']) - sum(dep.values())
+    sig = pd.DataFrame(live_signals(), columns=['date', 'ticker', 'n', 'strategy', 'px1530', 'src']).sort_values(['date', 'n', 'ticker'], ascending=[True, False, True]).reset_index(drop=True)
+    if not len(sig) or start <= 0:
+        return None
+    T, E, S = simulate(sig, minutes, official, early, start_usd=start, liq=False, deposits=dict(dep), dd_base=float(os.environ.get('BOT_START_EQUITY', '72')))
+    if not len(E):
+        return None
+    E = E[['date', 'equity_usd']].copy(); E['equity_usd'] = E['equity_usd'].round(2)
+    E['principal'] = [round(start + sum(v for k, v in dep.items() if k <= d_), 2) for d_ in E['date']]
+    E.to_csv('data/sim_live_equity.csv', index=False)
+    b = T[T['status'].isin(['bought', 'holding'])]
+    return dict(start_usd=round(start, 2), deposits={k: round(v, 2) for k, v in dep.items()}, final_usd=round(float(E['equity_usd'].iloc[-1]), 2), n_bought=int(len(b)), first=str(E['date'].iloc[0]), last=str(E['date'].iloc[-1]))
+
+
+def live_detail(minutes):
+    """실제로 산 종목이 들고 있는 동안 어디까지 갔었나(시장 가격 기록) → data/live_detail.csv
+    산 날 16:00 부터 판 시각까지의 1분봉 최고·최저. 100주 미만 거래는 1분봉 가격에 안 잡힌다."""
+    if not os.path.exists('data/live_trade_facts.json'):
+        return 0
+    F = json.load(open('data/live_trade_facts.json'))
+    rows = []
+    for key, v in F.items():
+        b = minutes.get((v['symbol'], v['order_date']))
+        if b is None or not v.get('buy'):
+            continue
+        d0 = datetime.strptime(v['order_date'], '%Y-%m-%d').date()
+        t0 = datetime(d0.year, d0.month, d0.day, 16, 0)
+        t1 = max((datetime.strptime(x['et'], '%Y-%m-%d %H:%M') for x in v.get('sell', []) if x.get('et')), default=None) if v.get('closed') else None
+        hi = lo = None
+        for dd in sorted(b.by):
+            hm, o, h, l, c, vol = b.by[dd]
+            for j in range(len(hm)):
+                t = ts(dd, int(hm[j]))
+                if t < t0 or (t1 is not None and t > t1):
+                    continue
+                if hi is None or h[j] > hi[0]:
+                    hi = (float(h[j]), t)
+                if lo is None or l[j] < lo[0]:
+                    lo = (float(l[j]), t)
+        if hi is None:
+            continue
+        ses = lambda t: '장전' if 240 <= t.hour * 60 + t.minute < 570 else ('본장' if 570 <= t.hour * 60 + t.minute < 960 else ('장후' if 960 <= t.hour * 60 + t.minute < 1200 else '주간거래'))
+        kst_s = lambda t: t.replace(tzinfo=NY).astimezone(KST).strftime('%m-%d %H:%M')
+        px = float(v['buy_px'])
+        rows.append(dict(order_date=v['order_date'], symbol=v['symbol'], max_px=round(hi[0], 4), max_pct=round((hi[0] / px - 1) * 100, 1), max_kst=kst_s(hi[1]), max_ses=ses(hi[1]),
+                         min_px=round(lo[0], 4), min_pct=round((lo[0] / px - 1) * 100, 1), min_kst=kst_s(lo[1]), min_ses=ses(lo[1])))
+    if rows:
+        pd.DataFrame(rows).to_csv('data/live_detail.csv', index=False)
+    return len(rows)
 
 
 def main():
@@ -666,6 +740,11 @@ def main():
     for c in ('equity_usd', 'cash_usd', 'stock_usd'):
         Eo[c] = Eo[c].round(2)
     Eo.to_csv('data/sim_equity.csv', index=False)
+    try:                                                     # 실제 계좌와 나란히 볼 것 + 보유 중 최고·최저가
+        J['live_compare'] = live_compare(minutes, official, early)
+        J['live_detail_rows'] = live_detail(minutes)
+    except Exception as e:
+        print('  실제 계좌 비교 자료 만들기 실패:', type(e).__name__, str(e)[:120]); J['live_compare'] = None
     json.dump(J, open('data/sim_realistic.json', 'w'), ensure_ascii=False, indent=1, default=str)
     a = J['alt']
     msg = (f"시뮬레이션({J['first']}~{J['last']}, {WORLD_KR[MAIN_WORLD]}): 신호 {J['n_signals']} → 산 것 {J['n_bought']} · 안 사짐 {J['n_unfilled']} · 건너뜀 {J['n_skipped']} · 자료 없음 {J['n_no_data']} | "
