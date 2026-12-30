@@ -13,7 +13,7 @@ env:
   ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
   TICK_SPECS: ${{ github.event.inputs.specs }}
 concurrency:
-  group: scanner-push
+  group: verify-data
   cancel-in-progress: false
 jobs:
   fetch:

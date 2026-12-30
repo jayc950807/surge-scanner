@@ -8,7 +8,7 @@ env:
   ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
   ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
 concurrency:
-  group: scanner-push
+  group: verify-data
   cancel-in-progress: false
 jobs:
   fetch:
