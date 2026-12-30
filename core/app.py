@@ -3,7 +3,7 @@
 Surge Scanner 대시보드 (v6 UI — 네 화면)
 - 오늘: 마감 전 신호(살 것) · 이번 장 마감에 정리할 것 · 지금 할 일
 - 보유: 산 뒤 아직 안 판 것
-- 성적: 실제 매매(10/27~, 한국투자 체결) / 과거부터 지금까지 100만 원 시뮬레이션(추천 수로 나눠 전부 투자, 15:30에 잡힌 신호만) · 전략별 성적
+- 성적: 실제 매매(10/27~, 한국투자 체결) / 100만 원 시뮬레이션(지금 봇 규칙 그대로 — core/sim_realistic.py 결과를 읽음)
 - 기록: 끝난 거래 · 최근 신호 · 규칙
 모든 숫자는 '실제로 사고팔 수 있었던 가격' 기준(v6 추적 규칙, 비용 포함). 종목 추천이 아니라 기록·검증용.
 실행: streamlit run app.py
@@ -454,48 +454,42 @@ elif view == '현황':
                                f'<div style="text-align:right;font-weight:800;color:{color_pct(r.pnl_usd)}">{usd(r.pnl_usd)}<br>{fmt_pct(r.ret_pct)}</div></div>')
                 st.markdown(f'<div class="card" style="padding:14px 14px 6px"><div style="{T10m};margin-bottom:6px">사고판 기록 ({len(lst)}건)</div>{rows_l}</div>', unsafe_allow_html=True)
     else:
-        ex = closed_m[closed_m['exec_ok']] if not closed_m.empty else closed_m
-        allv = closed_m[~closed_m['is_etf']] if not closed_m.empty else closed_m
-        S_old = sim_of(ex)                                   # 예전 계산(추적기: 정확히 +5%/−10%, 비용 1%, 전부 체결)
-        # 지금 봇 방식 그대로 다시 계산한 결과(data/sim_realistic.csv: LOC 한도·익절 지정가·5분 손절·만기·수수료)로 바꿔 끼움
-        SR = _csv('data/sim_realistic.csv'); SRJ = json.load(open('data/sim_realistic.json')) if os.path.exists('data/sim_realistic.json') else {}
-        if not SR.empty and not ex.empty:
-            SR = SR[SR['status'] == 'closed'].copy()
-            SR['ret_pct'] = _num(SR['ret_pct'])
-            mp = {(a, b): (r_, d_, e_) for a, b, r_, d_, e_ in zip(SR['ticker'], SR['signal_date'], SR['ret_pct'], SR['date'], SR['exit'])}
-            ex = ex[[(a, b) in mp for a, b in zip(ex['ticker'], ex['signal_date'])]].copy()
-            ex['result_pct'] = [mp[(a, b)][0] for a, b in zip(ex['ticker'], ex['signal_date'])]
-            ex['close_date'] = [mp[(a, b)][1] for a, b in zip(ex['ticker'], ex['signal_date'])]
-            ex['result_status'] = [('WIN' if str(mp[(a, b)][2]).startswith('익절') else ('LOSS' if mp[(a, b)][2] == '손절' else 'EXPIRED')) for a, b in zip(ex['ticker'], ex['signal_date'])]
-        S = sim_of(ex); A = sim_of(allv); Sp = sim_of(ex, 'pct')
-        ret = (S['final'] / 1_000_000 - 1) * 100 if S['n'] else np.nan
-        st.markdown(f'<div class="ss-sec">시뮬레이션 <small>지금 봇 방식 그대로 · {ex["signal_date"].min() if not ex.empty else ""}부터</small></div>', unsafe_allow_html=True)
-        kpis = [
-            ('hero', '100만 원으로 따라 샀다면', f"{S['final']:,.0f}원" if S['n'] else '—',
-             f"{fmt_pct(ret)} · {S['n']}건 · 예전 계산(체결·손절 미끄러짐·수수료 빼기 전)이면 {S_old['final']:,.0f}원" if S['n'] else '아직 없음', color_pct(ret)),
-            ('', '중간에 가장 많이 줄었을 때', fmt_pct(S['mdd'] * 100) if S['n'] else '—', '최고점 대비', C['red'] if S['n'] else C['muted']),
-            ('', '+5% 도달률', fmt_pct(S['wr'], False) if S['n'] else '—', f"{S['n']}건", C['text']),
-            ('', '한 번 살 때 평균', fmt_pct(S['avg']) if S['n'] else '—', '비용 뺀 값', color_pct(S['avg'])),
-            ('', '지금 들고 있는 것', f"{n_open}건", '진행 중', C['text']),
-        ]
-        st.markdown('<div class="grid2">' + ''.join(
-            f'<div class="kpi {cls}"><div class="l">{l}</div><div class="v" style="color:{vc}">{v}</div><div class="d">{dsc}</div></div>'
-            for cls, l, v, dsc, vc in kpis) + '</div>', unsafe_allow_html=True)
-        if not has_v6:
-            st.markdown(f'<div class="note" style="margin-top:10px">아직 예전 규칙으로 계산된 기록이에요. 다음 추적 때 전부 새 규칙으로 다시 계산돼요.</div>', unsafe_allow_html=True)
-        _u = closed_m.drop_duplicates(['ticker', 'signal_date']) if not closed_m.empty else closed_m
-        n_etf = int(_u['is_etf'].sum()) if not _u.empty else 0
-        n_late = int(((~_u['exec_ok']) & (~_u['is_etf'])).sum()) if not _u.empty else 0
-        st.markdown(f'<div class="muted" style="margin-top:8px">위 숫자는 마감 30분 전에 이미 조건이 맞아서 <b>마감가에 살 수 있었던 신호</b>만 센 거예요. '
-                    f'마감 뒤에야 잡힌 신호 {n_late}건은 뺐고(그 가격에 살 수 없었음), 레버리지 ETF {n_etf}건도 뺐어요. '
-                    f'참고로 마감 뒤 신호까지 전부 샀다고 치면 {A["final"]:,.0f}원({A["n"]}건).</div>', unsafe_allow_html=True)
-
-        if S['n'] == 0:
-            st.markdown('<div class="card muted" style="margin-top:10px">아직 끝난 거래가 없어요.</div>', unsafe_allow_html=True)
+        # ── 시뮬레이션: 지금 봇 규칙(core/bot.py) 그대로 과거 신호를 1분 단위로 따라간 결과 (core/sim_realistic.py 가 만든 파일을 읽기만 함) ──
+        SRJ = json.load(open('data/sim_realistic.json')) if os.path.exists('data/sim_realistic.json') else {}
+        SR = _csv('data/sim_realistic.csv'); SE = _csv('data/sim_equity.csv')
+        if not SRJ or SE.empty or 'acct_mean' not in SRJ:
+            st.markdown('<div class="card muted" style="margin-top:10px">시뮬레이션 결과가 아직 없어요. 다음 마감 뒤 계산 때 채워져요.</div>', unsafe_allow_html=True)
         else:
-            uniq, curve = S['uniq'], S['curve']
+            man = lambda v: f"{v / 10000:,.0f}만 원"
+            fin = float(SRJ['final_krw']); ret = (fin / 1_000_000 - 1) * 100
+            R = SRJ.get('rules', {}); A = SRJ.get('alt', {}); W = SRJ.get('worlds', {})
+            st.markdown(f'<div class="ss-sec">시뮬레이션 <small>지금 봇 규칙 그대로 · {SRJ.get("first", "")} ~ {SRJ.get("last", "")}</small></div>', unsafe_allow_html=True)
+            kpis = [
+                ('hero', '100만 원으로 시작했다면', f"{fin:,.0f}원", f"{fmt_pct(ret)} · 사고판 것 {SRJ.get('n_done', 0)}건", color_pct(ret)),
+                ('', '가장 많이 줄었을 때', fmt_pct(float(SRJ['mdd']) * 100), f"최고 {man(float(SRJ.get('peak_krw', 0)))}({str(SRJ.get('peak_date', ''))[5:]})에서", C['red']),
+                ('', '이긴 비율', fmt_pct(float(SRJ['acct_win']) * 100, False), f"{SRJ.get('n_done', 0)}건 중", C['text']),
+                ('', '한 번 살 때 평균', f"{float(SRJ['acct_mean']):+.2f}%", '수수료 뺀 값', color_pct(float(SRJ['acct_mean']))),
+                ('', '한 종목만 산 날', f"{SRJ.get('one_stock_days', 0)}일", f"산 날 {SRJ.get('buy_days', 0)}일 중 (그날은 전부 한 종목)", C['text']),
+            ]
+            st.markdown('<div class="grid2">' + ''.join(
+                f'<div class="kpi {cls}"><div class="l">{l}</div><div class="v" style="color:{vc}">{v}</div><div class="d">{dsc}</div></div>'
+                for cls, l, v, dsc, vc in kpis) + '</div>', unsafe_allow_html=True)
+
+            # 가정을 바꾸면
+            rows_a = ''
+            for k in ('tiny', 'ext_strict', 'ext_off', 'slip_double', 'slip_half', 'need_cross'):
+                if k in A:
+                    v = float(A[k]['final_krw'])
+                    rows_a += f'<div class="row" style="padding:5px 0;border-top:1px solid {C["line"]}"><span style="color:{C["sub"]};font-size:12px">{A[k]["label"]}</span><b style="color:{color_pct(v - 1_000_000)};white-space:nowrap;margin-left:10px">{man(v)}</b></div>'
+            if 'fix' in W and SRJ.get('world') != 'fix':
+                v = float(W['fix']['final_krw'])
+                rows_a += f'<div class="row" style="padding:5px 0;border-top:1px solid {C["line"]}"><span style="color:{C["sub"]};font-size:12px">주식 병합(역분할) 직후 종목 신호까지 전부 샀다면</span><b style="color:{color_pct(v - 1_000_000)};white-space:nowrap;margin-left:10px">{man(v)}</b></div>'
+            st.markdown(f'<div class="card" style="margin-top:10px;padding:12px 14px 8px"><div class="muted" style="margin-bottom:4px">가정을 바꾸면 (같은 신호·같은 규칙)</div>{rows_a}</div>', unsafe_allow_html=True)
+
+            # 잔고 그래프
+            cur = pd.DataFrame({'date': pd.to_datetime(SE['date'], errors='coerce'), 'equity': _num(SE['equity_krw'])}).dropna()
             st.markdown('<div class="muted" style="margin-top:14px">100만 원으로 시작했을 때 잔고</div>', unsafe_allow_html=True)
-            base = alt.Chart(curve).encode(x=alt.X('date:T', title=None, axis=alt.Axis(format='%m/%d', labelColor=C['sub'], gridColor=C['line'], domainColor=C['line'])))
+            base = alt.Chart(cur).encode(x=alt.X('date:T', title=None, axis=alt.Axis(format='%m/%d', labelColor=C['sub'], gridColor=C['line'], domainColor=C['line'])))
             line = base.mark_line(color=C['blue'], strokeWidth=2).encode(y=alt.Y('equity:Q', title=None, scale=alt.Scale(zero=False), axis=alt.Axis(format=',.0f', labelColor=C['sub'], gridColor=C['line'], domainColor=C['line'])))
             rule = alt.Chart(pd.DataFrame({'y': [1_000_000]})).mark_rule(color=C['muted'], strokeDash=[4, 4]).encode(y='y:Q')
             hover = alt.selection_point(fields=['date'], nearest=True, on='mouseover', empty=False)
@@ -503,33 +497,46 @@ elif view == '현황':
                                                                     tooltip=[alt.Tooltip('date:T', title='날짜', format='%Y-%m-%d'), alt.Tooltip('equity:Q', title='잔고', format=',.0f')]).add_params(hover)
             st.altair_chart((rule + line + pts).properties(height=200, background=C['surface']).configure_view(stroke=None), use_container_width=True)
 
-            st.markdown('<div class="muted">월별 평균 손익 (건당 %)</div>', unsafe_allow_html=True)
-            m = uniq.assign(month=pd.to_datetime(uniq['signal_date'], errors='coerce').dt.strftime('%y-%m')).groupby('month').agg(평균=('result_pct', 'mean'), 건수=('result_pct', 'size')).reset_index()
-            m['sign'] = np.where(m['평균'] >= 0, '플러스', '마이너스')
-            bar = alt.Chart(m).mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=22).encode(
-                x=alt.X('month:N', title=None, axis=alt.Axis(labelAngle=0, labelColor=C['sub'], domainColor=C['line'])),
-                y=alt.Y('평균:Q', title=None, axis=alt.Axis(labelColor=C['sub'], gridColor=C['line'], domainColor=C['line'])),
-                color=alt.Color('sign:N', scale=alt.Scale(domain=['플러스', '마이너스'], range=[C['blue'], C['red']]), legend=None),
-                tooltip=[alt.Tooltip('month:N', title='월'), alt.Tooltip('평균:Q', title='평균 %', format='+.2f'), alt.Tooltip('건수:Q', title='건수')])
-            st.altair_chart(bar.properties(height=160, background=C['surface']).configure_view(stroke=None), use_container_width=True)
+            # 월별
+            M = pd.DataFrame(SRJ.get('month', []))
+            if not M.empty:
+                st.markdown('<div class="muted">월별 잔고 변화 (%)</div>', unsafe_allow_html=True)
+                M['m'] = M['month'].str[2:]; M['sign'] = np.where(M['ret_pct'] >= 0, '플러스', '마이너스')
+                bar = alt.Chart(M).mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=22).encode(
+                    x=alt.X('m:N', title=None, axis=alt.Axis(labelAngle=0, labelColor=C['sub'], domainColor=C['line'])),
+                    y=alt.Y('ret_pct:Q', title=None, axis=alt.Axis(labelColor=C['sub'], gridColor=C['line'], domainColor=C['line'])),
+                    color=alt.Color('sign:N', scale=alt.Scale(domain=['플러스', '마이너스'], range=[C['blue'], C['red']]), legend=None),
+                    tooltip=[alt.Tooltip('month:N', title='월'), alt.Tooltip('ret_pct:Q', title='잔고 변화 %', format='+.1f'), alt.Tooltip('end_krw:Q', title='월말 잔고', format=',.0f'), alt.Tooltip('n:Q', title='건수')])
+                st.altair_chart(bar.properties(height=160, background=C['surface']).configure_view(stroke=None), use_container_width=True)
 
-            st.markdown('<div class="ss-sec">전략별 <small>살 수 있었던 신호 기준</small></div>', unsafe_allow_html=True)
-            cards = ''
-            for s in ACTIVE_STRATEGIES:
-                x = ex[ex['strategy'] == s]
-                if x.empty:
-                    continue
-                on = x['overnight_pct'].dropna() if 'overnight_pct' in x else pd.Series(dtype=float)
-                w, l, e = (x['result_status'] == 'WIN').sum(), (x['result_status'] == 'LOSS').sum(), (x['result_status'] == 'EXPIRED').sum()
-                cards += (f'<div class="card"><div class="row"><span>{badges([s])}</span><span class="muted">{len(x)}건</span></div>'
-                          f'<div class="row" style="margin-top:8px"><div><div class="muted">건당 평균</div><div style="font-size:14px;font-weight:700;color:{color_pct(x["result_pct"].mean())}">{fmt_pct(x["result_pct"].mean())}</div></div>'
-                          f'<div><div class="muted">도달률</div><div style="font-size:14px;font-weight:700">{(x["result_status"] == "WIN").mean() * 100:.0f}%</div></div>'
-                          f'<div><div class="muted">중간값</div><div style="font-size:14px;font-weight:700">{fmt_pct(x["result_pct"].median())}</div></div></div>'
-                          f'<div class="chips"><span><b style="color:#5fd35f">익절 {w}</b></span><span><b style="color:{C["red"]}">손절 {l}</b></span><span><b style="color:{C["warn"]}">만기 {e}</b></span><span>하룻밤 실험 <b>{fmt_pct(on.mean() if len(on) else np.nan)}</b></span></div></div>')
-            st.markdown(f'<div class="grid">{cards}</div>', unsafe_allow_html=True)
-            nj = ex['judge'].value_counts().to_dict() if 'judge' in ex.columns else {}
-            st.markdown(f'<div class="muted" style="margin-top:6px">이기면 +5%, 지면 −20%(갭이면 더 크게)라서 도달률 80%가 넘어야 남아요. 판정: 1분봉 {nj.get("minute", 0)}건 · 일봉 {nj.get("daily", 0)}건. '
-                        f'하룻밤 실험 = 신호일 종가에 사서 다음날 시가에 팔았다면(기록용).</div>', unsafe_allow_html=True)
+            # 어떻게 끝났나
+            EX = SRJ.get('exits', {}); EA = SRJ.get('exit_avg', {})
+            order = ['익절(+5%)', '익절(시작가)', '익절(장전 +15%)', '익절(장후 +15%)', '만기(2일)', '손절(−20%)']
+            rows_e = ''.join(f'<div class="row" style="padding:5px 0;border-top:1px solid {C["line"]}"><span>{k}</span><span><b>{EX[k]}건</b> <span style="color:{color_pct(EA.get(k, np.nan))};margin-left:8px">평균 {fmt_pct(EA.get(k, np.nan))}</span></span></div>' for k in order if k in EX)
+            st.markdown(f'<div class="card" style="margin-top:6px;padding:12px 14px 8px"><div class="muted" style="margin-bottom:4px">어떻게 끝났나 (산 것 {SRJ.get("n_bought", 0)}건 · 종가가 한도보다 높아 안 사진 것 {SRJ.get("n_unfilled", 0)}건 · 건너뛴 것 {SRJ.get("n_skipped", 0)}건)</div>{rows_e}</div>', unsafe_allow_html=True)
+            sd_ = SRJ.get('split_dep') or {}
+            if sd_.get('dep', {}).get('n'):
+                d_, r_ = sd_['dep'], sd_['rest']
+                st.markdown(f'<div class="muted" style="margin-top:8px">주식 병합(역분할) 직후 종목 신호만 따로 보면: {d_["n"]}건 · 평균 {d_["mean"]:+.2f}% · 이긴 비율 {d_["win"] * 100:.0f}% · 손절 {d_["sl"] * 100:.0f}%. '
+                            f'나머지 신호: {r_["n"]}건 · 평균 {r_["mean"]:+.2f}% · 이긴 비율 {r_["win"] * 100:.0f}% · 손절 {r_["sl"] * 100:.0f}%.</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="muted" style="margin-top:8px">계산 방법: 그날 15:46 에 스캐너가 냈을 신호를 지금 코드로 다시 만들고(2026-10-26 뒤 실제 기록 97건과 전부 일치), 1분 가격으로 봇 규칙을 그대로 따라갔어요. '
+                        f'종가 주문(한도 +{R.get("loc_cap", 0.03) * 100:.0f}%) → 다음 날부터 +{R.get("tp", 0.05) * 100:.0f}% 익절 · 본장 밖 +{R.get("ext_tp", 0.15) * 100:.0f}% · {R.get("sl", -0.2) * 100:.0f}% 손절(1분마다) · {R.get("hold", 2)}일째 15:40 만기. '
+                        f'수수료는 한쪽 {R.get("fee", 0.0028) * 100:.2f}%(실제 계좌에서 잰 값), 급하게 팔 때는 현재가보다 {R.get("slip", 0.01) * 100:.0f}~{R.get("slip_sl", 0.015) * 100:.1f}% 불리하게, '
+                        f'지정가 매도는 그 가격 위에서 실제로 거래된 양만큼만 팔린 것으로 봤어요. 한국 낮 주간거래에서의 매도는 과거 가격 자료가 없어 뺐어요. '
+                        f'과거 결과이고 앞으로를 보장하지 않아요. · 계산 {SRJ.get("updated", "")}</div>', unsafe_allow_html=True)
+
+            # 거래 목록
+            if not SR.empty and 'acct_exit' in SR.columns:
+                b_ = SR[SR['status'].isin(['bought', 'holding'])].copy()
+                for c_ in ('acct_ret_pct', 'entry', 'acct_exit_px', 'qty', 'pnl', 'cost'):
+                    b_[c_] = _num(b_[c_])
+                KK = {'tp': '익절', 'gap': '익절(시작가)', 'ext_pre': '장전 +15%', 'ext_after': '장후 +15%', 'sl': '손절', 'exp': '만기', 'exp_moc': '만기', 'holding': '보유 중'}
+                with st.expander(f'시뮬레이션이 사고판 기록 ({len(b_)}건)', expanded=False):
+                    t_ = pd.DataFrame({'산 날': b_['signal_date'].str[5:], '종목': b_['ticker'], '산 값': b_['entry'].map(lambda v: f'${v:,.2f}'),
+                                       '판 때': b_['acct_exit_time'].str[5:16], '판 값': b_['acct_exit_px'].map(lambda v: '' if pd.isna(v) else f'${v:,.2f}'),
+                                       '결과': b_['acct_exit'].map(KK).fillna(''), '손익': b_['acct_ret_pct'].map(lambda v: '' if pd.isna(v) else f'{v:+.1f}%'),
+                                       '금액': (b_['cost'] * float(SRJ.get('usdkrw', 1350)) / 10000).map(lambda v: f'{v:,.0f}만')})
+                    st.dataframe(t_.iloc[::-1], use_container_width=True, hide_index=True)
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -582,7 +589,7 @@ else:
 - **매수**: 신호일 **마감가**(종가 주문)에 산 것으로 계산해요.
 - **매도**: +5% 익절, −20% 손절, 최대 2거래일. 1분봉으로 어느 쪽이 먼저였는지 봐요. 아침부터 손절가 아래/익절가 위로 시작하면 그 **시가**로 계산해요.
 - **비용**: 거래마다 왕복 {COST_PCT:.0f}%를 빼요.
-- **100만 원 시뮬레이션**: 마감 30분 전에 이미 조건이 맞았던 신호만. 한 종목에 그때 잔고의 10%, 동시에 최대 10종목. 자리가 없으면 그 신호는 건너뛰어요.
+- **100만 원 시뮬레이션**(현황 → 시뮬레이션): 그날 15:46 에 나왔을 신호를 지금 스캐너 코드로 다시 만들어, 지금 봇 규칙 그대로 1분 가격으로 따라간 결과예요. 그날 쓸 수 있는 돈을 신호 수로 나눠 전부 사요(최대 10종목).
 - **하룻밤 실험**: 신호일 종가에 사서 다음날 시가에 팔았다면의 값. 기록만 해요.
 - 2016~2026 과거 재시험에서 두 전략 모두 같은 날 변동 큰 종목을 무작위로 산 경우와 큰 차이가 없었어요. **종목 추천이 아니라 기록·검증용 화면**이에요.
 """)

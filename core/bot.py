@@ -571,6 +571,18 @@ def ext_target(avg):
     return round_px(avg * (1 + EXT_TP) - 1e-9, up=True)
 
 
+def read_retry(fn, live=True, tries=4, wait=30):
+    """조회(잔고·미체결)만 다시 시도한다. 주문은 다시 보내지 않는다 — 응답만 늦고 주문은 들어갔을 수 있어서(중복 주문 방지)."""
+    for a in range(tries):
+        try:
+            return fn()
+        except KISError as e:
+            if a + 1 >= tries:
+                raise
+            print(f'  조회 실패({str(e)[:60]}) → {wait}초 뒤 다시 ({a + 1}/{tries - 1})')
+            time.sleep(wait if live else 0)
+
+
 def run_ext(b, now=None):
     """본장 밖 시간에 보유 종목마다 '산 가격 +15%' 지정가 매도를 걸어 둔다. 그 가격 위로 거래되면 팔린다.
     주문은 시간대가 끝나면 증권사가 지움(주간·장후). 장전 주문은 본장으로 넘어가므로 감시 작업이 09:30 에 지우고 +5% 익절로 바꾼다."""
@@ -581,7 +593,8 @@ def run_ext(b, now=None):
     tries = 3 if ses == 'after' else 1        # 장후: 방금 마감에 산 종목이 잔고에 잡힐 때까지 조금 기다림
     done = set()
     for a in range(tries):
-        hold = b.holdings(); has_sell = {o['symbol'] for o in b.open_orders() if o['side'] == 'sell'}
+        # 잔고·미체결 조회가 한국투자 시간 초과로 실패하면 조금 쉬고 다시 (2026-12-23·12-29: 여기서 작업이 통째로 죽어 그 시간대 +15% 주문이 안 걸렸다)
+        hold = read_retry(b.holdings, b.live); has_sell = {o['symbol'] for o in read_retry(b.open_orders, b.live) if o['side'] == 'sell'}
         todo = [h for h in hold if h['symbol'] not in done and h['symbol'] not in has_sell and h['avg'] > 0]
         for h in todo:
             if h['sellable'] <= 0:
@@ -766,7 +779,10 @@ def run_monitor(b, max_minutes=350):
         ext_left = cancel_ext_sells(b)
     except KISError as e:
         print('  장전 매도 정리 실패:', str(e)[:80])
-    place_take_profits(b)
+    try:                                       # 여기서 한국투자 시간 초과가 나면 감시가 통째로 죽었다(2026-12-21) → 넘어가고 1분 뒤 확인 때 다시 건다
+        place_take_profits(b)
+    except KISError as e:
+        print('  익절 주문 걸기 실패(1분 뒤 다시):', str(e)[:80])
     prev = _held_set(b); last_rec = time.time()
     nxt = max(now_et(), n0.replace(hour=9, minute=31, second=5, microsecond=0))
     while True:

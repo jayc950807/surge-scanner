@@ -1,0 +1,727 @@
+world,date,ticker,strategy,price_1530,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,hist_rows,name,exchange,univ_src
+fix,2026-03-11,QNTM,3,2.0701,9.7,47.2,5,0.0,-26.1,-40.9,83818,130,Quantum Biopharma Ltd. Class B Subordinate Voting Shares,NASDAQ,now
+fix,2026-03-11,VCIG,1,2.2601,3.9,33.3,11,0.45,-24.7,-41.3,1490339,130,VCI Global Limited Ordinary Share,NASDAQ,now
+fix,2026-03-11,VCIG,3,2.2601,3.9,33.3,11,0.45,-24.7,-41.3,1490339,130,VCI Global Limited Ordinary Share,NASDAQ,now
+fix,2026-03-16,CDIO,3,2.36,24.6,30.4,4,1.72,-15.7,-50.4,10998583,130,Cardio Diagnostics Holdings Inc. Common stock,NASDAQ,now
+fix,2026-03-16,SMX,1,12.045,13.9,25.5,8,3.13,-17.0,-45.9,185688,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+fix,2026-03-18,SMX,1,8.775,11.8,29.3,10,4.29,-19.0,-39.5,304186,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+fix,2026-03-19,FTFT,3,1.1814,18.0,36.4,4,0.12,-9.1,-13.8,11535,130,Future FinTech Group Inc. Common Stock,NASDAQ,now
+fix,2026-03-19,NXTT,1,1.69,9.9,24.9,10,0.54,-19.9,-28.7,49126,130,Next Technology Holding Inc. Ordinary Shares,NASDAQ,assets
+fix,2026-03-19,NXTT,3,1.69,9.9,24.9,10,0.54,-19.9,-28.7,49126,130,Next Technology Holding Inc. Ordinary Shares,NASDAQ,assets
+fix,2026-03-20,NXTT,1,1.13,6.5,77.3,11,2.73,-39.2,-48.4,69462,130,Next Technology Holding Inc. Ordinary Shares,NASDAQ,assets
+fix,2026-03-20,NXTT,3,1.13,6.5,77.3,11,2.73,-39.2,-48.4,69462,130,Next Technology Holding Inc. Ordinary Shares,NASDAQ,assets
+fix,2026-03-20,SLXN,1,1.22,17.1,22.3,7,0.83,-15.2,-21.8,28701,130,Silexion Therapeutics Corp Ordinary Shares,NASDAQ,now
+fix,2026-03-20,SLXN,3,1.22,17.1,22.3,7,0.83,-15.2,-21.8,28701,130,Silexion Therapeutics Corp Ordinary Shares,NASDAQ,now
+fix,2026-03-20,SONM,3,3.16,19.8,20.7,4,2.27,-13.9,-22.5,24924,130,"DNA X, Inc. Common Stock",NASDAQ,now
+fix,2026-03-23,SONM,3,3.05,18.3,20.3,5,0.0,-9.0,-18.7,23928,130,"DNA X, Inc. Common Stock",NASDAQ,now
+fix,2026-03-24,KPTI,3,5.255,13.7,26.5,4,2.24,-21.1,-32.0,1022409,130,,,cache
+fix,2026-03-27,BTM,3,2.0086,10.6,20.5,4,0.43,-18.7,-28.3,177797,130,,,legacy
+fix,2026-03-27,EVTL,1,2.055,6.4,20.4,6,2.24,-14.0,-28.6,1187642,130,Vertical Aerospace Ltd.,NYSE,now
+fix,2026-03-27,EVTL,3,2.055,6.4,20.4,6,2.24,-14.0,-28.6,1187642,130,Vertical Aerospace Ltd.,NYSE,now
+fix,2026-03-27,LTRN,3,1.31,8.0,87.5,4,2.34,-37.3,-41.3,142624,130,Lantern Pharma Inc. Common Stock,NASDAQ,now
+fix,2026-03-27,PUSA,3,3.39,24.5,20.8,7,1.35,-14.0,-15.9,2186677,130,Powerus Corporation Common Stock,NASDAQ,now
+fix,2026-03-27,SKYX,3,1.205,12.3,25.4,4,2.12,-22.8,-27.0,1048171,130,SKYX Platforms Corp. Common Stock,NASDAQ,now
+fix,2026-03-27,XXII,1,2.41,6.2,20.3,7,0.0,-18.0,-29.7,35722,130,"22nd Century Group, Inc. Common Stock",NASDAQ,now
+fix,2026-03-27,XXII,3,2.41,6.2,20.3,7,0.0,-18.0,-29.7,35722,130,"22nd Century Group, Inc. Common Stock",NASDAQ,now
+fix,2026-03-27,ZSTK,3,5.91,27.1,34.8,5,2.43,-9.2,-28.3,20267,40,ZeroStack Corp. Common Stock,NASDAQ,now
+fix,2026-03-30,CJMB,3,1.145,15.9,20.5,4,2.23,-10.5,-37.1,275667,130,Callan JMB Inc. Common Stock,NASDAQ,now
+fix,2026-03-31,FBLG,3,1.305,8.0,66.4,4,1.94,-42.8,-70.3,111389,130,FIBROBIOLOGICS INC COM NEW,OTC,assets
+fix,2026-04-02,SNBR,1,1.14,2.7,42.0,12,1.79,-33.3,-43.0,1865034,130,,,legacy
+fix,2026-04-02,SNBR,3,1.14,2.7,42.0,12,1.79,-33.3,-43.0,1865034,130,,,legacy
+fix,2026-04-08,BIYA,3,1.15,21.4,25.2,5,0.0,-12.9,-16.7,96669,130,Baiya International Group Inc Class A Ordinary Shares,NASDAQ,now
+fix,2026-04-09,TNMG,3,1.27,16.1,22.6,4,2.42,-14.5,-34.1,15311,130,TNL Mediagene Ordinary Shares,NASDAQ,now
+fix,2026-04-10,LICN,3,3.34,26.0,21.3,7,0.0,-18.3,-24.8,67771,129,Lichen International Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-04-10,MOBX,3,2.25,25.6,21.6,5,1.35,-15.7,-32.8,3120597,130,"Mobix Labs, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-04-16,BIYA,3,1.02,23.8,21.7,5,0.99,-11.3,-16.4,65940,130,Baiya International Group Inc Class A Ordinary Shares,NASDAQ,now
+fix,2026-04-16,VMAR,3,1.43,12.9,24.3,4,2.14,-17.8,-30.9,95582,130,Vision Marine Technologies Inc. Common Shares,NASDAQ,now
+fix,2026-04-21,CAST,1,2.8,15.2,23.3,6,1.82,-9.7,-27.1,81673,29,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-04-21,CAST,3,2.8,15.2,23.3,6,1.82,-9.7,-27.1,81673,29,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-04-22,CAST,1,2.26,11.0,37.8,7,0.44,-17.5,-35.6,78027,30,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-04-22,CAST,3,2.26,11.0,37.8,7,0.44,-17.5,-35.6,78027,30,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-04-22,SMX,3,3.6587,23.3,25.6,4,1.91,-15.9,-26.2,2150536,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+fix,2026-04-23,CAST,1,1.71,8.2,61.3,8,4.91,-27.2,-44.8,69762,31,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-04-24,OIO,3,2.98,4.9,154.4,4,1.1,-57.7,-64.9,34390,32,OIO Group Ordinary Shares,NASDAQ,now
+fix,2026-04-27,OIO,3,2.1,4.2,38.1,5,0.0,-28.3,-72.5,48201,33,OIO Group Ordinary Shares,NASDAQ,now
+fix,2026-04-27,SMX,1,1.595,14.9,40.7,7,1.59,-23.3,-56.7,2853388,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+fix,2026-04-27,SMX,3,1.595,14.9,40.7,7,1.59,-23.3,-56.7,2853388,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+fix,2026-04-28,GLXG,1,1.08,10.4,25.7,8,4.85,-11.1,-41.3,16193,130,Galaxy Payroll Group Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-04-29,FCUV,3,1.1,21.3,30.8,5,1.85,-21.4,-28.1,2797477,130,Focus Universal Inc. Common Stock,NASDAQ,now
+fix,2026-04-30,DGNX,1,1.8093,7.1,33.3,8,0.52,-24.3,-48.6,779302,130,Diginex Limited Ordinary Shares,NASDAQ,now
+fix,2026-04-30,DGNX,3,1.8093,7.1,33.3,8,0.52,-24.3,-48.6,779302,130,Diginex Limited Ordinary Shares,NASDAQ,now
+fix,2026-04-30,MKZR,1,2.5504,18.0,23.5,6,1.61,-12.4,-21.6,23610,130,"MacKenzie Realty Capital, Inc. Common Stock",NASDAQ,now
+fix,2026-04-30,MKZR,3,2.5504,18.0,23.5,6,1.61,-12.4,-21.6,23610,130,"MacKenzie Realty Capital, Inc. Common Stock",NASDAQ,now
+fix,2026-04-30,SDOT,1,1.0396,15.4,27.4,6,0.0,-21.5,-28.8,19086,130,Sadot Group Inc. Common Stock,NASDAQ,now
+fix,2026-04-30,SDOT,3,1.0396,15.4,27.4,6,0.0,-21.5,-28.8,19086,130,Sadot Group Inc. Common Stock,NASDAQ,now
+fix,2026-05-04,ULH,3,16.1,15.2,37.6,4,0.0,-28.1,-33.2,73179,130,"Universal Logistics Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-05-05,ULH,3,12.6,10.9,30.3,5,0.72,-21.9,-47.7,82155,130,"Universal Logistics Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-05-07,GLIBK,3,26.97,11.0,25.2,5,2.92,-18.2,-19.3,491190,130,Liberty Capital Corporation Series C GCI Group Common Stock,NASDAQ,now
+fix,2026-05-07,RAIN,3,1.6,16.5,21.7,4,1.91,-14.9,-23.8,16401,130,"Rain Enhancement Technologies Holdco, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-05-08,FCHL,3,1.73,19.8,33.7,4,0.58,-24.5,-35.2,1504976,130,Fitness Champs Holdings Limited Common Stock,NASDAQ,now
+fix,2026-05-08,HDRN,3,5.8,1.0,20.9,4,0.17,-13.9,-30.3,168951,130,"Hadron Energy, Inc. Common Stock",NASDAQ,now
+fix,2026-05-11,GRNQ,3,1.57,14.2,35.3,4,0.64,-22.3,-33.5,16000,129,Greenpro Capital Corp. Common Stock,NASDAQ,now
+fix,2026-05-11,RUBI,3,2.31,13.2,23.6,5,0.87,-18.4,-26.9,66072,130,Rubico Inc. Common Stock,NASDAQ,now
+fix,2026-05-12,FCHL,1,1.301,18.9,23.6,6,2.44,-18.2,-43.2,1547965,130,Fitness Champs Holdings Limited Common Stock,NASDAQ,now
+fix,2026-05-12,FCHL,3,1.301,18.9,23.6,6,2.44,-18.2,-43.2,1547965,130,Fitness Champs Holdings Limited Common Stock,NASDAQ,now
+fix,2026-05-12,RUBI,1,1.8559,9.6,26.6,6,2.6,-19.0,-37.9,72971,130,Rubico Inc. Common Stock,NASDAQ,now
+fix,2026-05-12,RUBI,3,1.8559,9.6,26.6,6,2.6,-19.0,-37.9,72971,130,Rubico Inc. Common Stock,NASDAQ,now
+fix,2026-05-13,BTM,1,2.86,14.5,58.6,8,2.14,-38.5,-43.8,548777,130,,,legacy
+fix,2026-05-13,BTM,3,2.86,14.5,58.6,8,2.14,-38.5,-43.8,548777,130,,,legacy
+fix,2026-05-13,MBRX,3,2.01,9.9,24.0,4,0.5,-14.1,-18.6,170290,130,"Moleculin Biotech, Inc. Common Stock",NASDAQ,now
+fix,2026-05-13,REED,1,1.7,6.6,44.7,6,3.34,-32.0,-43.1,22131,108,"Reed's, Inc.",AMEX,now
+fix,2026-05-14,SKYQ,1,2.46,15.5,20.4,8,0.41,-12.5,-30.5,2294505,130,Sky Quarry Inc. Common Stock,NASDAQ,now
+fix,2026-05-14,SKYQ,3,2.46,15.5,20.4,8,0.41,-12.5,-30.5,2294505,130,Sky Quarry Inc. Common Stock,NASDAQ,now
+fix,2026-05-15,HCAI,3,5.4,28.0,23.4,9,2.66,-16.8,-49.9,2892979,130,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A Ordinary Shares",NASDAQ,now
+fix,2026-05-18,BCAB,3,3.875,29.6,20.1,4,1.17,-9.3,-11.9,29752,130,"BioAtla, Inc. Common Stock",OTC,assets
+fix,2026-05-19,ADTX,1,1.47,4.5,30.3,7,4.26,-9.5,-18.5,230090,130,"Aditxt, Inc. Common Stock",OTC,assets
+fix,2026-05-19,CDT,3,1.2,17.7,21.2,4,1.69,-20.0,-35.5,64894,130,CDT Equity Inc. Common Stock,NASDAQ,now
+fix,2026-05-22,STRO,3,26.07,15.7,20.9,5,0.23,-14.9,-17.7,292583,130,"Sutro Biopharma, Inc. Common Stock",NASDAQ,now
+fix,2026-05-26,BTGO,1,5.975,13.5,29.0,8,1.27,-13.8,-26.4,1290156,85,"BitGo Holdings, Inc.",NYSE,now
+fix,2026-05-26,BTGO,3,5.975,13.5,29.0,8,1.27,-13.8,-26.4,1290156,85,"BitGo Holdings, Inc.",NYSE,now
+fix,2026-05-27,EDSA,3,7.8101,28.9,22.1,5,0.39,-19.5,-28.1,523936,130,"Edesa Biotech, Inc. Common Shares",NASDAQ,now
+fix,2026-05-29,BNR,1,9.24,9.0,21.6,6,2.55,-8.5,-35.4,15010,130,Burning Rock Biotech Limited American Depositary Shares,NASDAQ,now
+fix,2026-05-29,BNR,3,9.24,9.0,21.6,6,2.55,-8.5,-35.4,15010,130,Burning Rock Biotech Limited American Depositary Shares,NASDAQ,now
+fix,2026-06-02,FOXX,1,2.3101,7.9,20.5,7,0.66,-10.8,-16.3,16075,124,Foxx Development Holdings Inc. Common Stock,NASDAQ,now
+fix,2026-06-02,FOXX,3,2.3101,7.9,20.5,7,0.66,-10.8,-16.3,16075,124,Foxx Development Holdings Inc. Common Stock,NASDAQ,now
+fix,2026-06-02,PRAX,3,269.175,17.7,20.1,4,0.48,-19.7,-23.7,396951,130,"Praxis Precision Medicines, Inc. Common Stock",NASDAQ,now
+fix,2026-06-03,TLSA,3,1.155,21.4,23.9,6,2.21,-15.1,-18.1,273781,130,Tiziana Life Sciences Ltd. Common Shares,NASDAQ,now
+fix,2026-06-04,QNTM,3,4.2801,27.9,21.4,6,2.37,-12.3,-18.5,492110,130,Quantum Biopharma Ltd. Class B Subordinate Voting Shares,NASDAQ,now
+fix,2026-06-05,ADCT,3,1.085,5.1,27.8,4,0.46,-17.8,-65.8,1784939,130,ADC Therapeutics SA,NYSE,now
+fix,2026-06-05,SHMD,1,5.04,15.7,26.8,6,1.41,-19.1,-24.0,1262513,130,SCHMID Group N.V. Class A Ordinary Shares,NASDAQ,now
+fix,2026-06-05,SHMD,3,5.04,15.7,26.8,6,1.41,-19.1,-24.0,1262513,130,SCHMID Group N.V. Class A Ordinary Shares,NASDAQ,now
+fix,2026-06-05,SORA,3,2.205,23.9,20.6,5,0.23,-10.7,-11.8,11133,129,AsiaStrategy Ordinary Shares,NASDAQ,now
+fix,2026-06-08,NNNN,3,17.2,17.4,33.8,4,0.0,-25.2,-39.7,25762,130,Anbio Biotechnology Class A Ordinary Shares,NASDAQ,now
+fix,2026-06-08,WLTH,3,8.195,10.1,20.4,4,0.06,-16.8,-30.3,1436884,120,Wealthfront Corporation Common Stock,NASDAQ,now
+fix,2026-06-09,MTC,1,2.62,17.2,32.4,7,4.8,-12.7,-34.3,115513,130,"MMTec, Inc. Common Shares",NASDAQ,now
+fix,2026-06-09,PCSA,3,2.04,26.1,27.2,5,0.0,-15.7,-25.8,67744,130,"Processa Pharmaceuticals, Inc. Common Stock",NASDAQ,now
+fix,2026-06-09,WAVE,3,7.42,27.4,26.1,5,2.27,-10.3,-21.9,31842,130,Eco Wave Power Global AB (publ) American Depositary Shares,NASDAQ,now
+fix,2026-06-09,ZEPP,3,4.3,8.3,45.0,5,1.9,-30.4,-33.4,179375,130,"Zepp Health Corporation American depositary shares, each representing sixteen Class A ordinary shares",NYSE,now
+fix,2026-06-10,GOAI,3,2.3,13.8,46.7,4,1.32,-9.1,-23.3,130419,92,Eva Live Inc. Common Stock,NASDAQ,now
+fix,2026-06-18,RGC,1,12.5,9.1,23.6,6,4.08,-15.7,-26.9,116894,130,Regencell Bioscience Holdings Limited Ordinary Shares,NASDAQ,assets
+fix,2026-06-22,QUCY,3,1.48,28.1,22.1,4,2.07,-15.9,-23.7,5655662,69,Quantum Cyber N.V. Ordinary Shares,NASDAQ,now
+fix,2026-06-22,RGC,1,10.25,7.1,44.2,7,0.84,-14.7,-38.7,141651,130,Regencell Bioscience Holdings Limited Ordinary Shares,NASDAQ,assets
+fix,2026-06-22,RGC,3,10.25,7.1,44.2,7,0.84,-14.7,-38.7,141651,130,Regencell Bioscience Holdings Limited Ordinary Shares,NASDAQ,assets
+fix,2026-06-24,AIXI,3,2.34,9.1,21.2,5,1.3,-22.5,-62.6,1853598,130,XIAO-I Corporation American Depositary Shares,NASDAQ,now
+fix,2026-06-24,REED,1,1.11,11.9,27.9,7,0.0,-12.0,-17.8,23035,130,"Reed's, Inc.",AMEX,now
+fix,2026-06-24,REED,3,1.11,11.9,27.9,7,0.0,-12.0,-17.8,23035,130,"Reed's, Inc.",AMEX,now
+fix,2026-06-26,WETH,1,1.015,15.4,21.4,6,3.56,-11.7,-16.8,150002,130,Wetouch Technology Inc. Common Stock,NASDAQ,now
+fix,2026-06-30,SOC,1,3.245,4.6,36.2,8,3.02,-53.4,-57.2,7032539,130,Sable Offshore Corp.,NYSE,now
+fix,2026-07-02,KEEL,3,4.57,21.4,20.8,4,1.11,-15.1,-20.9,65610151,61,Keel Infrastructure Corp. Common Stock,NASDAQ,now
+fix,2026-07-02,STI,3,7.495,24.1,22.0,5,2.39,-17.5,-22.0,8755975,130,"Solidion Technology, Inc. Common Stock",NASDAQ,now
+fix,2026-07-06,VCIG,3,2.11,22.9,21.3,7,0.0,-9.1,-21.9,211505,130,VCI Global Limited Ordinary Share,NASDAQ,now
+fix,2026-07-07,SRXH,3,1.235,19.9,42.1,5,2.07,-32.1,-81.6,2469171,123,SRX Global Inc,AMEX,now
+fix,2026-07-09,CABO,3,33.69,22.8,20.9,5,0.94,-17.6,-28.3,303739,130,CABLE ONE INC Common Stock,OTC,assets
+fix,2026-07-13,EXOZ,1,6.1283,19.8,25.1,7,0.0,-12.1,-18.8,14822,127,eXoZymes Inc. Common Stock,NASDAQ,now
+fix,2026-07-13,EXOZ,3,6.1283,19.8,25.1,7,0.0,-12.1,-18.8,14822,127,eXoZymes Inc. Common Stock,NASDAQ,now
+fix,2026-07-13,LESL,3,5.74,27.0,21.5,4,0.97,-8.0,-19.6,380218,130,,,legacy
+fix,2026-07-14,FBYD,1,10.855,18.4,23.3,6,2.21,-16.9,-29.2,209725,130,"Falcon's Beyond Global, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-07-14,FBYD,3,10.855,18.4,23.3,6,2.21,-16.9,-29.2,209725,130,"Falcon's Beyond Global, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-07-14,GMEX,1,1.49,10.5,23.9,7,4.93,-20.3,-33.2,1004874,84,GMEX ROBOTICS CORPORATION Class A Ordinary Shares,NASDAQ,now
+fix,2026-07-16,AMSS,3,1.24,17.6,24.0,4,2.48,-8.1,-15.6,220883,38,AMASS Brands Inc. Common Stock,NASDAQ,now
+fix,2026-07-16,ENLV,3,4.96,5.9,20.6,5,1.05,-15.1,-25.6,51552,130,Enlivex Ltd. Ordinary Shares,NASDAQ,now
+fix,2026-07-16,JAGX,1,1.3,8.3,51.9,8,0.0,-33.3,-42.2,85936,130,"Jaguar Health, Inc. Common Stock",NASDAQ,now
+fix,2026-07-16,JAGX,3,1.3,8.3,51.9,8,0.0,-33.3,-42.2,85936,130,"Jaguar Health, Inc. Common Stock",NASDAQ,now
+fix,2026-07-16,NTHI,3,3.21,12.5,23.7,4,0.78,-9.3,-25.7,93371,130,"NeOnc Technologies Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-07-16,SST,3,1.93,20.9,33.3,4,0.52,-24.0,-26.1,64053,130,,,cache
+fix,2026-07-17,JTAI,3,2.21,11.1,20.5,5,0.91,-18.8,-54.6,2252020,130,Jet.AI Inc. Common Stock,NASDAQ,now
+fix,2026-07-24,BIYA,3,1.94,27.0,27.7,5,1.55,-27.6,-37.2,8552806,130,Baiya International Group Inc Class A Ordinary Shares,NASDAQ,now
+fix,2026-07-24,HQ,3,11.72,17.0,20.5,5,0.86,-14.7,-29.8,492040,86,Horizon Quantum Holdings Ltd. Class A Ordinary Shares,NASDAQ,now
+fix,2026-07-24,LSTA,3,1.78,11.9,20.6,5,1.71,-16.0,-20.5,78077,130,"Lisata Therapeutics, Inc. Common Stock",NASDAQ,now
+fix,2026-07-24,MNDR,1,2.21,11.9,38.5,6,3.76,-16.0,-26.6,68741,130,Mobile-health Network Solutions Class A Ordinary Shares,NASDAQ,now
+fix,2026-07-24,SLMT,3,3.94,25.5,21.8,4,0.0,-13.6,-22.7,90299,130,Solmate Infrastructure Public Limited Company Class B Ordinary Shares,NASDAQ,now
+fix,2026-07-27,BXBL,3,3.89,15.5,31.5,5,2.31,-20.8,-36.2,496787,130,"BOXABL, Inc. Common stock",NASDAQ,now
+fix,2026-07-27,FFAI,3,4.91,7.8,36.7,4,0.61,-24.3,-58.7,341107,130,Faraday Future Intelligent Electric Inc. Class A Common Stock,NASDAQ,now
+fix,2026-07-28,LSTA,1,1.18,8.2,27.0,7,1.94,-18.1,-44.3,92766,130,"Lisata Therapeutics, Inc. Common Stock",NASDAQ,now
+fix,2026-07-28,LSTA,3,1.18,8.2,27.0,7,1.94,-18.1,-44.3,92766,130,"Lisata Therapeutics, Inc. Common Stock",NASDAQ,now
+fix,2026-07-28,SHAZ,3,47.02,20.8,22.2,5,2.51,-20.0,-33.0,2161730,110,"SharonAI Holdings, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-07-29,AIAI,3,4.985,16.1,24.7,4,2.05,-9.5,-20.1,178775,51,AIAI Holdings Corporation Class A Common Stock,NASDAQ,now
+fix,2026-07-29,CAST,1,1.24,16.0,38.3,8,3.33,-27.1,-35.8,685291,97,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-07-29,VWAV,1,2.101,12.7,23.8,7,0.05,-8.3,-29.0,554270,130,"VisionWave Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-07-29,VWAV,3,2.101,12.7,23.8,7,0.05,-8.3,-29.0,554270,130,"VisionWave Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-07-29,XHLD,3,1.23,16.3,25.4,4,0.82,-19.6,-33.9,639236,130,"TEN Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-07-30,CVLG,1,35.99,13.3,20.8,7,1.01,-13.3,-19.9,186470,130,"Covenant Logistics Group, Inc.",NYSE,now
+fix,2026-07-30,CVLG,3,35.99,13.3,20.8,7,1.01,-13.3,-19.9,186470,130,"Covenant Logistics Group, Inc.",NYSE,now
+fix,2026-07-31,CNCK,1,1.68,10.1,28.7,7,1.82,-8.7,-27.6,60050,130,Coincheck Group N.V. Ordinary Shares,NASDAQ,now
+fix,2026-07-31,CNCK,3,1.68,10.1,28.7,7,1.82,-8.7,-27.6,60050,130,Coincheck Group N.V. Ordinary Shares,NASDAQ,now
+fix,2026-08-04,INTJ,3,2.5,22.6,34.0,6,0.0,-16.7,-24.0,18101,118,Intelligent Group Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-08-04,JDZG,3,3.26,25.0,31.2,4,1.86,-15.5,-93.5,273002,92,JIADE LIMITED Class A Ordinary Shares,NASDAQ,now
+fix,2026-08-07,ARKO,1,5.71,10.6,22.5,6,0.09,-21.7,-23.8,652749,130,ARKO Corp. Common Stock,NASDAQ,now
+fix,2026-08-07,ARKO,3,5.71,10.6,22.5,6,0.09,-21.7,-23.8,652749,130,ARKO Corp. Common Stock,NASDAQ,now
+fix,2026-08-07,OLOX,3,3.02,14.5,22.8,4,0.0,-10.7,-37.7,85206,130,Olenox Industries Inc. Common Stock,NASDAQ,now
+fix,2026-08-10,FRGT,3,2.42,28.9,23.3,4,0.81,-11.7,-29.2,79741,130,"Freight Technologies, Inc. Ordinary Shares",NASDAQ,now
+fix,2026-08-11,CRIS,1,2.3125,10.6,46.5,6,0.54,-36.8,-47.6,94539,130,CURIS INC COM PAR $0.01 NEW 2026,OTC,assets
+fix,2026-08-11,CRIS,3,2.3125,10.6,46.5,6,0.54,-36.8,-47.6,94539,130,CURIS INC COM PAR $0.01 NEW 2026,OTC,assets
+fix,2026-08-13,CRIS,1,1.6,8.2,35.1,8,3.9,-4.2,-56.3,233754,130,CURIS INC COM PAR $0.01 NEW 2026,OTC,assets
+fix,2026-08-25,CDT,3,1.965,20.2,27.6,4,2.34,-21.1,-32.2,70499,130,CDT Equity Inc. Common Stock,NASDAQ,now
+fix,2026-08-25,RCON,3,2.05,13.7,61.2,4,1.99,-28.6,-43.5,820511,130,"Recon Technology, Ltd. Class A Ordinary Shares",NASDAQ,now
+fix,2026-08-28,CDT,1,1.7,16.2,25.3,7,4.94,-9.6,-17.1,104174,130,CDT Equity Inc. Common Stock,NASDAQ,now
+fix,2026-08-28,JUNS,3,4.11,29.0,25.3,5,0.0,-16.0,-20.5,2734577,130,"Jupiter Neurosciences, Inc. Common Stock",NASDAQ,now
+fix,2026-08-28,VCIG,1,2.22,6.9,22.0,7,1.83,-16.5,-21.8,1242523,130,VCI Global Limited Ordinary Share,NASDAQ,now
+fix,2026-08-28,VCIG,3,2.22,6.9,22.0,7,1.83,-16.5,-21.8,1242523,130,VCI Global Limited Ordinary Share,NASDAQ,now
+fix,2026-08-31,GP,1,1.03,13.3,21.5,6,3.0,-17.6,-34.8,387713,130,GreenPower Motor Company Inc. Common Shares,NASDAQ,now
+fix,2026-09-01,JDZG,3,2.84,23.8,29.7,5,0.71,-11.5,-20.4,402788,92,JIADE LIMITED Class A Ordinary Shares,NASDAQ,now
+fix,2026-09-02,AIIO,1,1.715,9.9,27.6,6,0.88,-16.3,-24.4,590782,130,Robo.ai Inc. Class B Ordinary Shares,NASDAQ,now
+fix,2026-09-02,AIIO,3,1.715,9.9,27.6,6,0.88,-16.3,-24.4,590782,130,Robo.ai Inc. Class B Ordinary Shares,NASDAQ,now
+fix,2026-09-03,OAKH,1,12.8956,9.7,43.2,7,3.16,-34.7,-37.9,63948,70,Oak Hill Bio Inc. Common Stock,NASDAQ,now
+fix,2026-09-04,VIDA,3,1.95,18.7,38.0,4,1.56,-21.7,-24.1,112434,77,VIDA Global Inc.,AMEX,now
+fix,2026-09-08,FTFT,1,1.28,10.2,33.6,9,4.92,-21.5,-26.9,986531,130,Future FinTech Group Inc. Common Stock,NASDAQ,now
+fix,2026-09-09,NCTY,3,3.76,29.3,22.1,4,1.35,-16.4,-21.7,313490,130,The9 Limited American Depository Shares,NASDAQ,now
+fix,2026-09-09,TNON,3,2.74,22.7,33.9,14,0.0,-18.5,-27.3,3761042,130,"Tenon Medical, Inc. Common Stock",NASDAQ,now
+fix,2026-09-10,AIFU,3,12.01,20.6,34.2,4,0.08,-22.3,-36.0,52557,130,AIFU Inc. Class A Ordinary Share,NASDAQ,now
+fix,2026-09-10,NOMA,3,1.65,13.6,21.2,4,0.0,-15.4,-18.7,99821,130,NOMADAR Corp. Class A Common Stock,NASDAQ,now
+fix,2026-09-10,SLBT,3,2.055,24.2,29.7,5,1.73,-21.3,-28.6,58178,60,,,cache
+fix,2026-09-14,AIFU,1,10.63,18.5,30.8,6,1.14,-1.0,-31.2,55335,130,AIFU Inc. Class A Ordinary Share,NASDAQ,now
+fix,2026-09-14,CLLS,1,1.8375,8.6,38.3,6,5.0,-40.7,-41.3,71085,130,Cellectis S.A. American Depositary Shares,NASDAQ,now
+fix,2026-09-14,HCAI,1,1.78,5.9,27.5,6,0.0,-20.5,-57.6,182352,130,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A Ordinary Shares",NASDAQ,now
+fix,2026-09-14,HCAI,3,1.78,5.9,27.5,6,0.0,-20.5,-57.6,182352,130,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A Ordinary Shares",NASDAQ,now
+fix,2026-09-14,HQ,3,10.2901,19.6,43.5,4,0.64,-32.4,-36.0,339614,121,Horizon Quantum Holdings Ltd. Class A Ordinary Shares,NASDAQ,now
+fix,2026-09-14,RENT,1,1.9308,10.1,33.2,6,4.09,-21.2,-35.7,139847,130,"Rent the Runway, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-09-14,UCAR,1,3.86,6.5,28.2,7,2.66,-22.3,-53.8,43966,130,U Power Limited Class A Ordinary Shares,NASDAQ,assets
+fix,2026-09-14,UCAR,3,3.86,6.5,28.2,7,2.66,-22.3,-53.8,43966,130,U Power Limited Class A Ordinary Shares,NASDAQ,assets
+fix,2026-09-15,AIFU,1,9.7,17.0,23.6,7,0.0,-8.6,-21.8,49763,130,AIFU Inc. Class A Ordinary Share,NASDAQ,now
+fix,2026-09-15,AIFU,3,9.7,17.0,23.6,7,0.0,-8.6,-21.8,49763,130,AIFU Inc. Class A Ordinary Share,NASDAQ,now
+fix,2026-09-15,CSAI,1,3.23,10.7,24.9,9,0.62,-19.6,-29.2,54895,130,"Cloudastructure, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-09-15,CSAI,3,3.23,10.7,24.9,9,0.62,-19.6,-29.2,54895,130,"Cloudastructure, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-09-15,LEXX,3,3.06,21.6,31.9,6,2.68,-13.8,-24.4,115606,130,Lexaria Bioscience Corp. Common Stock,NASDAQ,now
+fix,2026-09-15,NXXT,1,1.1201,10.7,29.0,6,0.0,-19.4,-27.0,224205,130,"NextNRG, Inc. Common Stock",OTC,assets
+fix,2026-09-15,NXXT,3,1.1201,10.7,29.0,6,0.0,-19.4,-27.0,224205,130,"NextNRG, Inc. Common Stock",OTC,assets
+fix,2026-09-16,LEXX,3,2.8401,21.0,23.9,7,1.43,-11.5,-28.5,121224,130,Lexaria Bioscience Corp. Common Stock,NASDAQ,now
+fix,2026-09-16,NKLR,1,3.97,19.6,20.3,6,0.51,-13.5,-22.3,283736,130,Terra Innovatum Global N.V. Ordinary shares,NASDAQ,now
+fix,2026-09-16,NKLR,3,3.97,19.6,20.3,6,0.51,-13.5,-22.3,283736,130,Terra Innovatum Global N.V. Ordinary shares,NASDAQ,now
+fix,2026-09-17,HUBC,1,5.5294,4.3,22.4,11,4.31,-8.3,-27.6,12348,130,Hub Cyber Security Ltd. Ordinary Shares,NASDAQ,now
+fix,2026-09-17,LGVN,3,2.81,11.7,22.3,4,2.55,-57.9,-59.4,128564,130,Longeveron Inc. Class A Common Stock,NASDAQ,now
+fix,2026-09-17,MSC,3,1.0,12.0,30.0,4,0.0,-22.5,-41.0,15482,120,"Studio City International Holdings Limited American depositary shares, each representing four Class A ordinary shares",NYSE,now
+fix,2026-09-21,YDES,3,2.62,22.9,28.4,4,0.38,-17.9,-29.2,468672,130,YD Bio Limited Ordinary Shares,NASDAQ,now
+fix,2026-09-23,NFE,1,6.635,14.3,25.0,8,0.53,-18.6,-45.7,400923,129,New Fortress Energy Inc. Class A Common Stock,NASDAQ,now
+fix,2026-09-23,NFE,3,6.635,14.3,25.0,8,0.53,-18.6,-45.7,400923,129,New Fortress Energy Inc. Class A Common Stock,NASDAQ,now
+fix,2026-09-24,KPLT,3,5.9001,20.2,21.0,4,0.51,-16.9,-33.1,245641,130,"Katapult Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-09-25,LONA,1,3.25,8.1,79.3,6,4.17,-34.9,-46.3,68327,130,"LeonaBio, Inc. Common Stock",NASDAQ,now
+fix,2026-09-28,CMMB,1,1.85,17.0,22.3,7,1.93,-14.4,-18.9,103634,130,Chemomab Therapeutics Ltd. American Depositary Share,NASDAQ,now
+fix,2026-09-28,CMMB,3,1.85,17.0,22.3,7,1.93,-14.4,-18.9,103634,130,Chemomab Therapeutics Ltd. American Depositary Share,NASDAQ,now
+fix,2026-09-28,HUBC,3,1.56,11.7,21.3,5,0.65,-17.9,-51.4,194447,130,Hub Cyber Security Ltd. Ordinary Shares,NASDAQ,now
+fix,2026-09-29,HUBC,1,1.05,10.7,43.3,6,0.96,-29.5,-54.9,223293,130,Hub Cyber Security Ltd. Ordinary Shares,NASDAQ,now
+fix,2026-09-29,HUBC,3,1.05,10.7,43.3,6,0.96,-29.5,-54.9,223293,130,Hub Cyber Security Ltd. Ordinary Shares,NASDAQ,now
+fix,2026-09-29,OPTT,3,1.3991,16.8,21.2,4,2.12,-16.2,-33.1,467900,130,"Ocean Power Technologies, Inc.",AMEX,now
+fix,2026-09-30,CCG,3,6.81,14.1,20.3,4,0.15,-10.6,-39.7,39494,130,Cheche Group Inc. Class A Ordinary Shares,NASDAQ,now
+fix,2026-09-30,GMEX,1,2.71,7.7,21.9,6,0.74,-14.5,-17.6,491144,130,GMEX ROBOTICS CORPORATION Class A Ordinary Shares,NASDAQ,now
+fix,2026-09-30,GMEX,3,2.71,7.7,21.9,6,0.74,-14.5,-17.6,491144,130,GMEX ROBOTICS CORPORATION Class A Ordinary Shares,NASDAQ,now
+fix,2026-09-30,WETO,3,1.0,24.8,37.0,4,0.7,-9.1,-41.5,6801166,130,Wetour Robotics Limited Ordinary Shares,NASDAQ,now
+fix,2026-10-01,OPTT,1,1.0692,13.5,32.7,6,2.81,-20.2,-36.0,528970,130,"Ocean Power Technologies, Inc.",AMEX,now
+fix,2026-10-01,OPTT,3,1.0692,13.5,32.7,6,2.81,-20.2,-36.0,528970,130,"Ocean Power Technologies, Inc.",AMEX,now
+fix,2026-10-01,XLAB,1,1.56,8.0,30.7,6,4.0,-15.7,-35.0,75575,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+fix,2026-10-02,SRTM,3,1.56,23.3,23.2,7,0.65,-15.2,-37.3,373045,130,Stratum Holdings Corp. Common Stock,NASDAQ,now
+fix,2026-10-05,NXH,1,2.065,4.8,28.7,9,2.23,-25.2,-29.8,3072698,34,"Neighborhood Intelligence, Inc. Common Stock",NASDAQ,now
+fix,2026-10-05,NXH,3,2.065,4.8,28.7,9,2.23,-25.2,-29.8,3072698,34,"Neighborhood Intelligence, Inc. Common Stock",NASDAQ,now
+fix,2026-10-05,SVRE,1,1.19,16.5,26.3,9,4.39,-14.4,-30.4,52212,130,SaverOne 2014 Ltd. American Depositary Shares,NASDAQ,now
+fix,2026-10-05,WOK,1,1.43,10.8,22.9,6,2.14,-16.4,-19.2,50439,130,WORK Medical Technology Group LTD Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-05,WOK,3,1.43,10.8,22.9,6,2.14,-16.4,-19.2,50439,130,WORK Medical Technology Group LTD Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-05,XLAB,1,1.26,6.4,26.2,8,3.27,-10.0,-31.9,75604,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+fix,2026-10-06,HUHU,3,3.98,28.9,23.1,4,2.58,-9.5,-18.3,117149,130,HUHUTECH International Group Inc. Ordinary Shares,NASDAQ,now
+fix,2026-10-06,XLAB,1,1.061,5.3,29.3,9,0.09,-23.4,-27.8,84690,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+fix,2026-10-06,XLAB,3,1.061,5.3,29.3,9,0.09,-23.4,-27.8,84690,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+fix,2026-10-08,ARQQ,3,17.97,20.4,26.3,4,0.9,-20.3,-24.1,375833,130,Arqit Quantum Inc. Ordinary Shares,NASDAQ,now
+fix,2026-10-08,NUAI,1,4.895,18.3,24.0,9,2.73,-11.5,-19.1,8707330,130,"New Era Energy & Digital, Inc. Common Stock",NASDAQ,now
+fix,2026-10-08,NUAI,3,4.895,18.3,24.0,9,2.73,-11.5,-19.1,8707330,130,"New Era Energy & Digital, Inc. Common Stock",NASDAQ,now
+fix,2026-10-09,BAFN,3,5.5132,22.6,23.7,5,0.24,-18.0,-24.1,189940,130,BayFirst Financial Corp. Common Stock,NASDAQ,now
+fix,2026-10-09,IDR,3,22.975,12.5,20.2,4,2.29,-12.7,-16.7,242726,130,"Idaho Strategic Resources, Inc.",AMEX,now
+fix,2026-10-12,DCX,1,2.26,13.5,35.3,6,2.72,-17.1,-22.9,383575,130,Digital Currency X Technology Inc. Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-12,DCX,3,2.26,13.5,35.3,6,2.72,-17.1,-22.9,383575,130,Digital Currency X Technology Inc. Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-12,JELD,3,1.295,20.6,20.3,4,2.37,-15.9,-26.8,1696166,130,"JELD-WEN Holding, Inc.",NYSE,now
+fix,2026-10-13,BOF,3,2.53,13.4,30.6,4,1.2,-18.4,-28.5,52132,130,BranchOut Food Inc. Common Stock,NASDAQ,now
+fix,2026-10-13,NERV,3,2.54,12.1,23.0,5,1.4,-12.1,-21.1,153726,130,"Minerva Neurosciences, Inc Common Stock",NASDAQ,now
+fix,2026-10-13,NXL,3,2.6,26.3,33.8,8,2.97,-22.6,-36.7,3251990,130,"Nexalin Technology, Inc. Common Stock",NASDAQ,now
+fix,2026-10-14,BLZE,1,9.6871,10.2,27.7,8,0.7,-22.6,-23.7,1588163,130,"Backblaze, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-10-14,BLZE,3,9.6871,10.2,27.7,8,0.7,-22.6,-23.7,1588163,130,"Backblaze, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-10-14,NIKI,1,2.22,10.7,21.0,6,1.37,-15.4,-44.5,30736,130,"Niki BioSolutions, Inc. Common Stock",NASDAQ,now
+fix,2026-10-14,NIKI,3,2.22,10.7,21.0,6,1.37,-15.4,-44.5,30736,130,"Niki BioSolutions, Inc. Common Stock",NASDAQ,now
+fix,2026-10-14,NUAI,1,3.465,8.7,21.2,13,0.73,-19.2,-26.2,10021446,130,"New Era Energy & Digital, Inc. Common Stock",NASDAQ,now
+fix,2026-10-14,NUAI,3,3.465,8.7,21.2,13,0.73,-19.2,-26.2,10021446,130,"New Era Energy & Digital, Inc. Common Stock",NASDAQ,now
+fix,2026-10-15,ASTC,1,5.0794,11.5,21.8,6,4.51,-15.5,-17.8,34735,130,Astrotech Corporation (DE) Common Stock,NASDAQ,now
+fix,2026-10-15,GMM,3,1.11,6.5,20.7,5,0.91,-19.6,-31.9,21177,130,Global Mofy AI Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-15,NIKI,1,2.13,10.3,25.5,7,0.47,-0.7,-29.5,26729,130,"Niki BioSolutions, Inc. Common Stock",NASDAQ,now
+fix,2026-10-15,PTN,1,6.5,11.9,23.1,6,0.0,-12.4,-24.0,29121,130,"Palatin Technologies, Inc. Common Stock",NASDAQ,now
+fix,2026-10-15,PTN,3,6.5,11.9,23.1,6,0.0,-12.4,-24.0,29121,130,"Palatin Technologies, Inc. Common Stock",NASDAQ,now
+fix,2026-10-16,DAIC,1,1.2154,19.7,20.6,6,4.73,-7.2,-24.5,2117529,130,"CID HoldCo, Inc. Common Stock",NASDAQ,now
+fix,2026-10-16,DCX,1,1.38,12.2,32.5,10,2.22,-22.0,-32.7,993750,130,Digital Currency X Technology Inc. Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-16,DCX,3,1.38,12.2,32.5,10,2.22,-22.0,-32.7,993750,130,Digital Currency X Technology Inc. Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-16,DXST,3,1.28,19.7,32.8,5,1.19,-23.8,-28.1,2353752,130,Decent Holding Inc Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-16,IBO,3,2.43,7.0,32.1,5,0.0,-23.1,-38.9,13478,130,,,cache
+fix,2026-10-16,TMCR,3,2.0,9.0,20.3,5,1.27,-12.3,-25.0,149365,130,The Metals Royalty Company Inc. Common Stock,NASDAQ,now
+fix,2026-10-16,TRUG,1,1.05,14.4,29.8,7,0.95,-22.8,-39.7,601871,130,"TruGolf Holdings, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-10-16,TRUG,3,1.05,14.4,29.8,7,0.95,-22.8,-39.7,601871,130,"TruGolf Holdings, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-10-16,UPB,3,2.805,7.1,21.1,5,0.18,-16.8,-21.0,972654,130,"Upstream Bio, Inc. Common Stock",NASDAQ,now
+fix,2026-10-16,WOK,3,1.11,8.9,23.1,5,0.45,-17.2,-20.1,47082,130,WORK Medical Technology Group LTD Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-19,VESI,3,3.8,11.4,60.3,5,2.7,-36.8,-50.9,41828,52,"Vesicor Therapeutics Holdings, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-10-21,FMFC,3,3.48,17.7,26.4,4,0.29,-25.3,-39.1,56540,130,Kandal M Venture Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-22,BTLN,1,2.97,11.4,21.9,7,0.0,-18.6,-30.6,27217,44,"Brightline Interactive, Inc. Common Stock",NASDAQ,now
+fix,2026-10-22,BTLN,3,2.97,11.4,21.9,7,0.0,-18.6,-30.6,27217,44,"Brightline Interactive, Inc. Common Stock",NASDAQ,now
+fix,2026-10-22,DBGI,1,1.32,11.8,39.5,7,2.33,-30.5,-38.3,164926,130,"Digital Brands Group, Inc. Common Stock",NASDAQ,now
+fix,2026-10-22,DBGI,3,1.32,11.8,39.5,7,2.33,-30.5,-38.3,164926,130,"Digital Brands Group, Inc. Common Stock",NASDAQ,now
+fix,2026-10-22,NXTC,3,4.88,28.8,20.4,5,0.41,-9.9,-13.9,68518,130,,,cache
+fix,2026-10-26,BRAI,3,2.7,9.1,89.1,5,1.12,-23.9,-34.3,176256,130,Braiin Limited Common Stock,NASDAQ,now
+fix,2026-10-27,TWG,3,3.3,18.4,20.1,4,2.96,-16.2,-30.1,219105,130,Top Wealth Group Holding Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-28,UPC,3,1.94,17.1,30.5,4,2.11,-13.4,-55.3,107678,130,Universe Pharmaceuticals Inc. Class A Ordinary Shares,NASDAQ,now
+fix,2026-10-29,BXBL,3,1.9597,9.3,41.0,4,0.5,-24.3,-30.3,99082,130,"BOXABL, Inc. Common stock",NASDAQ,now
+fix,2026-10-29,CRVO,3,1.7065,14.6,31.3,4,2.8,-22.8,-23.8,330569,130,CervoMed Inc. Common Stock,NASDAQ,now
+fix,2026-10-30,AXG,1,1.76,9.7,35.8,9,1.73,-52.4,-78.0,205783,130,Solowin Holdings Class A Ordinary Share,NASDAQ,now
+fix,2026-10-30,AXG,3,1.76,9.7,35.8,9,1.73,-52.4,-78.0,205783,130,Solowin Holdings Class A Ordinary Share,NASDAQ,now
+fix,2026-10-30,COUR,3,3.55,9.8,25.5,5,2.75,-23.8,-25.3,6760703,130,"Coursera, Inc.",NYSE,now
+fix,2026-10-30,HCAI,3,2.56,14.8,41.4,4,0.0,-21.7,-24.7,248796,130,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A Ordinary Shares",NASDAQ,now
+fix,2026-10-30,HCTI,3,5.26,17.4,20.0,4,2.33,-16.5,-22.6,18370,130,HEALTHCARE TRIANGLE INC Common Stock,OTC,assets
+fix,2026-10-30,JAGX,3,1.635,28.6,25.0,4,2.19,-19.9,-27.0,3024116,130,"Jaguar Health, Inc. Common Stock",NASDAQ,now
+fix,2026-11-02,AGMB,1,6.68,14.6,23.9,7,2.02,-10.8,-16.1,113483,130,AgomAb Therapeutics NV American Depositary Shares,NASDAQ,now
+fix,2026-11-02,AGMB,3,6.68,14.6,23.9,7,2.02,-10.8,-16.1,113483,130,AgomAb Therapeutics NV American Depositary Shares,NASDAQ,now
+fix,2026-11-02,ENLV,3,1.42,8.2,33.6,4,1.43,-20.2,-45.6,166186,130,Enlivex Ltd. Ordinary Shares,NASDAQ,now
+fix,2026-11-02,GNLN,1,1.33,13.5,21.8,7,0.0,-18.4,-22.2,16366,130,"Greenlane Holdings, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-11-02,GNLN,3,1.33,13.5,21.8,7,0.0,-18.4,-22.2,16366,130,"Greenlane Holdings, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-11-02,NXXT,3,2.27,6.0,32.6,4,1.34,-17.5,-38.2,23075,130,"NextNRG, Inc. Common Stock",OTC,assets
+fix,2026-11-02,SGML,3,5.025,14.2,49.0,4,0.5,-28.2,-39.5,2165264,130,Sigma Lithium Corporation Common Shares,NASDAQ,now
+fix,2026-11-02,XTND,3,1.245,19.6,21.5,5,0.81,-19.2,-28.0,3390928,40,"Xtend AI Robotics, Inc.",NYSE,now
+fix,2026-11-03,ICU,3,1.94,19.7,30.0,5,2.11,-11.4,-16.0,249171,130,SeaStar Medical Holding Corporation Common Stock,NASDAQ,now
+fix,2026-11-04,AESI,3,6.775,12.4,21.0,5,2.19,-16.8,-26.5,4037246,130,Atlas Energy Solutions Inc.,NYSE,now
+fix,2026-11-04,AXG,1,1.625,9.6,20.3,12,4.5,-3.0,-16.2,242279,130,Solowin Holdings Class A Ordinary Share,NASDAQ,now
+fix,2026-11-04,DRUG,3,18.6,12.4,24.2,4,2.76,-13.7,-66.2,259466,130,Bright Minds Biosciences Inc. Common Stock,NASDAQ,now
+fix,2026-11-04,KTCC,3,1.5007,6.7,34.5,4,1.4,-27.2,-28.2,24989,130,Key Tronic Corporation Common Stock,NASDAQ,now
+fix,2026-11-05,AESI,1,5.505,8.6,22.2,6,0.55,-18.2,-33.1,4435385,130,Atlas Energy Solutions Inc.,NYSE,now
+fix,2026-11-05,AESI,3,5.505,8.6,22.2,6,0.55,-18.2,-33.1,4435385,130,Atlas Energy Solutions Inc.,NYSE,now
+fix,2026-11-05,CRBP,3,2.91,8.5,22.7,4,0.0,-18.5,-25.7,1169275,130,"Corbus Pharmaceuticals Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-05,DUKR,3,2.765,12.0,32.4,5,0.0,-15.2,-23.0,11890,120,DUKE Robotics Corp. Common Stock,NASDAQ,now
+fix,2026-11-05,EXOD,1,3.925,16.5,23.9,6,0.13,-16.1,-21.5,63467,130,"Exodus Movement, Inc.",AMEX,now
+fix,2026-11-05,EXOD,3,3.925,16.5,23.9,6,0.13,-16.1,-21.5,63467,130,"Exodus Movement, Inc.",AMEX,now
+fix,2026-11-05,HOST,3,1.9,21.4,21.2,6,0.53,-17.4,-29.6,532040,34,Host Digital Inc.,AMEX,now
+fix,2026-11-05,TBLA,3,2.215,7.2,23.5,5,2.43,-19.2,-35.4,1787191,130,Taboola.com Ltd. Ordinary Shares,NASDAQ,now
+fix,2026-11-06,DRIO,3,2.48,12.3,20.4,4,1.64,-9.0,-17.3,69496,130,DarioHealth Corp. Common Stock,NASDAQ,now
+fix,2026-11-06,SCAG,3,1.01,7.8,27.8,4,2.02,-12.9,-42.3,56727,130,Scage Future American Depositary Shares,NASDAQ,now
+fix,2026-11-09,DRIO,3,1.97,8.6,24.4,5,2.07,-17.1,-33.7,72056,130,DarioHealth Corp. Common Stock,NASDAQ,now
+fix,2026-11-09,XLAB,3,1.12,25.7,39.0,4,2.75,-25.3,-41.1,17836653,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+fix,2026-11-10,AIIO,1,5.88,11.8,26.6,9,0.34,-21.4,-41.3,44071,130,Robo.ai Inc. Class B Ordinary Shares,NASDAQ,now
+fix,2026-11-10,AIIO,3,5.88,11.8,26.6,9,0.34,-21.4,-41.3,44071,130,Robo.ai Inc. Class B Ordinary Shares,NASDAQ,now
+fix,2026-11-10,MRDN,3,6.27,10.6,35.4,4,2.79,-23.5,-31.6,40331,130,Meridian Holdings Inc. Common Stock,NASDAQ,now
+fix,2026-11-11,ALGS,3,2.04,11.1,37.7,5,0.0,-20.6,-49.9,57545,130,"Aligos Therapeutics, Inc. Common Stock",NASDAQ,now
+fix,2026-11-12,ALGS,1,1.97,10.8,20.6,6,2.6,-8.8,-50.1,64687,130,"Aligos Therapeutics, Inc. Common Stock",NASDAQ,now
+fix,2026-11-12,ALGS,3,1.97,10.8,20.6,6,2.6,-8.8,-50.1,64687,130,"Aligos Therapeutics, Inc. Common Stock",NASDAQ,now
+fix,2026-11-12,FBYD,3,5.585,17.8,22.5,4,2.38,-11.8,-18.2,89006,130,"Falcon's Beyond Global, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-11-12,TNXP,3,3.305,8.4,21.4,4,1.07,-14.6,-26.4,999080,130,Tonix Pharmaceuticals Holding Corp. Common Stock,NASDAQ,now
+fix,2026-11-13,RMIX,3,5.45,13.3,61.7,4,0.0,-32.9,-36.8,683198,130,"Suncrete, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-11-16,KLC,3,1.205,18.7,20.5,5,0.42,-12.0,-43.7,1100399,130,"KinderCare Learning Companies, Inc.",NYSE,now
+fix,2026-11-16,LNZA,1,2.805,11.2,28.3,6,2.75,-27.1,-33.6,71023,130,"LanzaTech Global, Inc. Common Stock",NASDAQ,now
+fix,2026-11-16,LNZA,3,2.805,11.2,28.3,6,2.75,-27.1,-33.6,71023,130,"LanzaTech Global, Inc. Common Stock",NASDAQ,now
+fix,2026-11-16,LVLU,3,6.53,15.7,24.7,4,2.83,-20.7,-42.8,10746,128,"Lulu's Fashion Lounge Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-16,UFG,3,2.23,16.5,25.1,5,0.0,-18.9,-23.9,71000,130,Uni-Fuels Holdings Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-11-16,UPB,3,2.2899,23.3,24.1,5,0.43,-17.6,-28.4,1289622,130,"Upstream Bio, Inc. Common Stock",NASDAQ,now
+fix,2026-11-17,AIRJ,1,1.76,18.5,29.7,6,4.68,-13.7,-23.8,998736,130,AirJoule Technologies Corporation Class A Common Stock,NASDAQ,now
+fix,2026-11-17,CLNN,3,3.165,23.8,21.7,5,1.93,-13.5,-20.9,88948,130,Clene Inc. Common Stock,NASDAQ,now
+fix,2026-11-17,CNTN,3,1.385,22.9,22.2,4,0.73,-15.5,-23.1,650095,130,"Canton Strategic Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-17,ENTA,3,8.74,21.7,23.8,4,0.22,-18.1,-22.0,283388,130,"Enanta Pharmaceuticals, Inc. Common Stock",NASDAQ,now
+fix,2026-11-17,FKWL,1,1.455,8.2,30.3,6,2.46,-24.2,-27.6,22131,125,Franklin Wireless Corp. Common Stock,NASDAQ,now
+fix,2026-11-17,FKWL,3,1.455,8.2,30.3,6,2.46,-24.2,-27.6,22131,125,Franklin Wireless Corp. Common Stock,NASDAQ,now
+fix,2026-11-17,LNZA,1,2.5,9.7,21.4,7,3.73,-11.0,-36.4,73125,130,"LanzaTech Global, Inc. Common Stock",NASDAQ,now
+fix,2026-11-17,NKLR,3,1.801,27.5,22.0,6,1.75,-12.1,-21.0,306991,130,Terra Innovatum Global N.V. Ordinary shares,NASDAQ,now
+fix,2026-11-18,AIIR,3,6.16,21.8,22.7,4,2.16,-16.3,-20.1,11892,125,Air Global PLC Ordinary Shares,NASDAQ,now
+fix,2026-11-18,ASPI,1,1.215,18.6,22.5,7,2.1,-11.3,-30.2,3900010,130,ASP Isotopes Inc. Common Stock,NASDAQ,now
+fix,2026-11-18,ASPI,3,1.215,18.6,22.5,7,2.1,-11.3,-30.2,3900010,130,ASP Isotopes Inc. Common Stock,NASDAQ,now
+fix,2026-11-18,ATHR,3,2.0,21.0,34.8,4,1.01,-13.0,-21.3,10663,129,"Aether Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-18,ATYR,3,4.19,22.8,24.3,7,2.7,-16.0,-31.4,117391,130,"aTyr Pharma, Inc. Common Stock",NASDAQ,now
+fix,2026-11-18,HY,3,16.2,9.6,32.7,5,1.41,-38.2,-40.5,226855,130,"Hyster-Yale, Inc.",NYSE,now
+fix,2026-11-18,JMIA,3,2.795,11.1,55.2,5,2.57,-39.6,-47.6,2271019,130,Jumia Technologies AG,NYSE,now
+fix,2026-11-18,MOBX,3,2.0,13.7,31.0,4,0.0,-24.2,-43.6,133731,130,"Mobix Labs, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-11-18,SGLD,1,2.42,10.7,20.3,6,2.11,-17.1,-22.7,26334,55,Scorpio Gold Corporation American Depositary Shares,NASDAQ,now
+fix,2026-11-18,SGLD,3,2.42,10.7,20.3,6,2.11,-17.1,-22.7,26334,55,Scorpio Gold Corporation American Depositary Shares,NASDAQ,now
+fix,2026-11-18,TSQ,1,1.16,5.0,22.3,12,1.31,-5.7,-18.9,240646,130,"TOWNSQUARE MEDIA, INC.",NYSE,now
+fix,2026-11-18,UP,3,1.68,10.4,27.1,5,1.2,-21.5,-26.0,105459,130,Wheels Up Experience Inc.,NYSE,now
+fix,2026-11-18,UPLD,1,1.675,10.8,38.3,8,2.5,-27.2,-43.0,78601,130,,,cache
+fix,2026-11-18,UPLD,3,1.675,10.8,38.3,8,2.5,-27.2,-43.0,78601,130,,,cache
+fix,2026-11-19,ATHR,3,1.49,12.7,45.7,5,0.0,-22.8,-37.9,10833,129,"Aether Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-19,BTDR,3,3.365,20.7,25.1,6,1.82,-13.5,-25.1,13434470,130,Bitdeer Technologies Group Class A Ordinary Shares,NASDAQ,now
+fix,2026-11-19,DPRO,1,2.07,14.6,22.7,8,1.97,-14.1,-23.0,802704,130,Draganfly Inc. Common Shares,NASDAQ,now
+fix,2026-11-19,DPRO,3,2.07,14.6,22.7,8,1.97,-14.1,-23.0,802704,130,Draganfly Inc. Common Shares,NASDAQ,now
+fix,2026-11-19,LONA,1,2.385,6.8,23.6,8,0.63,-10.0,-26.2,62991,130,"LeonaBio, Inc. Common Stock",NASDAQ,now
+fix,2026-11-19,LONA,3,2.385,6.8,23.6,8,0.63,-10.0,-26.2,62991,130,"LeonaBio, Inc. Common Stock",NASDAQ,now
+fix,2026-11-19,NRSN,3,1.255,23.2,28.3,7,0.0,-8.4,-19.8,44585,130,NeuroSense Therapeutics Ltd. Ordinary Shares,NASDAQ,now
+fix,2026-11-19,NSTR,1,1.18,12.4,32.2,6,2.61,-24.4,-33.5,238175,130,"NorthStar Earth & Space Enterprises, Inc.",AMEX,now
+fix,2026-11-19,NSTR,3,1.18,12.4,32.2,6,2.61,-24.4,-33.5,238175,130,"NorthStar Earth & Space Enterprises, Inc.",AMEX,now
+fix,2026-11-19,RCAT,1,1.945,15.6,26.2,6,3.35,-13.6,-44.9,8346294,130,"Red Cat Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-19,SNEX,3,39.67,10.7,27.4,4,1.72,-26.3,-30.1,1128072,130,StoneX Group Inc. Common Stock,NASDAQ,now
+fix,2026-11-19,UPLD,1,1.35,9.1,34.4,9,4.25,-17.7,-50.5,80741,130,,,cache
+fix,2026-11-19,YSS,1,3.475,18.6,20.5,6,0.43,-8.1,-29.4,1889152,130,York Space Systems Inc.,NYSE,now
+fix,2026-11-19,YSS,3,3.475,18.6,20.5,6,0.43,-8.1,-29.4,1889152,130,York Space Systems Inc.,NYSE,now
+fix,2026-11-20,BVC,1,9.5516,15.8,28.6,6,0.0,-23.6,-29.6,28702,127,BitVentures Limited Ordinary Shares,NASDAQ,now
+fix,2026-11-20,BVC,3,9.5516,15.8,28.6,6,0.0,-23.6,-29.6,28702,127,BitVentures Limited Ordinary Shares,NASDAQ,now
+fix,2026-11-20,CRBP,1,2.05,16.9,21.0,7,0.0,-15.8,-31.9,1162933,130,"Corbus Pharmaceuticals Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-20,CRBP,3,2.05,16.9,21.0,7,0.0,-15.8,-31.9,1162933,130,"Corbus Pharmaceuticals Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-20,DPRO,1,1.85,12.2,23.5,9,3.35,-7.5,-26.3,852766,130,Draganfly Inc. Common Shares,NASDAQ,now
+fix,2026-11-20,NUCL,1,2.4,8.3,22.6,7,4.35,-11.4,-22.3,228095,130,Eagle Nuclear Energy Corp. Common stock,NASDAQ,now
+fix,2026-11-20,NVA,1,1.955,14.3,21.4,9,4.55,-15.0,-29.4,879719,120,Nova Minerals Corp,AMEX,now
+fix,2026-11-20,OCC,1,7.05,17.0,21.2,7,2.77,-13.5,-26.6,117331,130,Optical Cable Corporation Common Stock,NASDAQ,now
+fix,2026-11-20,OCC,3,7.05,17.0,21.2,7,2.77,-13.5,-26.6,117331,130,Optical Cable Corporation Common Stock,NASDAQ,now
+fix,2026-11-20,OPAD,1,1.32,9.1,20.8,7,1.54,-11.4,-18.0,38734,130,Offerpad Solutions Inc. Class A Common Stock,NASDAQ,now
+fix,2026-11-20,OPAD,3,1.32,9.1,20.8,7,1.54,-11.4,-18.0,38734,130,Offerpad Solutions Inc. Class A Common Stock,NASDAQ,now
+fix,2026-11-20,SNTI,1,2.0,12.1,29.5,7,0.0,-28.3,-37.5,271557,130,"Senti Biosciences Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-20,SNTI,3,2.0,12.1,29.5,7,0.0,-28.3,-37.5,271557,130,"Senti Biosciences Holdings, Inc. Common Stock",NASDAQ,now
+fix,2026-11-20,SWRD,3,1.85,27.3,21.1,4,2.78,-13.6,-20.6,271207,51,Stewards Inc Common Stock,NASDAQ,now
+fix,2026-11-20,UPB,1,1.6377,14.5,25.8,9,0.0,-18.1,-22.0,1253672,130,"Upstream Bio, Inc. Common Stock",NASDAQ,now
+fix,2026-11-20,UPB,3,1.6377,14.5,25.8,9,0.0,-18.1,-22.0,1253672,130,"Upstream Bio, Inc. Common Stock",NASDAQ,now
+fix,2026-11-23,CABO,3,2.08,12.2,20.9,4,1.85,-8.4,-24.4,466984,130,CABLE ONE INC Common Stock,OTC,assets
+fix,2026-11-23,EFOI,1,2.58,19.7,33.3,9,0.0,-13.1,-20.9,44394,130,"Energy Focus, Inc. Common Stock",NASDAQ,now
+fix,2026-11-23,EFOI,3,2.58,19.7,33.3,9,0.0,-13.1,-20.9,44394,130,"Energy Focus, Inc. Common Stock",NASDAQ,now
+fix,2026-11-23,KYNB,1,1.535,6.7,23.3,8,2.33,-1.6,-21.3,43200,130,"Kyntra Bio, Inc. Common Stock",NASDAQ,now
+fix,2026-11-23,LONA,1,1.67,4.3,33.2,10,3.09,-17.3,-37.0,70037,130,"LeonaBio, Inc. Common Stock",NASDAQ,now
+fix,2026-11-23,ROMA,3,4.4736,16.8,28.3,5,0.0,-18.8,-31.3,42330,119,Roma Green Finance Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-11-23,SIND,3,7.68,10.3,35.1,4,2.54,-15.5,-34.0,441324,104,Sinda Ltd.,NYSE,now
+fix,2026-11-23,SUPX,3,3.35,21.0,25.6,4,2.13,-9.5,-27.2,503354,130,SuperX AI Technology Limited Ordinary Shares,NASDAQ,now
+fix,2026-11-24,CYAB,3,1.32,26.0,21.7,6,2.33,-17.5,-32.2,1648349,130,"Cyabra, Inc. Common Stock",NASDAQ,now
+fix,2026-11-24,MOBX,1,1.43,10.2,22.9,8,2.14,-14.9,-18.8,150215,130,"Mobix Labs, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-11-24,MOBX,3,1.43,10.2,22.9,8,2.14,-14.9,-18.8,150215,130,"Mobix Labs, Inc. Class A Common Stock",NASDAQ,now
+fix,2026-11-25,SUPX,1,2.475,14.5,35.0,6,3.13,-17.8,-33.1,649153,130,SuperX AI Technology Limited Ordinary Shares,NASDAQ,now
+fix,2026-11-30,EDBL,1,1.6294,11.7,23.7,7,1.84,-11.9,-19.2,25261,130,Edible Garden AG Incorporated Common Stock,NASDAQ,now
+fix,2026-11-30,EDBL,3,1.6294,11.7,23.7,7,1.84,-11.9,-19.2,25261,130,Edible Garden AG Incorporated Common Stock,NASDAQ,now
+fix,2026-11-30,EUDA,3,3.2306,13.2,25.2,4,0.0,-8.5,-64.1,90813,124,EUDA Health Holdings Limited Class A Ordinary Shares,NASDAQ,now
+fix,2026-12-01,IPXG,3,7.13,10.8,24.0,4,1.71,-16.3,-27.8,137760,65,,,cache
+fix,2026-12-07,BKV,3,11.855,10.5,33.0,4,1.11,-33.4,-36.5,1637370,130,BKV Corporation,NYSE,now
+fix,2026-12-07,ONCO,1,1.6919,17.0,20.1,7,3.16,-15.0,-33.1,225007,130,"Onconetix, Inc. Common Stock",NASDAQ,now
+fix,2026-12-07,SDOT,3,1.9399,18.8,24.2,4,2.1,-22.7,-43.9,818193,130,Sadot Group Inc. Common Stock,NASDAQ,now
+fix,2026-12-08,ANNX,3,2.395,14.0,46.9,5,1.7,-29.6,-31.8,4454430,130,"Annexon, Inc. Common Stock",NASDAQ,now
+fix,2026-12-08,CAN,3,1.22,12.3,60.0,5,1.67,-37.4,-57.8,591675,130,Canaan Inc. American Depositary Shares,NASDAQ,now
+fix,2026-12-08,GDHG,3,2.67,26.5,21.4,4,0.75,-17.6,-33.7,338464,129,Golden Heaven Group Holdings Ltd. Class A Ordinary Shares,NASDAQ,now
+fix,2026-12-08,IMUX,3,1.165,11.6,21.7,4,1.3,-84.9,-87.6,1227961,130,"Immunic, Inc. Common Stock",NASDAQ,now
+fix,2026-12-09,LNZA,3,1.67,15.0,38.4,4,0.3,-19.3,-31.3,69119,130,"LanzaTech Global, Inc. Common Stock",NASDAQ,now
+fix,2026-12-10,LOVE,3,5.915,5.0,39.2,5,0.25,-49.5,-51.4,451275,130,The Lovesac Company Common Stock,NASDAQ,now
+fix,2026-12-11,SDOT,1,1.2,13.0,25.8,8,0.0,-17.8,-29.8,897810,130,Sadot Group Inc. Common Stock,NASDAQ,now
+fix,2026-12-11,SDOT,3,1.2,13.0,25.8,8,0.0,-17.8,-29.8,897810,130,Sadot Group Inc. Common Stock,NASDAQ,now
+fix,2026-12-14,BALY,1,6.585,13.9,20.2,6,0.23,-14.8,-15.4,81965,130,Bally's Corporation,NYSE,now
+fix,2026-12-14,BALY,3,6.585,13.9,20.2,6,0.23,-14.8,-15.4,81965,130,Bally's Corporation,NYSE,now
+fix,2026-12-14,MDXH,1,1.51,16.2,21.9,6,0.0,-5.6,-20.9,43964,130,MDxHealth SA Ordinary Shares,NASDAQ,now
+fix,2026-12-15,GRAL,3,88.185,16.7,20.9,5,2.72,-10.0,-12.3,671126,129,"GRAIL, Inc. Common Stock",NASDAQ,now
+fix,2026-12-15,SGLY,3,1.915,21.7,32.1,8,0.79,-23.7,-36.4,34710,130,Compower Ltd. Common Stock,NASDAQ,now
+fix,2026-12-15,SLS,3,11.459,26.1,24.4,4,0.96,-19.0,-31.7,18654740,130,"SELLAS Life Sciences Group, Inc. Common Stock",NASDAQ,now
+fix,2026-12-15,SONM,3,1.26,19.8,21.5,4,0.0,-16.8,-25.4,14097,130,"DNA X, Inc. Common Stock",NASDAQ,now
+fix,2026-12-16,DUKR,3,1.76,24.3,21.6,6,2.92,-12.4,-21.8,84009,130,DUKE Robotics Corp. Common Stock,NASDAQ,now
+fix,2026-12-16,ZCMD,3,1.8,10.5,28.9,4,0.0,-23.1,-29.1,717065,130,Zhongchao Inc. Class A Ordinary Shares,NASDAQ,now
+fix,2026-12-17,TVGN,1,1.4111,17.9,26.4,6,0.79,-4.7,-49.1,53510,129,Tevogen Inc. Common Stock,NASDAQ,now
+fix,2026-12-18,BVC,3,4.12,25.4,20.9,4,0.0,-14.5,-27.8,17702,129,BitVentures Limited Ordinary Shares,NASDAQ,now
+fix,2026-12-21,BVC,3,3.0,20.8,28.8,5,1.69,-9.4,-41.2,18032,129,BitVentures Limited Ordinary Shares,NASDAQ,now
+fix,2026-12-22,LGVN,3,1.1101,25.3,23.1,4,0.46,-10.5,-24.5,35695,130,Longeveron Inc. Class A Common Stock,NASDAQ,now
+raw,2026-03-11,QNTM,3,2.0701,9.7,47.2,5,0.0,-26.1,-40.9,83818,130,Quantum Biopharma Ltd. Class B Subordinate Voting Shares,NASDAQ,now
+raw,2026-03-16,CDIO,3,2.36,24.6,30.4,4,1.72,-15.7,-50.4,10998583,130,Cardio Diagnostics Holdings Inc. Common stock,NASDAQ,now
+raw,2026-03-16,SMX,1,12.045,18.6,25.5,8,3.13,-17.0,-45.9,185688,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+raw,2026-03-18,SMX,1,8.775,15.7,29.3,10,4.29,-19.0,-39.5,304186,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+raw,2026-03-19,FTFT,3,1.1814,18.7,36.4,4,0.12,-9.1,-13.8,11535,130,Future FinTech Group Inc. Common Stock,NASDAQ,now
+raw,2026-03-19,NXTT,1,1.69,9.9,24.9,10,0.54,-19.9,-28.7,49126,130,Next Technology Holding Inc. Ordinary Shares,NASDAQ,assets
+raw,2026-03-19,NXTT,3,1.69,9.9,24.9,10,0.54,-19.9,-28.7,49126,130,Next Technology Holding Inc. Ordinary Shares,NASDAQ,assets
+raw,2026-03-20,NXTT,1,1.13,6.5,77.3,11,2.73,-39.2,-48.4,69462,130,Next Technology Holding Inc. Ordinary Shares,NASDAQ,assets
+raw,2026-03-20,NXTT,3,1.13,6.5,77.3,11,2.73,-39.2,-48.4,69462,130,Next Technology Holding Inc. Ordinary Shares,NASDAQ,assets
+raw,2026-03-20,SLXN,1,1.22,17.1,22.3,7,0.83,-15.2,-21.8,28701,130,Silexion Therapeutics Corp Ordinary Shares,NASDAQ,now
+raw,2026-03-20,SLXN,3,1.22,17.1,22.3,7,0.83,-15.2,-21.8,28701,130,Silexion Therapeutics Corp Ordinary Shares,NASDAQ,now
+raw,2026-03-20,SONM,3,3.16,19.8,20.7,4,2.27,-13.9,-22.5,24924,130,"DNA X, Inc. Common Stock",NASDAQ,now
+raw,2026-03-23,SONM,3,3.05,18.3,20.3,5,0.0,-9.0,-18.7,23928,130,"DNA X, Inc. Common Stock",NASDAQ,now
+raw,2026-03-24,KPTI,3,5.255,13.7,26.5,4,2.24,-21.1,-32.0,1022409,130,,,cache
+raw,2026-03-27,BTM,3,2.0086,15.5,20.5,4,0.43,-18.7,-28.3,177797,130,,,legacy
+raw,2026-03-27,EVTL,1,2.055,6.4,20.4,6,2.24,-14.0,-28.6,1187642,130,Vertical Aerospace Ltd.,NYSE,now
+raw,2026-03-27,EVTL,3,2.055,6.4,20.4,6,2.24,-14.0,-28.6,1187642,130,Vertical Aerospace Ltd.,NYSE,now
+raw,2026-03-27,LTRN,3,1.31,8.0,87.5,4,2.34,-37.3,-41.3,142624,130,Lantern Pharma Inc. Common Stock,NASDAQ,now
+raw,2026-03-27,PUSA,3,3.39,24.5,20.8,7,1.35,-14.0,-15.9,2186677,130,Powerus Corporation Common Stock,NASDAQ,now
+raw,2026-03-27,SKYX,3,1.205,12.3,25.4,4,2.12,-22.8,-27.0,1048171,130,SKYX Platforms Corp. Common Stock,NASDAQ,now
+raw,2026-03-27,XXII,1,2.41,7.0,20.3,7,0.0,-18.0,-29.7,35722,130,"22nd Century Group, Inc. Common Stock",NASDAQ,now
+raw,2026-03-27,XXII,3,2.41,7.0,20.3,7,0.0,-18.0,-29.7,35722,130,"22nd Century Group, Inc. Common Stock",NASDAQ,now
+raw,2026-03-27,ZSTK,3,5.91,27.1,34.8,5,2.43,-9.2,-28.3,20267,40,ZeroStack Corp. Common Stock,NASDAQ,now
+raw,2026-03-30,CJMB,3,1.145,15.9,20.5,4,2.23,-10.5,-37.1,275667,130,Callan JMB Inc. Common Stock,NASDAQ,now
+raw,2026-04-02,SNBR,1,1.14,2.7,42.0,12,1.79,-33.3,-43.0,1865034,130,,,legacy
+raw,2026-04-02,SNBR,3,1.14,2.7,42.0,12,1.79,-33.3,-43.0,1865034,130,,,legacy
+raw,2026-04-08,BIYA,3,1.15,21.4,25.2,5,0.0,-12.9,-16.7,96669,130,Baiya International Group Inc Class A Ordinary Shares,NASDAQ,now
+raw,2026-04-09,TNMG,3,1.27,16.1,22.6,4,2.42,-14.5,-34.1,15311,130,TNL Mediagene Ordinary Shares,NASDAQ,now
+raw,2026-04-10,LICN,3,3.34,26.0,21.3,7,0.0,-18.3,-24.8,67771,129,Lichen International Limited Class A Ordinary Shares,NASDAQ,now
+raw,2026-04-16,BIYA,3,1.02,23.8,21.7,5,0.99,-11.3,-16.4,65940,130,Baiya International Group Inc Class A Ordinary Shares,NASDAQ,now
+raw,2026-04-16,VMAR,3,1.43,12.9,24.3,4,2.14,-17.8,-30.9,95582,130,Vision Marine Technologies Inc. Common Shares,NASDAQ,now
+raw,2026-04-21,CAST,1,2.8,15.2,23.3,6,1.82,-9.7,-27.1,81673,29,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-04-21,CAST,3,2.8,15.2,23.3,6,1.82,-9.7,-27.1,81673,29,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-04-22,CAST,1,2.26,11.0,37.8,7,0.44,-17.5,-35.6,78027,30,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-04-22,CAST,3,2.26,11.0,37.8,7,0.44,-17.5,-35.6,78027,30,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-04-22,SMX,3,3.6587,23.7,25.6,4,1.91,-15.9,-26.2,2150536,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+raw,2026-04-23,CAST,1,1.71,8.2,61.3,8,4.91,-27.2,-44.8,69762,31,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-04-27,SMX,1,1.595,15.2,40.7,7,1.59,-23.3,-56.7,2853388,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+raw,2026-04-27,SMX,3,1.595,15.2,40.7,7,1.59,-23.3,-56.7,2853388,130,SMX (Security Matters) Public Limited Company Ordinary Shares,NASDAQ,now
+raw,2026-04-28,GLXG,1,1.08,10.4,25.7,8,4.85,-11.1,-41.3,16193,130,Galaxy Payroll Group Limited Class A Ordinary Shares,NASDAQ,now
+raw,2026-04-29,FCUV,3,1.1,21.3,30.8,5,1.85,-21.4,-28.1,2797477,130,Focus Universal Inc. Common Stock,NASDAQ,now
+raw,2026-04-30,MKZR,1,2.5504,18.0,23.5,6,1.61,-12.4,-21.6,23610,130,"MacKenzie Realty Capital, Inc. Common Stock",NASDAQ,now
+raw,2026-04-30,MKZR,3,2.5504,18.0,23.5,6,1.61,-12.4,-21.6,23610,130,"MacKenzie Realty Capital, Inc. Common Stock",NASDAQ,now
+raw,2026-04-30,SDOT,1,1.0396,15.4,27.4,6,0.0,-21.5,-28.8,19086,130,Sadot Group Inc. Common Stock,NASDAQ,now
+raw,2026-04-30,SDOT,3,1.0396,15.4,27.4,6,0.0,-21.5,-28.8,19086,130,Sadot Group Inc. Common Stock,NASDAQ,now
+raw,2026-05-04,ULH,3,16.1,15.2,37.6,4,0.0,-28.1,-33.2,73179,130,"Universal Logistics Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-05-05,ULH,3,12.6,10.9,30.3,5,0.72,-21.9,-47.7,82155,130,"Universal Logistics Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-05-07,GLIBK,3,26.97,11.0,25.2,5,2.92,-18.2,-19.3,491190,130,Liberty Capital Corporation Series C GCI Group Common Stock,NASDAQ,now
+raw,2026-05-07,RAIN,3,1.6,16.5,21.7,4,1.91,-14.9,-23.8,16401,130,"Rain Enhancement Technologies Holdco, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-05-08,HDRN,3,5.8,1.0,20.9,4,0.17,-13.9,-30.3,168951,130,"Hadron Energy, Inc. Common Stock",NASDAQ,now
+raw,2026-05-11,GRNQ,3,1.57,14.2,35.3,4,0.64,-22.3,-33.5,16000,129,Greenpro Capital Corp. Common Stock,NASDAQ,now
+raw,2026-05-11,RUBI,3,2.31,19.4,23.6,5,0.87,-18.4,-26.9,66072,130,Rubico Inc. Common Stock,NASDAQ,now
+raw,2026-05-12,RUBI,1,1.8559,14.3,26.6,6,2.6,-19.0,-37.9,72971,130,Rubico Inc. Common Stock,NASDAQ,now
+raw,2026-05-12,RUBI,3,1.8559,14.3,26.6,6,2.6,-19.0,-37.9,72971,130,Rubico Inc. Common Stock,NASDAQ,now
+raw,2026-05-13,BTM,1,2.86,14.6,58.6,8,2.14,-38.5,-43.8,548777,130,,,legacy
+raw,2026-05-13,BTM,3,2.86,14.6,58.6,8,2.14,-38.5,-43.8,548777,130,,,legacy
+raw,2026-05-13,MBRX,3,2.01,9.9,24.0,4,0.5,-14.1,-18.6,170290,130,"Moleculin Biotech, Inc. Common Stock",NASDAQ,now
+raw,2026-05-13,REED,1,1.7,6.6,44.7,6,3.34,-32.0,-43.1,22131,108,"Reed's, Inc.",AMEX,now
+raw,2026-05-14,SKYQ,1,2.46,15.6,20.4,8,0.41,-12.5,-30.5,2294505,130,Sky Quarry Inc. Common Stock,NASDAQ,now
+raw,2026-05-14,SKYQ,3,2.46,15.6,20.4,8,0.41,-12.5,-30.5,2294505,130,Sky Quarry Inc. Common Stock,NASDAQ,now
+raw,2026-05-15,HCAI,3,5.4,28.5,23.4,9,2.66,-16.8,-49.9,2892979,130,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A Ordinary Shares",NASDAQ,now
+raw,2026-05-19,CDT,3,1.2,19.5,21.2,4,1.69,-20.0,-35.5,64894,130,CDT Equity Inc. Common Stock,NASDAQ,now
+raw,2026-05-22,STRO,3,26.07,15.7,20.9,5,0.23,-14.9,-17.7,292583,130,"Sutro Biopharma, Inc. Common Stock",NASDAQ,now
+raw,2026-05-26,BTGO,1,5.975,13.5,29.0,8,1.27,-13.8,-26.4,1290156,85,"BitGo Holdings, Inc.",NYSE,now
+raw,2026-05-26,BTGO,3,5.975,13.5,29.0,8,1.27,-13.8,-26.4,1290156,85,"BitGo Holdings, Inc.",NYSE,now
+raw,2026-05-27,EDSA,3,7.8101,28.9,22.1,5,0.39,-19.5,-28.1,523936,130,"Edesa Biotech, Inc. Common Shares",NASDAQ,now
+raw,2026-05-29,BNR,1,9.24,9.0,21.6,6,2.55,-8.5,-35.4,15010,130,Burning Rock Biotech Limited American Depositary Shares,NASDAQ,now
+raw,2026-05-29,BNR,3,9.24,9.0,21.6,6,2.55,-8.5,-35.4,15010,130,Burning Rock Biotech Limited American Depositary Shares,NASDAQ,now
+raw,2026-06-02,FOXX,1,2.3101,7.9,20.5,7,0.66,-10.8,-16.3,16075,124,Foxx Development Holdings Inc. Common Stock,NASDAQ,now
+raw,2026-06-02,FOXX,3,2.3101,7.9,20.5,7,0.66,-10.8,-16.3,16075,124,Foxx Development Holdings Inc. Common Stock,NASDAQ,now
+raw,2026-06-02,PRAX,3,269.175,17.7,20.1,4,0.48,-19.7,-23.7,396951,130,"Praxis Precision Medicines, Inc. Common Stock",NASDAQ,now
+raw,2026-06-03,TLSA,3,1.155,21.4,23.9,6,2.21,-15.1,-18.1,273781,130,Tiziana Life Sciences Ltd. Common Shares,NASDAQ,now
+raw,2026-06-04,QNTM,3,4.2801,27.9,21.4,6,2.37,-12.3,-18.5,492110,130,Quantum Biopharma Ltd. Class B Subordinate Voting Shares,NASDAQ,now
+raw,2026-06-05,ADCT,3,1.085,5.1,27.8,4,0.46,-17.8,-65.8,1784939,130,ADC Therapeutics SA,NYSE,now
+raw,2026-06-05,SHMD,1,5.04,15.7,26.8,6,1.41,-19.1,-24.0,1262513,130,SCHMID Group N.V. Class A Ordinary Shares,NASDAQ,now
+raw,2026-06-05,SHMD,3,5.04,15.7,26.8,6,1.41,-19.1,-24.0,1262513,130,SCHMID Group N.V. Class A Ordinary Shares,NASDAQ,now
+raw,2026-06-05,SORA,3,2.205,23.9,20.6,5,0.23,-10.7,-11.8,11133,129,AsiaStrategy Ordinary Shares,NASDAQ,now
+raw,2026-06-08,NNNN,3,17.2,17.4,33.8,4,0.0,-25.2,-39.7,25762,130,Anbio Biotechnology Class A Ordinary Shares,NASDAQ,now
+raw,2026-06-08,WLTH,3,8.195,10.1,20.4,4,0.06,-16.8,-30.3,1436884,120,Wealthfront Corporation Common Stock,NASDAQ,now
+raw,2026-06-09,MTC,1,2.62,17.2,32.4,7,4.8,-12.7,-34.3,115513,130,"MMTec, Inc. Common Shares",NASDAQ,now
+raw,2026-06-09,PCSA,3,2.04,26.1,27.2,5,0.0,-15.7,-25.8,67744,130,"Processa Pharmaceuticals, Inc. Common Stock",NASDAQ,now
+raw,2026-06-09,WAVE,3,7.42,27.4,26.1,5,2.27,-10.3,-21.9,31842,130,Eco Wave Power Global AB (publ) American Depositary Shares,NASDAQ,now
+raw,2026-06-09,ZEPP,3,4.3,8.3,45.0,5,1.9,-30.4,-33.4,179375,130,"Zepp Health Corporation American depositary shares, each representing sixteen Class A ordinary shares",NYSE,now
+raw,2026-06-10,GOAI,3,2.3,13.8,46.7,4,1.32,-9.1,-23.3,130419,92,Eva Live Inc. Common Stock,NASDAQ,now
+raw,2026-06-18,RGC,1,12.5,9.1,23.6,6,4.08,-15.7,-26.9,116894,130,Regencell Bioscience Holdings Limited Ordinary Shares,NASDAQ,assets
+raw,2026-06-22,QUCY,3,1.48,28.1,22.1,4,2.07,-15.9,-23.7,5655662,69,Quantum Cyber N.V. Ordinary Shares,NASDAQ,now
+raw,2026-06-22,RGC,1,10.25,7.1,44.2,7,0.84,-14.7,-38.7,141651,130,Regencell Bioscience Holdings Limited Ordinary Shares,NASDAQ,assets
+raw,2026-06-22,RGC,3,10.25,7.1,44.2,7,0.84,-14.7,-38.7,141651,130,Regencell Bioscience Holdings Limited Ordinary Shares,NASDAQ,assets
+raw,2026-06-24,AIXI,3,2.34,10.4,21.2,5,1.3,-22.5,-62.6,1853598,130,XIAO-I Corporation American Depositary Shares,NASDAQ,now
+raw,2026-06-24,REED,1,1.11,11.9,27.9,7,0.0,-12.0,-17.8,23035,130,"Reed's, Inc.",AMEX,now
+raw,2026-06-24,REED,3,1.11,11.9,27.9,7,0.0,-12.0,-17.8,23035,130,"Reed's, Inc.",AMEX,now
+raw,2026-06-26,WETH,1,1.015,15.4,21.4,6,3.56,-11.7,-16.8,150002,130,Wetouch Technology Inc. Common Stock,NASDAQ,now
+raw,2026-06-30,SOC,1,3.245,4.6,36.2,8,3.02,-53.4,-57.2,7032539,130,Sable Offshore Corp.,NYSE,now
+raw,2026-07-02,KEEL,3,4.57,21.4,20.8,4,1.11,-15.1,-20.9,65610151,61,Keel Infrastructure Corp. Common Stock,NASDAQ,now
+raw,2026-07-02,STI,3,7.495,24.1,22.0,5,2.39,-17.5,-22.0,8755975,130,"Solidion Technology, Inc. Common Stock",NASDAQ,now
+raw,2026-07-06,VCIG,3,2.11,22.9,21.3,7,0.0,-9.1,-21.9,211505,130,VCI Global Limited Ordinary Share,NASDAQ,now
+raw,2026-07-09,CABO,3,33.69,22.8,20.9,5,0.94,-17.6,-28.3,303739,130,CABLE ONE INC Common Stock,OTC,assets
+raw,2026-07-13,EXOZ,1,6.1283,19.8,25.1,7,0.0,-12.1,-18.8,14822,127,eXoZymes Inc. Common Stock,NASDAQ,now
+raw,2026-07-13,EXOZ,3,6.1283,19.8,25.1,7,0.0,-12.1,-18.8,14822,127,eXoZymes Inc. Common Stock,NASDAQ,now
+raw,2026-07-13,LESL,3,5.74,27.0,21.5,4,0.97,-8.0,-19.6,380218,130,,,legacy
+raw,2026-07-14,FBYD,1,10.855,18.4,23.3,6,2.21,-16.9,-29.2,209725,130,"Falcon's Beyond Global, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-07-14,FBYD,3,10.855,18.4,23.3,6,2.21,-16.9,-29.2,209725,130,"Falcon's Beyond Global, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-07-16,AMSS,3,1.24,17.6,24.0,4,2.48,-8.1,-15.6,220883,38,AMASS Brands Inc. Common Stock,NASDAQ,now
+raw,2026-07-16,JAGX,1,1.3,8.4,51.9,8,0.0,-33.3,-42.2,85936,130,"Jaguar Health, Inc. Common Stock",NASDAQ,now
+raw,2026-07-16,JAGX,3,1.3,8.4,51.9,8,0.0,-33.3,-42.2,85936,130,"Jaguar Health, Inc. Common Stock",NASDAQ,now
+raw,2026-07-16,NTHI,3,3.21,12.5,23.7,4,0.78,-9.3,-25.7,93371,130,"NeOnc Technologies Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-07-16,SST,3,1.93,20.9,33.3,4,0.52,-24.0,-26.1,64053,130,,,cache
+raw,2026-07-17,JTAI,3,2.21,11.1,20.5,5,0.91,-18.8,-54.6,2252020,130,Jet.AI Inc. Common Stock,NASDAQ,now
+raw,2026-07-24,HQ,3,11.72,17.0,20.5,5,0.86,-14.7,-29.8,492040,86,Horizon Quantum Holdings Ltd. Class A Ordinary Shares,NASDAQ,now
+raw,2026-07-24,LSTA,3,1.78,11.9,20.6,5,1.71,-16.0,-20.5,78077,130,"Lisata Therapeutics, Inc. Common Stock",NASDAQ,now
+raw,2026-07-24,SLMT,3,3.94,25.6,21.8,4,0.0,-13.6,-22.7,90299,130,Solmate Infrastructure Public Limited Company Class B Ordinary Shares,NASDAQ,now
+raw,2026-07-27,BXBL,3,3.89,15.5,31.5,5,2.31,-20.8,-36.2,496787,130,"BOXABL, Inc. Common stock",NASDAQ,now
+raw,2026-07-28,LSTA,1,1.18,8.2,27.0,7,1.94,-18.1,-44.3,92766,130,"Lisata Therapeutics, Inc. Common Stock",NASDAQ,now
+raw,2026-07-28,LSTA,3,1.18,8.2,27.0,7,1.94,-18.1,-44.3,92766,130,"Lisata Therapeutics, Inc. Common Stock",NASDAQ,now
+raw,2026-07-28,SHAZ,3,47.02,20.8,22.2,5,2.51,-20.0,-33.0,2161730,110,"SharonAI Holdings, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-07-29,AIAI,3,4.985,16.1,24.7,4,2.05,-9.5,-20.1,178775,51,AIAI Holdings Corporation Class A Common Stock,NASDAQ,now
+raw,2026-07-29,CAST,1,1.24,16.0,38.3,8,3.33,-27.1,-35.8,685291,97,"FreeCast, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-07-29,VWAV,1,2.101,12.7,23.8,7,0.05,-8.3,-29.0,554270,130,"VisionWave Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-07-29,VWAV,3,2.101,12.7,23.8,7,0.05,-8.3,-29.0,554270,130,"VisionWave Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-07-29,XHLD,3,1.23,16.3,25.4,4,0.82,-19.6,-33.9,639236,130,"TEN Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-07-30,CVLG,1,35.99,13.3,20.8,7,1.01,-13.3,-19.9,186470,130,"Covenant Logistics Group, Inc.",NYSE,now
+raw,2026-07-30,CVLG,3,35.99,13.3,20.8,7,1.01,-13.3,-19.9,186470,130,"Covenant Logistics Group, Inc.",NYSE,now
+raw,2026-07-31,CNCK,1,1.68,10.1,28.7,7,1.82,-8.7,-27.6,60050,130,Coincheck Group N.V. Ordinary Shares,NASDAQ,now
+raw,2026-07-31,CNCK,3,1.68,10.1,28.7,7,1.82,-8.7,-27.6,60050,130,Coincheck Group N.V. Ordinary Shares,NASDAQ,now
+raw,2026-08-04,INTJ,3,2.5,22.6,34.0,6,0.0,-16.7,-24.0,18101,118,Intelligent Group Limited Class A Ordinary Shares,NASDAQ,now
+raw,2026-08-07,ARKO,1,5.71,10.6,22.5,6,0.09,-21.7,-23.8,652749,130,ARKO Corp. Common Stock,NASDAQ,now
+raw,2026-08-07,ARKO,3,5.71,10.6,22.5,6,0.09,-21.7,-23.8,652749,130,ARKO Corp. Common Stock,NASDAQ,now
+raw,2026-08-07,OLOX,3,3.02,14.5,22.8,4,0.0,-10.7,-37.7,85206,130,Olenox Industries Inc. Common Stock,NASDAQ,now
+raw,2026-08-10,FRGT,3,2.42,28.9,23.3,4,0.81,-11.7,-29.2,79741,130,"Freight Technologies, Inc. Ordinary Shares",NASDAQ,now
+raw,2026-08-11,CRIS,1,2.3125,12.2,46.5,6,0.54,-36.8,-47.6,94539,130,CURIS INC COM PAR $0.01 NEW 2026,OTC,assets
+raw,2026-08-11,CRIS,3,2.3125,12.2,46.5,6,0.54,-36.8,-47.6,94539,130,CURIS INC COM PAR $0.01 NEW 2026,OTC,assets
+raw,2026-08-13,CRIS,1,1.6,9.4,35.1,8,3.9,-4.2,-56.3,233754,130,CURIS INC COM PAR $0.01 NEW 2026,OTC,assets
+raw,2026-08-25,CDT,3,1.965,22.7,27.6,4,2.34,-21.1,-32.2,70499,130,CDT Equity Inc. Common Stock,NASDAQ,now
+raw,2026-08-28,CDT,1,1.7,18.2,25.3,7,4.94,-9.6,-17.1,104174,130,CDT Equity Inc. Common Stock,NASDAQ,now
+raw,2026-08-31,GP,1,1.03,13.3,21.5,6,3.0,-17.6,-34.8,387713,130,GreenPower Motor Company Inc. Common Shares,NASDAQ,now
+raw,2026-09-02,AIIO,1,1.715,9.9,27.6,6,0.88,-16.3,-24.4,590782,130,Robo.ai Inc. Class B Ordinary Shares,NASDAQ,now
+raw,2026-09-02,AIIO,3,1.715,9.9,27.6,6,0.88,-16.3,-24.4,590782,130,Robo.ai Inc. Class B Ordinary Shares,NASDAQ,now
+raw,2026-09-03,OAKH,1,12.8956,9.7,43.2,7,3.16,-34.7,-37.9,63948,70,Oak Hill Bio Inc. Common Stock,NASDAQ,now
+raw,2026-09-04,VIDA,3,1.95,18.7,38.0,4,1.56,-21.7,-24.1,112434,77,VIDA Global Inc.,AMEX,now
+raw,2026-09-09,NCTY,3,3.76,29.3,22.1,4,1.35,-16.4,-21.7,313490,130,The9 Limited American Depository Shares,NASDAQ,now
+raw,2026-09-09,TNON,3,2.74,26.5,33.9,14,0.0,-18.5,-27.3,3761042,130,"Tenon Medical, Inc. Common Stock",NASDAQ,now
+raw,2026-09-10,AIFU,3,12.01,20.7,34.2,4,0.08,-22.3,-36.0,52557,130,AIFU Inc. Class A Ordinary Share,NASDAQ,now
+raw,2026-09-10,NOMA,3,1.65,13.6,21.2,4,0.0,-15.4,-18.7,99821,130,NOMADAR Corp. Class A Common Stock,NASDAQ,now
+raw,2026-09-10,SLBT,3,2.055,24.2,29.7,5,1.73,-21.3,-28.6,58178,60,,,cache
+raw,2026-09-14,AIFU,1,10.63,18.5,30.8,6,1.14,-1.0,-31.2,55335,130,AIFU Inc. Class A Ordinary Share,NASDAQ,now
+raw,2026-09-14,CLLS,1,1.8375,8.6,38.3,6,5.0,-40.7,-41.3,71085,130,Cellectis S.A. American Depositary Shares,NASDAQ,now
+raw,2026-09-14,HCAI,1,1.78,5.9,27.5,6,0.0,-20.5,-57.6,182352,130,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A Ordinary Shares",NASDAQ,now
+raw,2026-09-14,HCAI,3,1.78,5.9,27.5,6,0.0,-20.5,-57.6,182352,130,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A Ordinary Shares",NASDAQ,now
+raw,2026-09-14,HQ,3,10.2901,19.6,43.5,4,0.64,-32.4,-36.0,339614,121,Horizon Quantum Holdings Ltd. Class A Ordinary Shares,NASDAQ,now
+raw,2026-09-14,RENT,1,1.9308,10.1,33.2,6,4.09,-21.2,-35.7,139847,130,"Rent the Runway, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-09-15,AIFU,1,9.7,17.0,23.6,7,0.0,-8.6,-21.8,49763,130,AIFU Inc. Class A Ordinary Share,NASDAQ,now
+raw,2026-09-15,AIFU,3,9.7,17.0,23.6,7,0.0,-8.6,-21.8,49763,130,AIFU Inc. Class A Ordinary Share,NASDAQ,now
+raw,2026-09-15,CSAI,1,3.23,12.6,24.9,9,0.62,-19.6,-29.2,54895,130,"Cloudastructure, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-09-15,CSAI,3,3.23,12.6,24.9,9,0.62,-19.6,-29.2,54895,130,"Cloudastructure, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-09-15,LEXX,3,3.06,22.0,31.9,6,2.68,-13.8,-24.4,115606,130,Lexaria Bioscience Corp. Common Stock,NASDAQ,now
+raw,2026-09-16,LEXX,3,2.8401,21.4,23.9,7,1.43,-11.5,-28.5,121224,130,Lexaria Bioscience Corp. Common Stock,NASDAQ,now
+raw,2026-09-16,NKLR,1,3.97,19.6,20.3,6,0.51,-13.5,-22.3,283736,130,Terra Innovatum Global N.V. Ordinary shares,NASDAQ,now
+raw,2026-09-16,NKLR,3,3.97,19.6,20.3,6,0.51,-13.5,-22.3,283736,130,Terra Innovatum Global N.V. Ordinary shares,NASDAQ,now
+raw,2026-09-17,MSC,3,1.0,12.0,30.0,4,0.0,-22.5,-41.0,15482,120,"Studio City International Holdings Limited American depositary shares, each representing four Class A ordinary shares",NYSE,now
+raw,2026-09-21,YDES,3,2.62,22.9,28.4,4,0.38,-17.9,-29.2,468672,130,YD Bio Limited Ordinary Shares,NASDAQ,now
+raw,2026-09-24,KPLT,3,5.9001,20.2,21.0,4,0.51,-16.9,-33.1,245641,130,"Katapult Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-09-25,LONA,1,3.25,8.1,79.3,6,4.17,-34.9,-46.3,68327,130,"LeonaBio, Inc. Common Stock",NASDAQ,now
+raw,2026-09-28,CMMB,1,1.85,17.0,22.3,7,1.93,-14.4,-18.9,103634,130,Chemomab Therapeutics Ltd. American Depositary Share,NASDAQ,now
+raw,2026-09-28,CMMB,3,1.85,17.0,22.3,7,1.93,-14.4,-18.9,103634,130,Chemomab Therapeutics Ltd. American Depositary Share,NASDAQ,now
+raw,2026-09-30,CCG,3,6.81,14.2,20.3,4,0.15,-10.6,-39.7,39494,130,Cheche Group Inc. Class A Ordinary Shares,NASDAQ,now
+raw,2026-09-30,WETO,3,1.0,25.1,37.0,4,0.7,-9.1,-41.5,6801166,130,Wetour Robotics Limited Ordinary Shares,NASDAQ,now
+raw,2026-10-01,XLAB,1,1.56,8.0,30.7,6,4.0,-15.7,-35.0,75575,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+raw,2026-10-02,SRTM,3,1.56,23.3,23.2,7,0.65,-15.2,-37.3,373045,130,Stratum Holdings Corp. Common Stock,NASDAQ,now
+raw,2026-10-05,NXH,1,2.065,4.8,28.7,9,2.23,-25.2,-29.8,3072698,34,"Neighborhood Intelligence, Inc. Common Stock",NASDAQ,now
+raw,2026-10-05,NXH,3,2.065,4.8,28.7,9,2.23,-25.2,-29.8,3072698,34,"Neighborhood Intelligence, Inc. Common Stock",NASDAQ,now
+raw,2026-10-05,SVRE,1,1.19,16.5,26.3,9,4.39,-14.4,-30.4,52212,130,SaverOne 2014 Ltd. American Depositary Shares,NASDAQ,now
+raw,2026-10-05,WOK,1,1.43,10.8,22.9,6,2.14,-16.4,-19.2,50439,130,WORK Medical Technology Group LTD Class A Ordinary Shares,NASDAQ,now
+raw,2026-10-05,WOK,3,1.43,10.8,22.9,6,2.14,-16.4,-19.2,50439,130,WORK Medical Technology Group LTD Class A Ordinary Shares,NASDAQ,now
+raw,2026-10-05,XLAB,1,1.26,6.4,26.2,8,3.27,-10.0,-31.9,75604,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+raw,2026-10-06,HUHU,3,3.98,28.9,23.1,4,2.58,-9.5,-18.3,117149,130,HUHUTECH International Group Inc. Ordinary Shares,NASDAQ,now
+raw,2026-10-06,XLAB,1,1.061,5.3,29.3,9,0.09,-23.4,-27.8,84690,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+raw,2026-10-06,XLAB,3,1.061,5.3,29.3,9,0.09,-23.4,-27.8,84690,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+raw,2026-10-08,ARQQ,3,17.97,20.4,26.3,4,0.9,-20.3,-24.1,375833,130,Arqit Quantum Inc. Ordinary Shares,NASDAQ,now
+raw,2026-10-08,NUAI,1,4.895,18.3,24.0,9,2.73,-11.5,-19.1,8707330,130,"New Era Energy & Digital, Inc. Common Stock",NASDAQ,now
+raw,2026-10-08,NUAI,3,4.895,18.3,24.0,9,2.73,-11.5,-19.1,8707330,130,"New Era Energy & Digital, Inc. Common Stock",NASDAQ,now
+raw,2026-10-09,BAFN,3,5.5132,22.6,23.7,5,0.24,-18.0,-24.1,189940,130,BayFirst Financial Corp. Common Stock,NASDAQ,now
+raw,2026-10-09,IDR,3,22.975,12.5,20.2,4,2.29,-12.7,-16.7,242726,130,"Idaho Strategic Resources, Inc.",AMEX,now
+raw,2026-10-12,JELD,3,1.295,20.6,20.3,4,2.37,-15.9,-26.8,1696166,130,"JELD-WEN Holding, Inc.",NYSE,now
+raw,2026-10-13,BOF,3,2.53,13.4,30.6,4,1.2,-18.4,-28.5,52132,130,BranchOut Food Inc. Common Stock,NASDAQ,now
+raw,2026-10-13,NERV,3,2.54,12.1,23.0,5,1.4,-12.1,-21.1,153726,130,"Minerva Neurosciences, Inc Common Stock",NASDAQ,now
+raw,2026-10-13,NXL,3,2.6,27.6,33.8,8,2.97,-22.6,-36.7,3251990,130,"Nexalin Technology, Inc. Common Stock",NASDAQ,now
+raw,2026-10-14,BLZE,1,9.6871,10.2,27.7,8,0.7,-22.6,-23.7,1588163,130,"Backblaze, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-10-14,BLZE,3,9.6871,10.2,27.7,8,0.7,-22.6,-23.7,1588163,130,"Backblaze, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-10-14,NIKI,1,2.22,10.7,21.0,6,1.37,-15.4,-44.5,30736,130,"Niki BioSolutions, Inc. Common Stock",NASDAQ,now
+raw,2026-10-14,NIKI,3,2.22,10.7,21.0,6,1.37,-15.4,-44.5,30736,130,"Niki BioSolutions, Inc. Common Stock",NASDAQ,now
+raw,2026-10-14,NUAI,1,3.465,8.7,21.2,13,0.73,-19.2,-26.2,10021446,130,"New Era Energy & Digital, Inc. Common Stock",NASDAQ,now
+raw,2026-10-14,NUAI,3,3.465,8.7,21.2,13,0.73,-19.2,-26.2,10021446,130,"New Era Energy & Digital, Inc. Common Stock",NASDAQ,now
+raw,2026-10-15,ASTC,1,5.0794,11.5,21.8,6,4.51,-15.5,-17.8,34735,130,Astrotech Corporation (DE) Common Stock,NASDAQ,now
+raw,2026-10-15,GMM,3,1.11,6.5,20.7,5,0.91,-19.6,-31.9,21177,130,Global Mofy AI Limited Class A Ordinary Shares,NASDAQ,now
+raw,2026-10-15,NIKI,1,2.13,10.3,25.5,7,0.47,-0.7,-29.5,26729,130,"Niki BioSolutions, Inc. Common Stock",NASDAQ,now
+raw,2026-10-15,PTN,1,6.5,11.9,23.1,6,0.0,-12.4,-24.0,29121,130,"Palatin Technologies, Inc. Common Stock",NASDAQ,now
+raw,2026-10-15,PTN,3,6.5,11.9,23.1,6,0.0,-12.4,-24.0,29121,130,"Palatin Technologies, Inc. Common Stock",NASDAQ,now
+raw,2026-10-16,DAIC,1,1.2154,19.7,20.6,6,4.73,-7.2,-24.5,2117529,130,"CID HoldCo, Inc. Common Stock",NASDAQ,now
+raw,2026-10-16,DXST,3,1.28,19.7,32.8,5,1.19,-23.8,-28.1,2353752,130,Decent Holding Inc Class A Ordinary Shares,NASDAQ,now
+raw,2026-10-16,IBO,3,2.43,20.2,32.1,5,0.0,-23.1,-38.9,24761,130,,,cache
+raw,2026-10-16,TMCR,3,2.0,9.0,20.3,5,1.27,-12.3,-25.0,149365,130,The Metals Royalty Company Inc. Common Stock,NASDAQ,now
+raw,2026-10-16,TRUG,3,1.05,26.8,29.8,7,0.95,-22.8,-39.7,2906408,130,"TruGolf Holdings, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-10-16,UPB,3,2.805,7.1,21.1,5,0.18,-16.8,-21.0,972654,130,"Upstream Bio, Inc. Common Stock",NASDAQ,now
+raw,2026-10-16,WOK,3,1.11,8.9,23.1,5,0.45,-17.2,-20.1,47082,130,WORK Medical Technology Group LTD Class A Ordinary Shares,NASDAQ,now
+raw,2026-10-19,VESI,3,3.8,11.4,60.3,5,2.7,-36.8,-50.9,41828,52,"Vesicor Therapeutics Holdings, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-10-22,BTLN,3,2.97,21.0,21.9,7,0.0,-18.6,-30.6,37447,44,"Brightline Interactive, Inc. Common Stock",NASDAQ,now
+raw,2026-10-22,DBGI,1,1.32,11.8,39.5,7,2.33,-30.5,-38.3,164926,130,"Digital Brands Group, Inc. Common Stock",NASDAQ,now
+raw,2026-10-22,DBGI,3,1.32,11.8,39.5,7,2.33,-30.5,-38.3,164926,130,"Digital Brands Group, Inc. Common Stock",NASDAQ,now
+raw,2026-10-22,NXTC,3,4.88,28.8,20.4,5,0.41,-9.9,-13.9,68518,130,,,cache
+raw,2026-10-26,BRAI,3,2.7,9.1,89.1,5,1.12,-23.9,-34.3,176256,130,Braiin Limited Common Stock,NASDAQ,now
+raw,2026-10-28,UPC,3,1.94,17.1,30.5,4,2.11,-13.4,-55.3,107678,130,Universe Pharmaceuticals Inc. Class A Ordinary Shares,NASDAQ,now
+raw,2026-10-29,BXBL,3,1.9597,9.3,41.0,4,0.5,-24.3,-30.3,99082,130,"BOXABL, Inc. Common stock",NASDAQ,now
+raw,2026-10-29,CRVO,3,1.7065,14.6,31.3,4,2.8,-22.8,-23.8,330569,130,CervoMed Inc. Common Stock,NASDAQ,now
+raw,2026-10-30,COUR,3,3.55,9.8,25.5,5,2.75,-23.8,-25.3,6760703,130,"Coursera, Inc.",NYSE,now
+raw,2026-10-30,JAGX,3,1.635,29.4,25.0,4,2.19,-19.9,-27.0,3024116,130,"Jaguar Health, Inc. Common Stock",NASDAQ,now
+raw,2026-11-02,AGMB,1,6.68,14.6,23.9,7,2.02,-10.8,-16.1,113483,130,AgomAb Therapeutics NV American Depositary Shares,NASDAQ,now
+raw,2026-11-02,AGMB,3,6.68,14.6,23.9,7,2.02,-10.8,-16.1,113483,130,AgomAb Therapeutics NV American Depositary Shares,NASDAQ,now
+raw,2026-11-02,GNLN,1,1.33,13.5,21.8,7,0.0,-18.4,-22.2,16366,130,"Greenlane Holdings, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-11-02,GNLN,3,1.33,13.5,21.8,7,0.0,-18.4,-22.2,16366,130,"Greenlane Holdings, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-11-02,SGML,3,5.025,14.2,49.0,4,0.5,-28.2,-39.5,2165264,130,Sigma Lithium Corporation Common Shares,NASDAQ,now
+raw,2026-11-02,XTND,3,1.245,19.6,21.5,5,0.81,-19.2,-28.0,3390928,40,"Xtend AI Robotics, Inc.",NYSE,now
+raw,2026-11-03,ICU,3,1.94,19.7,30.0,5,2.11,-11.4,-16.0,249171,130,SeaStar Medical Holding Corporation Common Stock,NASDAQ,now
+raw,2026-11-04,AESI,3,6.775,12.4,21.0,5,2.19,-16.8,-26.5,4037246,130,Atlas Energy Solutions Inc.,NYSE,now
+raw,2026-11-04,DRUG,3,18.6,12.4,24.2,4,2.76,-13.7,-66.2,259466,130,Bright Minds Biosciences Inc. Common Stock,NASDAQ,now
+raw,2026-11-04,KTCC,3,1.5007,6.7,34.5,4,1.4,-27.2,-28.2,24989,130,Key Tronic Corporation Common Stock,NASDAQ,now
+raw,2026-11-05,AESI,1,5.505,8.6,22.2,6,0.55,-18.2,-33.1,4435385,130,Atlas Energy Solutions Inc.,NYSE,now
+raw,2026-11-05,AESI,3,5.505,8.6,22.2,6,0.55,-18.2,-33.1,4435385,130,Atlas Energy Solutions Inc.,NYSE,now
+raw,2026-11-05,CRBP,3,2.91,8.5,22.7,4,0.0,-18.5,-25.7,1169275,130,"Corbus Pharmaceuticals Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-11-05,DUKR,3,2.765,12.0,32.4,5,0.0,-15.2,-23.0,11890,120,DUKE Robotics Corp. Common Stock,NASDAQ,now
+raw,2026-11-05,EXOD,1,3.925,16.5,23.9,6,0.13,-16.1,-21.5,63467,130,"Exodus Movement, Inc.",AMEX,now
+raw,2026-11-05,EXOD,3,3.925,16.5,23.9,6,0.13,-16.1,-21.5,63467,130,"Exodus Movement, Inc.",AMEX,now
+raw,2026-11-05,HOST,3,1.9,21.4,21.2,6,0.53,-17.4,-29.6,532040,34,Host Digital Inc.,AMEX,now
+raw,2026-11-05,TBLA,3,2.215,7.2,23.5,5,2.43,-19.2,-35.4,1787191,130,Taboola.com Ltd. Ordinary Shares,NASDAQ,now
+raw,2026-11-06,DRIO,3,2.48,12.3,20.4,4,1.64,-9.0,-17.3,69496,130,DarioHealth Corp. Common Stock,NASDAQ,now
+raw,2026-11-09,DRIO,3,1.97,8.6,24.4,5,2.07,-17.1,-33.7,72056,130,DarioHealth Corp. Common Stock,NASDAQ,now
+raw,2026-11-09,XLAB,3,1.12,25.7,39.0,4,2.75,-25.3,-41.1,17836653,130,Exascale Labs Holdings Inc. Class A Common Stock,NASDAQ,now
+raw,2026-11-10,MRDN,3,6.27,10.6,35.4,4,2.79,-23.5,-31.6,40331,130,Meridian Holdings Inc. Common Stock,NASDAQ,now
+raw,2026-11-11,ALGS,3,2.04,11.1,37.7,5,0.0,-20.6,-49.9,57545,130,"Aligos Therapeutics, Inc. Common Stock",NASDAQ,now
+raw,2026-11-12,ALGS,1,1.97,10.8,20.6,6,2.6,-8.8,-50.1,64687,130,"Aligos Therapeutics, Inc. Common Stock",NASDAQ,now
+raw,2026-11-12,ALGS,3,1.97,10.8,20.6,6,2.6,-8.8,-50.1,64687,130,"Aligos Therapeutics, Inc. Common Stock",NASDAQ,now
+raw,2026-11-12,FBYD,3,5.585,17.8,22.5,4,2.38,-11.8,-18.2,89006,130,"Falcon's Beyond Global, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-11-12,TNXP,3,3.305,8.4,21.4,4,1.07,-14.6,-26.4,999080,130,Tonix Pharmaceuticals Holding Corp. Common Stock,NASDAQ,now
+raw,2026-11-13,RMIX,3,5.45,13.3,61.7,4,0.0,-32.9,-36.8,683198,130,"Suncrete, Inc. Class A Common Stock",NASDAQ,now
+raw,2026-11-16,KLC,3,1.205,18.7,20.5,5,0.42,-12.0,-43.7,1100399,130,"KinderCare Learning Companies, Inc.",NYSE,now
+raw,2026-11-16,LNZA,1,2.805,11.2,28.3,6,2.75,-27.1,-33.6,71023,130,"LanzaTech Global, Inc. Common Stock",NASDAQ,now
+raw,2026-11-16,LNZA,3,2.805,11.2,28.3,6,2.75,-27.1,-33.6,71023,130,"LanzaTech Global, Inc. Common Stock",NASDAQ,now
+raw,2026-11-16,LVLU,3,6.53,15.7,24.7,4,2.83,-20.7,-42.8,10746,128,"Lulu's Fashion Lounge Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-11-16,UPB,3,2.2899,23.3,24.1,5,0.43,-17.6,-28.4,1289622,130,"Upstream Bio, Inc. Common Stock",NASDAQ,now
+raw,2026-11-17,AIRJ,1,1.76,18.5,29.7,6,4.68,-13.7,-23.8,998736,130,AirJoule Technologies Corporation Class A Common Stock,NASDAQ,now
+raw,2026-11-17,CLNN,3,3.165,23.8,21.7,5,1.93,-13.5,-20.9,88948,130,Clene Inc. Common Stock,NASDAQ,now
+raw,2026-11-17,CNTN,3,1.385,22.9,22.2,4,0.73,-15.5,-23.1,650095,130,"Canton Strategic Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-11-17,ENTA,3,8.74,21.7,23.8,4,0.22,-18.1,-22.0,283388,130,"Enanta Pharmaceuticals, Inc. Common Stock",NASDAQ,now
+raw,2026-11-17,FKWL,1,1.455,8.2,30.3,6,2.46,-24.2,-27.6,22131,125,Franklin Wireless Corp. Common Stock,NASDAQ,now
+raw,2026-11-17,FKWL,3,1.455,8.2,30.3,6,2.46,-24.2,-27.6,22131,125,Franklin Wireless Corp. Common Stock,NASDAQ,now
+raw,2026-11-17,LNZA,1,2.5,9.7,21.4,7,3.73,-11.0,-36.4,73125,130,"LanzaTech Global, Inc. Common Stock",NASDAQ,now
+raw,2026-11-17,NKLR,3,1.801,27.5,22.0,6,1.75,-12.1,-21.0,306991,130,Terra Innovatum Global N.V. Ordinary shares,NASDAQ,now
+raw,2026-11-18,AIIR,3,6.16,21.8,22.7,4,2.16,-16.3,-20.1,11892,125,Air Global PLC Ordinary Shares,NASDAQ,now
+raw,2026-11-18,ASPI,1,1.215,18.6,22.5,7,2.1,-11.3,-30.2,3900010,130,ASP Isotopes Inc. Common Stock,NASDAQ,now
+raw,2026-11-18,ASPI,3,1.215,18.6,22.5,7,2.1,-11.3,-30.2,3900010,130,ASP Isotopes Inc. Common Stock,NASDAQ,now
+raw,2026-11-18,ATHR,3,2.0,21.0,34.8,4,1.01,-13.0,-21.3,10663,129,"Aether Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-11-18,HY,3,16.2,9.6,32.7,5,1.41,-38.2,-40.5,226855,130,"Hyster-Yale, Inc.",NYSE,now
+raw,2026-11-18,JMIA,3,2.795,11.1,55.2,5,2.57,-39.6,-47.6,2271019,130,Jumia Technologies AG,NYSE,now
+raw,2026-11-18,SGLD,1,2.42,10.7,20.3,6,2.11,-17.1,-22.7,26334,55,Scorpio Gold Corporation American Depositary Shares,NASDAQ,now
+raw,2026-11-18,SGLD,3,2.42,10.7,20.3,6,2.11,-17.1,-22.7,26334,55,Scorpio Gold Corporation American Depositary Shares,NASDAQ,now
+raw,2026-11-18,TSQ,1,1.16,5.0,22.3,12,1.31,-5.7,-18.9,240646,130,"TOWNSQUARE MEDIA, INC.",NYSE,now
+raw,2026-11-18,UP,3,1.68,10.4,27.1,5,1.2,-21.5,-26.0,105459,130,Wheels Up Experience Inc.,NYSE,now
+raw,2026-11-18,UPLD,1,1.675,10.8,38.3,8,2.5,-27.2,-43.0,78601,130,,,cache
+raw,2026-11-18,UPLD,3,1.675,10.8,38.3,8,2.5,-27.2,-43.0,78601,130,,,cache
+raw,2026-11-19,ATHR,3,1.49,12.7,45.7,5,0.0,-22.8,-37.9,10833,129,"Aether Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-11-19,BTDR,3,3.365,20.7,25.1,6,1.82,-13.5,-25.1,13434470,130,Bitdeer Technologies Group Class A Ordinary Shares,NASDAQ,now
+raw,2026-11-19,DPRO,1,2.07,14.6,22.7,8,1.97,-14.1,-23.0,802704,130,Draganfly Inc. Common Shares,NASDAQ,now
+raw,2026-11-19,DPRO,3,2.07,14.6,22.7,8,1.97,-14.1,-23.0,802704,130,Draganfly Inc. Common Shares,NASDAQ,now
+raw,2026-11-19,LONA,1,2.385,6.8,23.6,8,0.63,-10.0,-26.2,62991,130,"LeonaBio, Inc. Common Stock",NASDAQ,now
+raw,2026-11-19,LONA,3,2.385,6.8,23.6,8,0.63,-10.0,-26.2,62991,130,"LeonaBio, Inc. Common Stock",NASDAQ,now
+raw,2026-11-19,NRSN,3,1.255,23.5,28.3,7,0.0,-8.4,-19.8,44585,130,NeuroSense Therapeutics Ltd. Ordinary Shares,NASDAQ,now
+raw,2026-11-19,NSTR,1,1.18,12.4,32.2,6,2.61,-24.4,-33.5,238175,130,"NorthStar Earth & Space Enterprises, Inc.",AMEX,now
+raw,2026-11-19,NSTR,3,1.18,12.4,32.2,6,2.61,-24.4,-33.5,238175,130,"NorthStar Earth & Space Enterprises, Inc.",AMEX,now
+raw,2026-11-19,RCAT,1,1.945,15.6,26.2,6,3.35,-13.6,-44.9,8346294,130,"Red Cat Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-11-19,SNEX,3,39.67,10.7,27.4,4,1.72,-26.3,-30.1,1128072,130,StoneX Group Inc. Common Stock,NASDAQ,now
+raw,2026-11-19,UPLD,1,1.35,9.1,34.4,9,4.25,-17.7,-50.5,80741,130,,,cache
+raw,2026-11-19,YSS,1,3.475,18.6,20.5,6,0.43,-8.1,-29.4,1889152,130,York Space Systems Inc.,NYSE,now
+raw,2026-11-19,YSS,3,3.475,18.6,20.5,6,0.43,-8.1,-29.4,1889152,130,York Space Systems Inc.,NYSE,now
+raw,2026-11-20,BVC,1,9.5516,15.8,28.6,6,0.0,-23.6,-29.6,28702,127,BitVentures Limited Ordinary Shares,NASDAQ,now
+raw,2026-11-20,BVC,3,9.5516,15.8,28.6,6,0.0,-23.6,-29.6,28702,127,BitVentures Limited Ordinary Shares,NASDAQ,now
+raw,2026-11-20,CRBP,1,2.05,16.9,21.0,7,0.0,-15.8,-31.9,1162933,130,"Corbus Pharmaceuticals Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-11-20,CRBP,3,2.05,16.9,21.0,7,0.0,-15.8,-31.9,1162933,130,"Corbus Pharmaceuticals Holdings, Inc. Common Stock",NASDAQ,now
+raw,2026-11-20,DPRO,1,1.85,12.2,23.5,9,3.35,-7.5,-26.3,852766,130,Draganfly Inc. Common Shares,NASDAQ,now
+raw,2026-11-20,NUCL,1,2.4,8.3,22.6,7,4.35,-11.4,-22.3,228095,130,Eagle Nuclear Energy Corp. Common stock,NASDAQ,now
+raw,2026-11-20,NVA,1,1.955,14.3,21.4,9,4.55,-15.0,-29.4,879719,120,Nova Minerals Corp,AMEX,now
+raw,2026-11-20,OCC,1,7.05,17.0,21.2,7,2.77,-13.5,-26.6,117331,130,Optical Cable Corporation Common Stock,NASDAQ,now
+raw,2026-11-20,OCC,3,7.05,17.0,21.2,7,2.77,-13.5,-26.6,117331,130,Optical Cable Corporation Common Stock,NASDAQ,now
+raw,2026-11-20,OPAD,1,1.32,9.2,20.8,7,1.54,-11.4,-18.0,38734,130,Offerpad Solutions Inc. Class A Common Stock,NASDAQ,now
+raw,2026-11-20,OPAD,3,1.32,9.2,20.8,7,1.54,-11.4,-18.0,38734,130,Offerpad Solutions Inc. Class A Common Stock,NASDAQ,now
+raw,2026-11-20,SWRD,3,1.85,27.3,21.1,4,2.78,-13.6,-20.6,271207,51,Stewards Inc Common Stock,NASDAQ,now
+raw,2026-11-20,UPB,1,1.6377,14.5,25.8,9,0.0,-18.1,-22.0,1253672,130,"Upstream Bio, Inc. Common Stock",NASDAQ,now
+raw,2026-11-20,UPB,3,1.6377,14.5,25.8,9,0.0,-18.1,-22.0,1253672,130,"Upstream Bio, Inc. Common Stock",NASDAQ,now
+raw,2026-11-23,CABO,3,2.08,12.2,20.9,4,1.85,-8.4,-24.4,466984,130,CABLE ONE INC Common Stock,OTC,assets
+raw,2026-11-23,EFOI,1,2.58,19.7,33.3,9,0.0,-13.1,-20.9,44394,130,"Energy Focus, Inc. Common Stock",NASDAQ,now
+raw,2026-11-23,EFOI,3,2.58,19.7,33.3,9,0.0,-13.1,-20.9,44394,130,"Energy Focus, Inc. Common Stock",NASDAQ,now
+raw,2026-11-23,KYNB,1,1.535,6.7,23.3,8,2.33,-1.6,-21.3,43200,130,"Kyntra Bio, Inc. Common Stock",NASDAQ,now
+raw,2026-11-23,LONA,1,1.67,4.3,33.2,10,3.09,-17.3,-37.0,70037,130,"LeonaBio, Inc. Common Stock",NASDAQ,now
+raw,2026-11-23,ROMA,3,4.4736,16.8,28.3,5,0.0,-18.8,-31.3,42330,119,Roma Green Finance Limited Class A Ordinary Shares,NASDAQ,now
+raw,2026-11-23,SIND,3,7.68,10.3,35.1,4,2.54,-15.5,-34.0,441324,104,Sinda Ltd.,NYSE,now
+raw,2026-11-23,SUPX,3,3.35,21.0,25.6,4,2.13,-9.5,-27.2,503354,130,SuperX AI Technology Limited Ordinary Shares,NASDAQ,now
+raw,2026-11-25,SUPX,1,2.475,14.5,35.0,6,3.13,-17.8,-33.1,649153,130,SuperX AI Technology Limited Ordinary Shares,NASDAQ,now
+raw,2026-11-30,EUDA,3,3.2306,13.2,25.2,4,0.0,-8.5,-64.1,90813,124,EUDA Health Holdings Limited Class A Ordinary Shares,NASDAQ,now
+raw,2026-12-01,IPXG,3,7.13,10.8,24.0,4,1.71,-16.3,-27.8,137760,65,,,cache
+raw,2026-12-07,BKV,3,11.855,10.5,33.0,4,1.11,-33.4,-36.5,1637370,130,BKV Corporation,NYSE,now
+raw,2026-12-07,SDOT,3,1.9399,18.8,24.2,4,2.1,-22.7,-43.9,818193,130,Sadot Group Inc. Common Stock,NASDAQ,now
+raw,2026-12-08,ANNX,3,2.395,14.0,46.9,5,1.7,-29.6,-31.8,4454430,130,"Annexon, Inc. Common Stock",NASDAQ,now
+raw,2026-12-08,IMUX,3,1.165,11.6,21.7,4,1.3,-84.9,-87.6,1227961,130,"Immunic, Inc. Common Stock",NASDAQ,now
+raw,2026-12-09,LNZA,3,1.67,15.0,38.4,4,0.3,-19.3,-31.3,69119,130,"LanzaTech Global, Inc. Common Stock",NASDAQ,now
+raw,2026-12-10,LOVE,3,5.915,5.0,39.2,5,0.25,-49.5,-51.4,451275,130,The Lovesac Company Common Stock,NASDAQ,now
+raw,2026-12-11,SDOT,1,1.2,13.0,25.8,8,0.0,-17.8,-29.8,897810,130,Sadot Group Inc. Common Stock,NASDAQ,now
+raw,2026-12-11,SDOT,3,1.2,13.0,25.8,8,0.0,-17.8,-29.8,897810,130,Sadot Group Inc. Common Stock,NASDAQ,now
+raw,2026-12-14,BALY,1,6.585,13.9,20.2,6,0.23,-14.8,-15.4,81965,130,Bally's Corporation,NYSE,now
+raw,2026-12-14,BALY,3,6.585,13.9,20.2,6,0.23,-14.8,-15.4,81965,130,Bally's Corporation,NYSE,now
+raw,2026-12-15,GRAL,3,88.185,16.7,20.9,5,2.72,-10.0,-12.3,671126,129,"GRAIL, Inc. Common Stock",NASDAQ,now
+raw,2026-12-15,SLS,3,11.459,26.1,24.4,4,0.96,-19.0,-31.7,18654740,130,"SELLAS Life Sciences Group, Inc. Common Stock",NASDAQ,now
+raw,2026-12-15,SONM,3,1.26,19.8,21.5,4,0.0,-16.8,-25.4,14097,130,"DNA X, Inc. Common Stock",NASDAQ,now
+raw,2026-12-16,DUKR,3,1.76,24.3,21.6,6,2.92,-12.4,-21.8,84009,130,DUKE Robotics Corp. Common Stock,NASDAQ,now
+raw,2026-12-17,TVGN,1,1.4111,17.9,26.4,6,0.79,-4.7,-49.1,53510,129,Tevogen Inc. Common Stock,NASDAQ,now
+raw,2026-12-18,BVC,3,4.12,25.4,20.9,4,0.0,-14.5,-27.8,17702,129,BitVentures Limited Ordinary Shares,NASDAQ,now
+raw,2026-12-21,BVC,3,3.0,20.8,28.8,5,1.69,-9.4,-41.2,18032,129,BitVentures Limited Ordinary Shares,NASDAQ,now
+raw,2026-12-22,LGVN,3,1.1101,25.3,23.1,4,0.46,-10.5,-24.5,35695,130,Longeveron Inc. Class A Common Stock,NASDAQ,now

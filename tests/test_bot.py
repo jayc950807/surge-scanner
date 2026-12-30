@@ -340,3 +340,49 @@ class TestExpireEarly:
         finally:
             _t.sleep = real
         assert k.cancels == ['3'] and k.orders == [('sell', 'OLD', 10, 1.84, '00')]   # 익절 주문 지우고 현재가 −3% 로, NEW 는 그대로
+
+
+# ─── 2026-12-30: 한국투자 조회가 시간 초과로 실패해도 작업이 죽지 않는다 (규칙은 그대로) ────────────────
+def test_ext_retries_balance_read_then_places_order(live):
+    class Flaky(FakeKIS):
+        n = 0
+        def balance(self):
+            Flaky.n += 1
+            if Flaky.n <= 2:
+                raise KISError('inquire-balance 요청 실패(ConnectTimeout)')
+            return super().balance()
+    k = Flaky(hold=[{'symbol': 'AAA', 'qty': 10, 'sellable': 10, 'avg': 2.0, 'price': 2.0, 'excg': 'NASD'}], prices={'AAA': 2.0})
+    bot.run_ext(bot.Broker(k), datetime(2026, 12, 14, 4, 5, tzinfo=timezone(timedelta(hours=-5))))     # 장전
+    assert [(o[0], o[1], o[2], o[3]) for o in k.orders] == [('sell', 'AAA', 10, bot.ext_target(2.0))]
+
+
+def test_ext_gives_up_after_repeated_read_failures(live):
+    class Dead(FakeKIS):
+        def balance(self): raise KISError('inquire-balance 요청 실패(ConnectTimeout)')
+    k = Dead()
+    with pytest.raises(KISError):
+        bot.run_ext(bot.Broker(k), datetime(2026, 12, 14, 4, 5, tzinfo=timezone(timedelta(hours=-5))))
+    assert k.orders == []                                                        # 주문은 하나도 안 나감
+
+
+def test_monitor_survives_take_profit_failure_at_open(live, monkeypatch):
+    calls = {'tp': 0, 'stops': 0}
+    def tp(b):
+        calls['tp'] += 1
+        if calls['tp'] == 1:
+            raise KISError('inquire-balance 요청 실패(ConnectTimeout)')
+        return []
+    clock = {'t': datetime(2026, 12, 14, 9, 30, 30, tzinfo=timezone(timedelta(hours=-5)))}
+    monkeypatch.setattr(bot, 'now_et', lambda: clock['t'])
+    def su(t):
+        if t > clock['t']:
+            clock['t'] = t
+        if calls['stops'] >= 2:                                                  # 두 번 확인한 뒤에는 15:40 으로 넘겨 끝낸다
+            clock['t'] = clock['t'].replace(hour=15, minute=40, second=5)
+    monkeypatch.setattr(bot, 'sleep_until', su)
+    monkeypatch.setattr(bot, 'place_take_profits', tp)
+    monkeypatch.setattr(bot, 'check_stops', lambda b: calls.__setitem__('stops', calls['stops'] + 1) or [])
+    monkeypatch.setattr(bot, 'expire_early', lambda b, d: [])
+    monkeypatch.setattr(bot, 'cancel_ext_sells', lambda b, only=None: set())
+    bot.run_monitor(bot.Broker(FakeKIS()))
+    assert calls['tp'] >= 2 and calls['stops'] >= 2                              # 첫 실패 뒤에도 감시가 이어지고 익절 주문을 다시 건다
