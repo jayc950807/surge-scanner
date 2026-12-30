@@ -124,7 +124,7 @@ def test_ext_sessions_plus15():
     r = path(base + [(D0, '16:20', 2.0, 2.31, 2.0, 2.1)])
     assert (r['kind'], r['px'], r['time']) == ('ext_after', 2.30, datetime(2026, 10, 19, 16, 20))
     assert path(base + [(D0, '17:00', 2.0, 2.5, 2.0, 2.5)] + flat(D1, 2.0) + flat(D2, 2.0))['kind'] == 'exp'   # 17:00 부터는 한국투자 장후가 끝남
-    assert path(base + [(D0, '22:00', 2.0, 2.5, 2.0, 2.5)] + flat(D1, 2.0) + flat(D2, 2.0))['kind'] == 'exp'   # 주간거래는 계산에 넣지 않음
+    assert path(base + [(D0, '19:00', 2.0, 2.5, 2.0, 2.5)] + flat(D1, 2.0) + flat(D2, 2.0))['kind'] == 'exp'   # 17:00~주간거래 시작 사이에는 걸린 주문이 없음
     assert path(base + [(D1, '04:02', 2.0, 2.5, 2.0, 2.0)] + flat(D1, 2.0) + flat(D2, 2.0))['kind'] == 'exp'   # 04:03 전
     r = path(base + [(D1, '04:03', 2.0, 2.31, 2.0, 2.0)])
     assert (r['kind'], r['px']) == ('ext_pre', 2.30)
@@ -284,3 +284,47 @@ def test_partial_fill_cash_flows_into_account():
     assert abs(s['final_usd'] - want) < 1e-9
     e1 = E[E.date == '2026-10-20'].iloc[0]                                       # 화요일 저녁: 현금 4+23, 주식 38주
     assert abs(e1.cash_usd - 27.0) < 1e-9 and abs(e1.stock_usd - 76.0) < 1e-9 and e1.n_pos == 1
+
+
+# ─── 한국 낮 주간거래(야간 거래소) +15% ──────────────────────────────────────
+def test_daytime_session_window_summer_and_winter():
+    tail = flat(D1, 2.0) + flat(D2, 2.0)
+    base = flat(D0, 2.00)                                       # 2026-10-19(월) — 서머타임: 한국 10:04 = 뉴욕 전날 21:04
+    assert path(base + [(D0, '20:30', 2.0, 2.5, 2.0, 2.5)] + tail)['kind'] == 'exp'      # 여름에는 한국투자 주간거래가 21:00 에 열림
+    assert path(base + [(D0, '21:03', 2.0, 2.5, 2.0, 2.5)] + tail)['kind'] == 'exp'      # 주문은 한국 10:03:40 에 들어감
+    r = path(base + [(D0, '21:04', 2.0, 2.31, 2.0, 2.0)] + tail)
+    assert (r['kind'], r['px'], r['time']) == ('ext_day', 2.30, datetime(2026, 10, 19, 21, 4))
+    r = path(base + [(D1, '02:10', 2.0, 2.31, 2.0, 2.0)] + tail)                         # 자정을 넘긴 뒤
+    assert (r['kind'], r['time']) == ('ext_day', datetime(2026, 10, 20, 2, 10))
+    assert path(base + [(D1, '04:00', 2.0, 2.5, 2.0, 2.5)] + tail)['kind'] == 'exp'      # 04:00 에 주간거래 끝, 장전 주문은 04:03 부터
+    assert path(base + [(D0, '22:00', 2.0, 2.5, 2.0, 2.5)] + tail, ext=False)['kind'] == 'exp'
+    w0, w1, w2 = date(2026, 12, 14), date(2026, 12, 15), date(2026, 12, 16)              # 겨울: 한국 10:04 = 뉴욕 전날 20:04
+    wt = flat(w1, 2.0) + flat(w2, 2.0)
+    assert path(flat(w0, 2.0) + [(w0, '20:03', 2.0, 2.5, 2.0, 2.5)] + wt, d0=w0)['kind'] == 'exp'
+    assert path(flat(w0, 2.0) + [(w0, '20:04', 2.0, 2.5, 2.0, 2.5)] + wt, d0=w0)['kind'] == 'ext_day'
+
+
+def test_daytime_session_only_before_us_trading_days():
+    # 금요일에 산 것: 금요일 밤(한국 토요일)에는 주문이 없고, 일요일 밤(한국 월요일)에 걸린다
+    f0, sun, m1, t2 = date(2026, 10, 23), date(2026, 10, 25), date(2026, 10, 26), date(2026, 10, 27)
+    tail = flat(m1, 2.0) + flat(t2, 2.0)
+    assert path(flat(f0, 2.0) + [(f0, '22:00', 2.0, 2.5, 2.0, 2.5)] + tail, d0=f0)['kind'] == 'exp'
+    r = path(flat(f0, 2.0) + [(sun, '22:00', 2.0, 2.5, 2.0, 2.5)] + tail, d0=f0)
+    assert (r['kind'], r['time']) == ('ext_day', datetime(2026, 10, 25, 22, 0))
+    # 추수감사절(목 휴장) 전날 수요일에 산 것: 수요일 밤(한국 목요일 = 미국 휴장일)에는 주문이 없고, 목요일 밤(한국 금요일)에 걸린다
+    w0, thu, fri, mon = date(2026, 11, 25), date(2026, 11, 26), date(2026, 11, 27), date(2026, 11, 30)
+    tail = [(fri, '09:30', 2.0, 2.0, 2.0, 2.0), (fri, '12:59', 2.0, 2.0, 2.0, 2.0)] + flat(mon, 2.0)
+    assert path(flat(w0, 2.0) + [(w0, '22:00', 2.0, 2.5, 2.0, 2.5)] + tail, d0=w0, early={'2026-11-27'})['kind'] == 'exp'
+    r = path(flat(w0, 2.0) + [(thu, '22:00', 2.0, 2.5, 2.0, 2.5)] + tail, d0=w0, early={'2026-11-27'})
+    assert (r['kind'], r['time']) == ('ext_day', datetime(2026, 11, 26, 22, 0))
+
+
+def test_overnight_minutes_come_from_overnight_venue_only():
+    M = pd.DataFrame([dict(t=datetime(2026, 12, 14, 21, 0), o=2, h=2, l=2, c=2, v=100, sym='AAA', sd='2026-12-14'),       # 통합 시세의 야간 봉 → 버림(다른 거래소 섞임)
+                      dict(t=datetime(2026, 12, 14, 15, 59), o=2, h=2, l=2, c=2, v=100, sym='AAA', sd='2026-12-14'),
+                      dict(t=datetime(2026, 12, 15, 4, 0), o=2, h=2, l=2, c=2, v=100, sym='AAA', sd='2026-12-14')])       # 04:00 은 장전 → 남김
+    B = pd.DataFrame([dict(t=datetime(2026, 12, 14, 22, 0), o=3, h=3, l=3, c=3, v=50, sym='AAA', sd='2026-12-14'),
+                      dict(t=datetime(2026, 12, 14, 10, 0), o=9, h=9, l=9, c=9, v=50, sym='AAA', sd='2026-12-14')])      # 야간 시간대가 아님 → 버림
+    X = S.merge_overnight(M, B).sort_values('t')
+    assert list(X['t'].dt.strftime('%d %H:%M')) == ['14 15:59', '14 22:00', '15 04:00'] and list(X['h']) == [2, 3, 2]
+    assert len(S.merge_overnight(M, None)) == 2                                  # 야간 거래소 자료가 없으면 야간 봉은 아예 없음

@@ -511,7 +511,7 @@ elif view == '현황':
 
             # 어떻게 끝났나
             EX = SRJ.get('exits', {}); EA = SRJ.get('exit_avg', {})
-            order = ['익절(+5%)', '익절(시작가)', '익절(장전 +15%)', '익절(장후 +15%)', '만기(2일)', '손절(−20%)']
+            order = ['익절(+5%)', '익절(시작가)', '익절(주간거래 +15%)', '익절(장전 +15%)', '익절(장후 +15%)', '만기(2일)', '손절(−20%)']
             rows_e = ''.join(f'<div class="row" style="padding:5px 0;border-top:1px solid {C["line"]}"><span>{k}</span><span><b>{EX[k]}건</b> <span style="color:{color_pct(EA.get(k, np.nan))};margin-left:8px">평균 {fmt_pct(EA.get(k, np.nan))}</span></span></div>' for k in order if k in EX)
             st.markdown(f'<div class="card" style="margin-top:6px;padding:12px 14px 8px"><div class="muted" style="margin-bottom:4px">어떻게 끝났나 (산 것 {SRJ.get("n_bought", 0)}건 · 종가가 한도보다 높아 안 사진 것 {SRJ.get("n_unfilled", 0)}건 · 건너뛴 것 {SRJ.get("n_skipped", 0)}건)</div>{rows_e}</div>', unsafe_allow_html=True)
             sd_ = SRJ.get('split_dep') or {}
@@ -522,7 +522,7 @@ elif view == '현황':
             st.markdown(f'<div class="muted" style="margin-top:8px">계산 방법: 그날 15:46 에 스캐너가 냈을 신호를 지금 코드로 다시 만들고(2026-10-26 뒤 실제 기록 97건과 전부 일치), 1분 가격으로 봇 규칙을 그대로 따라갔어요. '
                         f'종가 주문(한도 +{R.get("loc_cap", 0.03) * 100:.0f}%) → 다음 날부터 +{R.get("tp", 0.05) * 100:.0f}% 익절 · 본장 밖 +{R.get("ext_tp", 0.15) * 100:.0f}% · {R.get("sl", -0.2) * 100:.0f}% 손절(1분마다) · {R.get("hold", 2)}일째 15:40 만기. '
                         f'수수료는 한쪽 {R.get("fee", 0.0028) * 100:.2f}%(실제 계좌에서 잰 값), 급하게 팔 때는 현재가보다 {R.get("slip", 0.01) * 100:.0f}~{R.get("slip_sl", 0.015) * 100:.1f}% 불리하게, '
-                        f'지정가 매도는 그 가격 위에서 실제로 거래된 양만큼만 팔린 것으로 봤어요. 한국 낮 주간거래에서의 매도는 과거 가격 자료가 없어 뺐어요. '
+                        f'지정가 매도는 그 가격 위에서 실제로 거래된 양만큼만 팔린 것으로 봤어요. 한국 낮 주간거래에서의 매도는 그 시간대 거래소(Blue Ocean)의 기록으로 같은 방식으로 계산했어요. '
                         f'과거 결과이고 앞으로를 보장하지 않아요. · 계산 {SRJ.get("updated", "")}</div>', unsafe_allow_html=True)
 
             # 거래 목록
@@ -530,7 +530,7 @@ elif view == '현황':
                 b_ = SR[SR['status'].isin(['bought', 'holding'])].copy()
                 for c_ in ('acct_ret_pct', 'entry', 'acct_exit_px', 'qty', 'pnl', 'cost'):
                     b_[c_] = _num(b_[c_])
-                KK = {'tp': '익절', 'gap': '익절(시작가)', 'ext_pre': '장전 +15%', 'ext_after': '장후 +15%', 'sl': '손절', 'exp': '만기', 'exp_moc': '만기', 'holding': '보유 중'}
+                KK = {'tp': '익절', 'gap': '익절(시작가)', 'ext_pre': '장전 +15%', 'ext_after': '장후 +15%', 'ext_day': '주간거래 +15%', 'sl': '손절', 'exp': '만기', 'exp_moc': '만기', 'holding': '보유 중'}
                 with st.expander(f'시뮬레이션이 사고판 기록 ({len(b_)}건)', expanded=False):
                     t_ = pd.DataFrame({'산 날': b_['signal_date'].str[5:], '종목': b_['ticker'], '산 값': b_['entry'].map(lambda v: f'${v:,.2f}'),
                                        '판 때': b_['acct_exit_time'].str[5:16], '판 값': b_['acct_exit_px'].map(lambda v: '' if pd.isna(v) else f'${v:,.2f}'),

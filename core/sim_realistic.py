@@ -11,6 +11,7 @@
   15:46        그날 신호를 삼: 15:46 가격 ×1.03(센트 올림) 한도의 종가 주문. 종가가 한도보다 높으면 안 사짐.
                현금을 종목 수로 똑같이 나누고(1주 단위, 수량은 한도가 기준), 남는 돈으로 적게 담긴 종목부터 1주씩 더.
   16:09~17:00  장후: 보유 종목(방금 산 것 포함)에 +15% 지정가 매도(봇이 16:08 에 주문)
+  20:04~04:00  한국 낮 주간거래(여름에는 21:04 부터): +15% 지정가 매도(봇이 한국 10:03 에 주문)
   조기 마감일(13:00 폐장)에는 15:40 만기 매도도, 새 매수도 하지 않는다(봇이 '장이 닫혀 있음'으로 건너뜀).
 
 체결 가정 — 실제 계좌의 체결 65건과 하나씩 대조해서 정함 (2026-12-30)
@@ -22,7 +23,7 @@
     아니면 그 봉이 목표 위에서 끝났을 때만 체결.
   · 손절·만기처럼 바로 파는 주문: 현재가보다 SLIP(만기 1%) · SLIP×1.5(손절 1.5%) 불리하게 (실제 손절 3건 평균 1.4%).
   · 수수료·제비용: 한쪽 FEE 0.28% (실제 계좌 2026-12-11~12-23 에서 잰 값).
-  · 한국 낮 주간거래(20:00~04:00 ET)의 +15% 매도는 넣지 않는다 — 2026-12 이전은 그 시간대 가격 자료가 없다.
+  · 한국 낮 주간거래(한국 10:04 ~ 뉴욕 04:00)의 +15% 매도: 야간 거래소(Blue Ocean) 1분봉(Alpaca feed=boats)으로 같은 방식으로 판정.
   · 보유 중 액면분할·병합이 있으면 그 뒤 가격을 분할 전 기준으로 되돌려서 본다(가짜 급등·급락 방지).
   알려진 한계: 1분봉에는 100주 미만 거래가 가격에 안 잡힌다. 실제로는 그런 거래로 본장 밖 +15% 가 체결된 적이 있다(2026-12-18 BVC).
               → 본장 밖 매도는 실제보다 적게 잡히는 쪽이다.
@@ -41,6 +42,7 @@
 import os, sys, math, json, glob
 import numpy as np, pandas as pd
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 from kis import round_px
@@ -56,6 +58,8 @@ START_KRW = 1_000_000.0; USDKRW = 1350.0             # 100만 원 → 달러(주
 PRE0, PRE1 = 4 * 60 + 3, 9 * 60 + 30                 # 장전 +15% 주문이 살아 있는 시간(분): 04:03 ~ 09:30
 AFT0, AFT1 = 16 * 60 + 9, 17 * 60                    # 장후: 16:09 ~ 17:00 (한국투자 기본 애프터마켓이 한국 07:00 까지)
 T_BUY = 15 * 60 + 46; T_EXP = 15 * 60 + 40
+DAY_END = 4 * 60                                     # 주간거래 끝(뉴욕 04:00 = 한국 18:00, 서머타임 17:00)
+KST = timezone(timedelta(hours=9)); NY = ZoneInfo('America/New_York')
 WHY = {'held': '이미 보유 중', 'no_slot': '자리 없음(최대 10종목)', 'too_expensive': '나눈 금액으로 1주도 못 삼', 'no_cash': '살 돈 부족', 'no_price': '가격 없음'}
 
 
@@ -181,6 +185,13 @@ def through(h, lim):
     return h > lim + 1e-9
 
 
+def day_session_start(d):
+    """미국 거래일 d 로 넘어가는 밤의 주간거래: 봇이 한국 시간 d 일 10:03:40 에 +15% 주문 → 10:04 부터. 반환 (뉴욕 날짜, 분)
+    겨울(EST) 전날 20:04, 여름(EDT) 전날 21:04. 주문은 주간거래가 끝나는 뉴욕 04:00 에 사라진다."""
+    t = datetime(d.year, d.month, d.day, 10, 4, tzinfo=KST).astimezone(NY)
+    return t.date(), t.hour * 60 + t.minute
+
+
 def vol_above(h, l, v, lim):
     """그 분에 지정가 '위'에서 거래됐다고 볼 수 있는 양. 봉 전체가 지정가 이상이면 전부, 걸쳐 있으면 가격 폭에 비례, 딱 닿기만 했으면 0."""
     if not h > lim + 1e-9:
@@ -194,7 +205,7 @@ def position_path(bars, d0, avg, early=(), official_close=None, ext=True, slip=N
     """d0 종가에 avg 로 산 뒤 봇 규칙대로 언제·얼마에 팔리는지.
     반환 dict(time, px, kind, fills) 또는 None(자료 끝까지 하나도 안 팔림). fills: [(시각, 가격, 수량 비율, 종류)] — 비율의 합이 1 이면 다 팔린 것.
       time = 마지막 체결 시각, px = 체결가의 수량 가중 평균, kind = 가장 많이 팔린 종류, left = 아직 안 팔린 비율(자료 끝까지 보유 중이면 > 0)
-    kind: ext_after · ext_pre(본장 밖 +15%) · gap(시작가가 이미 +5% 위) · tp(+5%) · sl(−20%) · exp(15:40 만기) · exp_moc(만기, 종가)
+    kind: ext_after · ext_day · ext_pre(본장 밖 +15%: 장후 · 한국 낮 주간거래 · 장전) · gap(시작가가 이미 +5% 위) · tp(+5%) · sl(−20%) · exp(15:40 만기) · exp_moc(만기, 종가)
     qty: 보유 수량.
       없으면(None) 지정가 위에서 한 번이라도 거래되면 전부 팔린 것으로 본다(아주 작은 주문에 맞는 가정 — 실제 계좌와 대조할 때 씀).
       있으면 '지정가 위에서 거래된 양'만큼만 팔린다(나머지는 그 주문에 계속 걸려 있음). 큰 수량은 얇은 호가 한 번으로 다 안 팔린다.
@@ -220,18 +231,22 @@ def position_path(bars, d0, avg, early=(), official_close=None, ext=True, slip=N
             kinds[f[3]] = kinds.get(f[3], 0) + f[2]
         return dict(time=max(f[0] for f in fills), px=sum(f[1] * f[2] for f in fills) / w, kind=max(kinds, key=kinds.get), fills=fills, left=max(0.0, left / total))
 
-    def ext_fill(d, lo, hi, kind):
-        x = bars.day(d, lo, hi - 1) if ext else None
-        if x is None:
+    def ext_fill(segs, kind):
+        """본장 밖 한 시간대의 +15% 지정가. segs: [(날짜, 시작 분, 끝 분)] — 주간거래는 자정을 넘어서 두 토막"""
+        if not ext:
             return False
-        for j in range(len(x[0])):
-            if ext_strict and not x[4][j] >= xt - 1e-9:
+        for dd, lo, hi in segs:
+            x = bars.day(dd, lo, hi)
+            if x is None:
                 continue
-            if through(x[2][j], xt) and take(ts(d, x[0][j]), xt, kind, vol_above(x[2][j], x[3][j], x[5][j], xt)):
-                return True
+            for j in range(len(x[0])):
+                if ext_strict and not x[4][j] >= xt - 1e-9:
+                    continue
+                if through(x[2][j], xt) and take(ts(dd, x[0][j]), xt, kind, vol_above(x[2][j], x[3][j], x[5][j], xt)):
+                    return True
         return False
 
-    if ext_fill(d0, AFT0, AFT1, 'ext_after'):                 # 산 날 장후
+    if ext_fill([(d0, AFT0, AFT1 - 1)], 'ext_after'):         # 산 날 장후
         return done()
     last = max(bars.by) if bars.by else d0
     d = d0
@@ -239,7 +254,10 @@ def position_path(bars, d0, avg, early=(), official_close=None, ext=True, slip=N
         d = next_day(d)
         if d > last:
             return done()
-        if ext_fill(d, PRE0, PRE1, 'ext_pre'):                # 장전
+        pd_, lo = day_session_start(d)                        # 한국 낮 주간거래: 전날 저녁(한국 10:04) ~ 뉴욕 04:00
+        if ext_fill([(pd_, lo, 1439), (d, 0, DAY_END - 1)], 'ext_day'):
+            return done()
+        if ext_fill([(d, PRE0, PRE1 - 1)], 'ext_pre'):        # 장전
             return done()
         is_early = d.isoformat() in early
         expiring = trading_days_after(d0, d) >= MAX_HOLD and not is_early
@@ -272,7 +290,7 @@ def position_path(bars, d0, avg, early=(), official_close=None, ext=True, slip=N
                     take(ts(d, T_EXP), float(c[m][-1]) * (1 - slip), 'exp'); return done()
                 oc = (official_close or {}).get(d)                    # 15:40 전에 거래가 없었음 → 15:46 의 종가 매도
                 take(ts(d, 960), float(oc if oc else c[-1]), 'exp_moc'); return done()
-        if ext_fill(d, AFT0, AFT1, 'ext_after'):              # 장후
+        if ext_fill([(d, AFT0, AFT1 - 1)], 'ext_after'):      # 장후
             return done()
 
 
@@ -499,17 +517,17 @@ def fetch_overnight(signals):
 
 
 def merge_overnight(M, B):
-    """통합 시세(M)에 야간 거래소 봉(B)을 더한다. 야간 시간대(20:00~04:00)에 같은 분의 봉이 둘 다 있으면 통합 시세 것을 쓴다(2026-12 부터 통합 시세에도 야간이 들어옴)."""
+    """통합 시세(M)의 야간 시간대(20:00~04:00) 봉을 야간 거래소(Blue Ocean) 봉(B)으로 바꿔 넣는다.
+    2026-12 부터는 통합 시세에도 야간 봉이 있지만 다른 야간 거래소들의 거래가 섞여 있다(예: 2026-12-07 SDOT 통합 27만 주 / Blue Ocean 1.8만 주).
+    한국투자 주간거래 주문이 닿는 것이 확실한 곳은 Blue Ocean 이라, 전 기간을 같은 기준(Blue Ocean 만)으로 본다 — 적게 잡는 쪽."""
+    night = lambda t: ((t.dt.hour * 60 + t.dt.minute) >= 20 * 60) | ((t.dt.hour * 60 + t.dt.minute) < DAY_END)
+    if len(M):
+        M = M[~night(pd.to_datetime(M['t']))]
     if B is None or not len(B):
         return M
     B = B.copy(); B['t'] = pd.to_datetime(B['t'])
-    hm = B['t'].dt.hour * 60 + B['t'].dt.minute
-    B = B[(hm >= 20 * 60) | (hm < 4 * 60)]
-    if not len(M):
-        return B
-    key = set(zip(M['sym'], M['sd'], pd.to_datetime(M['t'])))
-    B = B[[k not in key for k in zip(B['sym'], B['sd'], B['t'])]]
-    return pd.concat([M, B[M.columns.intersection(B.columns)]], ignore_index=True)
+    B = B[night(B['t'])]
+    return pd.concat([M, B[[c for c in M.columns if c in B.columns]] if len(M.columns) else B], ignore_index=True)
 
 
 def fetch_inputs(signals):
@@ -550,7 +568,7 @@ def fetch_inputs(signals):
 
 
 # ─── 요약 ────────────────────────────────────────────────────────────────────
-KIND_KR = {'tp': '익절(+5%)', 'gap': '익절(시작가)', 'ext_pre': '익절(장전 +15%)', 'ext_after': '익절(장후 +15%)', 'sl': '손절(−20%)', 'exp': '만기(2일)', 'exp_moc': '만기(2일)', 'holding': '보유 중'}
+KIND_KR = {'tp': '익절(+5%)', 'gap': '익절(시작가)', 'ext_pre': '익절(장전 +15%)', 'ext_after': '익절(장후 +15%)', 'ext_day': '익절(주간거래 +15%)', 'sl': '손절(−20%)', 'exp': '만기(2일)', 'exp_moc': '만기(2일)', 'holding': '보유 중'}
 WORLD_KR = {'live': '지금 돌아가는 그대로(병합 직후 종목은 대부분 안 잡힘)', 'fix': '병합 직후 종목까지 전부 잡았다면', 'raw': '병합·분할에 기대는 신호는 전부 뺌'}
 
 
