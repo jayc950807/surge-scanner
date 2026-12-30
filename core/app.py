@@ -406,7 +406,7 @@ elif _rc is None and time.time() - st.session_state.get('recheck_at', 0) < 120:
     _rc_txt = ' · 화면만 다시 읽었어요. 계좌는 봇이 사고팔 때와 매일 마감 뒤 정리 때 자동으로 다시 확인돼요.'
 st.markdown(f'<div style="{S10m};margin:-4px 0 6px">계좌 확인(한국투자) {V.md(_chk) if _chk else "—"}{" · " + _age if _age else ""} · 마지막 신호 스캔 {V.md(scan_time[:16]) if scan_time != "—" else "—"}{_rc_txt}</div>', unsafe_allow_html=True)
 
-# 문제 알림: 최근 3일 봇 작업 실패 — 원인(로그) · 그때 들고 있던 종목(기록) · 그 뒤 같은 작업이 다시 성공했는지
+# 문제 알림: 최근 3일 봇 작업 실패 중 영향이 있을 수 있는 것만 — 원인(로그) · 그때 들고 있던 종목(기록) · 그 뒤 같은 작업이 다시 성공했는지
 _alerts = []; _serious = False
 for p_ in (HEALTH.get('problems') or [])[:6] if HEALTH else []:
     try:
@@ -418,6 +418,8 @@ for p_ in (HEALTH.get('problems') or [])[:6] if HEALTH else []:
     _c = {'failure': '실패', 'startup_failure': '시작 못 함', 'timed_out': '시간 초과'}.get(p_.get('conclusion'), p_.get('conclusion', ''))
     _held = held_at(p_['when_kst'])
     _buy_job = p_.get('workflow') == 'preclose_scan.yml'
+    if not _held and not _buy_job:                 # 걸 주문이 없던 때의 실패는 영향이 없으므로 화면에 띄우지 않는다(기록은 data/health.json 에 남음)
+        continue
     _imp = (f'그때 들고 있던 종목: {", ".join(_held)} → 그 시간대 매도 주문이 안 걸렸을 수 있어요' if _held else
             ('매수 단계라서 그날 신호가 있었다면 못 샀을 수 있어요' if _buy_job else '그때 들고 있던 종목이 없어서 걸 주문이 없었어요(영향 없음)'))
     _serious = _serious or bool(_held) or _buy_job
@@ -585,9 +587,9 @@ if view == '오늘':
                      f'<span style="font-size:12px;text-align:right;color:{C["sub"]}">{txt}</span></div>' for t, txt, _ in ev)
     st.markdown(f'<div class="card" style="padding:12px 14px 8px"><div style="{S10m};margin-bottom:4px">다음 일정 (한국 시간) — 봇이 스스로 해요</div>{rows_e}</div>', unsafe_allow_html=True)
 
-    # ── 최근 봇이 한 일 (미국 거래일 기준 최근 4일, 한국 시간으로 표시) ──
-    days = [d for d in D['sig_days'] if d >= '2026-10-26'][-4:][::-1]
-    blocks = ''
+    # ── 최근 봇이 한 일: 사고팔았거나 못 산 날만(최근 4일치), 접어 둔다 ──
+    days = [d for d in D['sig_days'] if d >= '2026-10-26'][-10:][::-1]
+    blocks = ''; n_days = 0
     for d in days:
         items = []
         sigs = sorted(tk for (dd, tk) in SIG if dd == d)
@@ -607,15 +609,18 @@ if view == '오늘':
                         items.append(f'<span style="color:{GC.get(V.group_of(s_["kind"]), C["text"])}">매도</span> {t["sym"]} {s_["qty"]}주 × {px(s_["px"])} · {s_["kind"]} <span style="{S10m}">{V.md(s_["kr"])} 주문</span>')
             elif str(t['sell_date']) == d:
                 items.append(f'매도 {t["sym"]} {px(t["sell_px"])} · {t["kind"]} (추정)')
+        if not items or n_days >= 4:                  # 아무 일 없던 날은 건너뜀
+            continue
+        n_days += 1
         dayreason = {r.date: r.reason for r in SK.itertuples() if r.ticker == '*'}.get(d, '') if not SK.empty else ''
         head = ('마감 전 신호 없음' if not sigs else f'마감 전 신호 {len(sigs)}개({", ".join(sigs)})') + (f' — {dayreason}' if dayreason else '')
         items.insert(0, f'<span style="{S12}">{head}</span>')
-        if len(items) == 1:
-            items.append(f'<span style="{S12}">사고판 것 없음</span>')
         k = V.kr_of_us_close(d)
         blocks += (f'<div style="padding:8px 0;border-top:1px solid {C["line"]}"><div style="{S10m}">한국 {k.month}/{k.day}({V.WD[k.weekday()]}) 새벽 마감분 <span style="font-size:10px">· 미국 {int(d[5:7])}/{int(d[8:10])}</span></div>'
                    + ''.join(f'<div style="font-size:12px;padding-top:3px">{x}</div>' for x in items) + '</div>')
-    st.markdown(f'<div class="card" style="padding:12px 14px 8px"><div style="{S10m};margin-bottom:2px">최근 봇이 한 일</div>{blocks}</div>', unsafe_allow_html=True)
+    if blocks:
+        with st.expander('최근 봇이 한 일 (사고판 날만)', expanded=False):
+            st.markdown(f'<div class="card" style="padding:4px 14px 8px">{blocks}</div>', unsafe_allow_html=True)
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -627,6 +632,7 @@ elif view == '현황':
         else:
             account_card(detail=True)
             ER = eq_rows()
+            risk_html = ''; strat_html = ''
             # ── 계좌 그래프: 실제 잔고 + 넣은 돈(계단) + (고르면) 같은 돈을 지금 규칙으로 굴렸다면 ──
             if len(ER) >= 2 and not np.isnan(PRIN0):
                 g = pd.DataFrame(ER, columns=['date', 'equity'])
@@ -674,9 +680,9 @@ elif view == '현황':
                     lab = ('돈을 더 넣기 전' if i_ == 0 and len(pr) > 1 else ('돈을 더 넣은 뒤' if len(pr) > 1 else '전체 기간'))
                     rk += (f'<div class="row" style="padding:5px 0;border-top:1px solid {C["line"]}"><span style="{S12}">{lab} <span style="font-size:10px">{int(p_["start"][5:7])}/{int(p_["start"][8:10])}~{int(p_["end"][5:7])}/{int(p_["end"][8:10])}</span></span>'
                            f'<span style="font-size:12px">${p_["start_usd"]:,.2f} → ${p_["end_usd"]:,.2f} <b style="color:{color_pct(p_["pct"])}">{fmt_pct(p_["pct"])}</b></span></div>')
-                st.markdown(f'<div class="card" style="padding:12px 14px 8px"><div style="{S10m};margin-bottom:2px">흔들린 정도 (날짜는 미국 기준)</div>{rk}'
+                risk_html = (f'<div class="card" style="padding:4px 14px 8px"><div style="{S10m};margin-bottom:2px">날짜는 미국 기준</div>{rk}'
                             f'<div style="{S10m};margin-top:6px">번 돈(달러)은 돈이 많이 들어가 있던 때의 결과가 크게 반영돼요. 그래서 구간을 나눠서도 보여 드려요. '
-                            f'날짜별 금액은 봇이 하루 한 번 남긴 잔고 기록이에요(체결 내역으로 다시 계산한 현금과 $1 안팎으로 맞아요). 오늘 값은 한국투자에서 바로 읽은 값.</div></div>', unsafe_allow_html=True)
+                            f'날짜별 금액은 봇이 하루 한 번 남긴 잔고 기록이에요(체결 내역으로 다시 계산한 현금과 $1 안팎으로 맞아요). 오늘 값은 한국투자에서 바로 읽은 값.</div></div>')
             holdings_card()
             # ── 끝난 거래: 어떻게 끝났나 · 전략별 (겹치지 않게 나눠서 합이 맞게) ──
             if DONE:
@@ -698,8 +704,8 @@ elif view == '현황':
                     if xs:
                         rows_s += sumline('　' + b_, xs)
                 est_n = sum(1 for t in DONE if t['est'])
+                strat_html = f'<div class="card" style="padding:4px 14px 6px"><div style="{S10m};margin-bottom:4px">한 거래는 한 곳에만 들어가요 · 판 돈 − 산 돈</div>{rows_s}</div>'
                 st.markdown(f'<div class="card" style="padding:14px 14px 6px"><div style="{S10m};margin-bottom:6px">끝난 거래 — 판 돈 − 산 돈 (수수료 빼기 전)</div>{rows_r}'
-                            f'<div style="{S10m};margin:10px 0 4px">어떤 신호였나 (한 거래는 한 곳에만 들어가요)</div>{rows_s}'
                             f'<div style="{S10m};margin:8px 0 4px">결과 이름은 한국투자 체결 내역의 주문 시각·주문가로 정해요. 줄마다 센트로 반올림해서 줄의 합이 전체와 1~2센트 다를 수 있어요.{" 아직 체결 내역이 안 붙은 " + str(est_n) + "건은 가격으로 추정했어요." if est_n else ""}</div></div>', unsafe_allow_html=True)
                 # ── 사고판 기록: 거르기 + 10건씩 ──
                 f1, f2 = st.columns([3, 2])
@@ -714,8 +720,15 @@ elif view == '현황':
                 # ── 한 거래 자세히 ──
                 opts = {f'{(V.md(t["sell_kr"]) if t["sell_kr"] else str(t["sell_date"])[5:])} {t["sym"]} {fmt_pct(t["ret"])} {t["kind"]}': t for t in lst}
                 if opts:
-                    sel = st.selectbox('거래 자세히 보기', list(opts), index=0, key='tr_detail')
-                    trade_detail(opts[sel])
+                    with st.expander('거래 한 건 자세히 보기', expanded=False):
+                        sel = st.selectbox('거래 자세히 보기', list(opts), index=0, key='tr_detail', label_visibility='collapsed')
+                        trade_detail(opts[sel])
+            if risk_html:
+                with st.expander('흔들린 정도 · 한 종목 쏠림', expanded=False):
+                    st.markdown(risk_html, unsafe_allow_html=True)
+            if strat_html:
+                with st.expander('어떤 신호였나 (전략별)', expanded=False):
+                    st.markdown(strat_html, unsafe_allow_html=True)
             # ── 신호가 있었는데 못 산 것 ──
             if MISSED:
                 with st.expander(f'신호가 있었는데 못 산 것 ({len(MISSED)}건) — 이유', expanded=False):
@@ -757,8 +770,9 @@ elif view == '현황':
             if 'fix' in W and SRJ.get('world') != 'fix':
                 v = float(W['fix']['final_krw'])
                 rows_a += f'<div class="row" style="padding:5px 0;border-top:1px solid {C["line"]}"><span style="color:{C["sub"]};font-size:12px">주식 병합(역분할) 직후 종목 신호까지 전부 샀다면</span><b style="color:{color_pct(v - 1_000_000)};white-space:nowrap;margin-left:10px">{man(v)}</b></div>'
-            st.markdown(f'<div class="card" style="margin-top:10px;padding:12px 14px 8px"><div class="muted" style="margin-bottom:4px">조건이 달랐다면 (같은 신호 · 같은 규칙)</div>{rows_a}'
-                        f'<div style="{S10m};margin-top:6px">위의 {man(fin)}은 "100만 원 규모"로 계산한 값이에요. 계좌가 커지면 한 종목에 1,000주 넘게 들어가서, 거래가 적은 종목은 목표가에 다 못 팔아요.</div></div>', unsafe_allow_html=True)
+            with st.expander('조건이 달랐다면', expanded=False):
+                st.markdown(f'<div class="card" style="padding:4px 14px 8px"><div class="muted" style="margin-bottom:4px">같은 신호 · 같은 규칙</div>{rows_a}'
+                            f'<div style="{S10m};margin-top:6px">위의 {man(fin)}은 "100만 원 규모"로 계산한 값이에요. 계좌가 커지면 한 종목에 1,000주 넘게 들어가서, 거래가 적은 종목은 목표가에 다 못 팔아요.</div></div>', unsafe_allow_html=True)
 
             # 실제 계좌 기록과 맞춰 본 결과 (계산할 때마다 다시 대조한 값)
             FD = SRJ.get('fidelity') or {}
@@ -774,8 +788,9 @@ elif view == '현황':
                     _d, _t = m_['key'].split('|')
                     fd += (f'<div style="{S10m};padding:2px 0 4px">· {_t} — 미국 {int(m_["when"][5:7])}/{int(m_["when"][8:10])} {m_["when"][11:16]}에 목표가 {px(m_["target"])} 위({px(m_["high"])})에서 {m_["vol"]:,}주 거래가 있었지만 '
                            f'실제 주문은 안 팔렸고 {m_["real"]}({fmt_pct(m_["real_pct"])})로 끝났어요. 시뮬레이션은 이런 때 팔린 것으로 계산해요.</div>')
-                st.markdown(f'<div class="card" style="margin-top:10px;padding:12px 14px 8px"><div class="muted" style="margin-bottom:4px">실제 계좌 기록과 맞춰 본 결과</div>{fd}'
-                            f'<div style="{S10m};margin-top:6px">매도 쪽은 1분 가격 기록으로 판단해서, 거래소 밖에서 따로 체결된 거래까지 "팔 수 있었다"로 보는 경우가 있어요. 그만큼 실제보다 좋게 나올 수 있어요.</div></div>', unsafe_allow_html=True)
+                with st.expander('실제 계좌 기록과 맞춰 본 결과', expanded=False):
+                    st.markdown(f'<div class="card" style="padding:4px 14px 8px">{fd}'
+                                f'<div style="{S10m};margin-top:6px">매도 쪽은 1분 가격 기록으로 판단해서, 거래소 밖에서 따로 체결된 거래까지 "팔 수 있었다"로 보는 경우가 있어요. 그만큼 실제보다 좋게 나올 수 있어요.</div></div>', unsafe_allow_html=True)
 
             # 잔고 그래프
             cur = pd.DataFrame({'date': pd.to_datetime(SE['date'], errors='coerce'), 'equity': _num(SE['equity_krw'])}).dropna()
