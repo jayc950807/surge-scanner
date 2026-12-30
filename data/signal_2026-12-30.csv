@@ -1,2 +1,5 @@
 strategy,ticker,date,scan_time,scan_type,price_1530,price,rsi7,intraday,consec_down,dist_low5,ret1d,ret3d,avg_vol20,tp_price,sl_price
 3,HOST,2026-12-30,05:46 KST,preclose,1.82,1.82,22.8,23.3,7,1.11,-15.7,-23.2,83556,1.91,1.46
+1,MIRA,2026-12-30,08:36 KST,afterclose,,2.29,8.8,22.3,6,4.07,-17.9,-25.2,407566,2.4,1.83
+1,NIPG,2026-12-30,08:36 KST,afterclose,,1.04,19.5,46.1,6,1.96,-10.3,-21.8,15323,1.09,0.83
+3,NIPG,2026-12-30,08:36 KST,afterclose,,1.04,19.5,46.1,6,1.96,-10.3,-21.8,15323,1.09,0.83
