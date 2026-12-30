@@ -1,0 +1,14 @@
+{
+ "stck_sll_amt_smtl": "1940.9319",
+ "stck_buy_amt_smtl": "1895.8998",
+ "smtl_fee1": "5.72000000",
+ "excc_dfrm_amt": "45.03210",
+ "ovrs_rlzt_pfls_tot_amt": "39.31210",
+ "tot_pftrt": "2.07400000",
+ "rows": 66,
+ "sum_pnl": 39.31,
+ "sum_cost": 5.72,
+ "sum_buy": 1895.9,
+ "sum_sell": 1940.93,
+ "checked_kst": "2026-12-30 16:15"
+}
