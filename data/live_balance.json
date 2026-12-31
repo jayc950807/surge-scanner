@@ -1,12 +1,26 @@
 {
- "checked_kst": "2026-12-30 17:09",
+ "checked_kst": "2026-12-31 10:29",
  "usd_cash": 268.27,
- "usdkrw": 1332.8,
- "krw_total": 357552.0,
+ "usdkrw": 1334.8,
+ "krw_total": 357207.0,
  "krw_cash": 2.0,
- "usd_orderable": 266.8,
- "usd_orderable_raw": 268.27,
- "holdings": [],
- "usd_stock": 0,
- "open_orders": []
+ "usd_orderable": 1.2,
+ "usd_orderable_raw": 1.21,
+ "holdings": [
+  {
+   "symbol": "HOST",
+   "qty": 144,
+   "avg": 1.85,
+   "price": 1.85
+  }
+ ],
+ "usd_stock": 266.4,
+ "open_orders": [
+  {
+   "symbol": "HOST",
+   "side": "sell",
+   "qty": 144,
+   "price": 2.13
+  }
+ ]
 }

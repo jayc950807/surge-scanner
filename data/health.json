@@ -1,5 +1,5 @@
 {
- "checked_kst": "2026-12-30 17:09",
+ "checked_kst": "2026-12-31 10:29",
  "days": 4,
  "problems": [
   {
@@ -26,11 +26,11 @@
   }
  ],
  "last_ok": {
-  "preclose_scan.yml": "2026-12-30 07:36",
-  "bot_monitor.yml": "2026-12-30 05:18",
-  "bot_ext.yml": "2026-12-30 10:03",
-  "scan.yml": "2026-12-30 12:32",
-  "scheduler.yml": "2026-12-30 16:49"
+  "preclose_scan.yml": "2026-12-31 07:41",
+  "bot_monitor.yml": "2026-12-31 05:18",
+  "bot_ext.yml": "2026-12-31 06:08",
+  "scan.yml": "2026-12-31 10:09",
+  "scheduler.yml": "2026-12-31 05:11"
  },
  "names": {
   "preclose_scan.yml": "마감 전 신호 확인·매수",

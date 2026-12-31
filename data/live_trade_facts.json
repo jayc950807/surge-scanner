@@ -2477,5 +2477,28 @@
 "ret_pct": 4.39,
 "net_pct": 3.87,
 "kind": "익절 +5%"
+},
+"2026-12-30|HOST": {
+"order_date": "2026-12-30",
+"symbol": "HOST",
+"qty": 144,
+"buy_px": 1.85,
+"buy_amt": 266.4,
+"buy_fee": 0.666,
+"buy": [
+{
+"kr": "2026-12-31 05:46",
+"et": "2026-12-30 15:46",
+"qty": 144,
+"px": 1.85,
+"cap": 1.85,
+"media": "OpenAPI"
+}
+],
+"sell": [],
+"sold": 0,
+"sell_amt": 0.0,
+"sell_cost": 0.0,
+"closed": false
 }
 }
