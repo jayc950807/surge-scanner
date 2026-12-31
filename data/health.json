@@ -1,5 +1,5 @@
 {
- "checked_kst": "2026-12-31 11:15",
+ "checked_kst": "2026-12-31 11:55",
  "days": 4,
  "problems": [
   {
@@ -40,8 +40,8 @@
   "preclose_scan.yml": "2026-12-31 07:41",
   "bot_monitor.yml": "2026-12-31 05:18",
   "bot_ext.yml": "2026-12-31 06:08",
-  "scan.yml": "2026-12-31 10:55",
-  "scheduler.yml": "2026-12-31 05:11"
+  "scan.yml": "2026-12-31 11:51",
+  "scheduler.yml": "2026-12-31 05:40"
  },
  "names": {
   "preclose_scan.yml": "마감 전 신호 확인·매수",
