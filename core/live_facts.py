@@ -215,6 +215,20 @@ def trade_facts(df, rz):
     return out
 
 
+def true_cash(bal):
+    """지금 실제 현금(달러)과 그 근거. 달러 예수금(frcr_dncl_amt_2)은 결제(T+1) 전의 매수·매도가 반영되지 않는다 —
+    산 날에는 이미 쓴 돈이 예수금에 그대로 남아 현금과 주식이 이중으로 잡힌다(2026-12-31 HOST: 예수금 268.27 + 주식 266.40 = 534.67 로 잘못 표시됐다).
+    한국투자가 계산한 총자산(원) ÷ 고시 환율 − 주식 평가액 과 견주어, 어긋나면(결제 전 거래가 있음) 그 값을 현금으로 쓴다.
+    그날 실제 값: 357,207원 ÷ 1,334.8 − 266.40 = 1.21 = 주문가능 외화금액(1.21) = 268.27 − 266.40 − 매수 수수료 0.67."""
+    dncl = bal.get('usd_cash') or 0.0; stock = bal.get('usd_stock') or 0.0
+    kt, fx = bal.get('krw_total'), bal.get('usdkrw')
+    if kt and fx:
+        implied = kt / fx - stock
+        if abs(implied - dncl) > max(0.5, 0.002 * kt / fx):
+            return max(round(implied, 2), 0.0), '총자산 기준(결제 전 거래 있음)'
+    return dncl, '예수금'
+
+
 def summary(bal, df, rz, tot, facts):
     """계좌 요약 — 전부 한국투자 원본에서: 지금 잔고, 판 돈 − 산 돈, 수수료, 번 돈, 넣은 돈(= 지금 잔고 − 번 돈)."""
     buys = float(df.loc[df['side'] == 'buy', 'amount'].sum()); sells = float(df.loc[df['side'] == 'sell', 'amount'].sum())
@@ -224,14 +238,15 @@ def summary(bal, df, rz, tot, facts):
     sell_cost = float(rz['cost'].sum()) if rz is not None and len(rz) else 0.0
     buy_fee = buys * BUY_FEE
     open_cost = sum(h['qty'] * h['avg'] for h in bal.get('holdings', []))
-    cash = bal.get('usd_cash') or 0.0; stock = bal.get('usd_stock') or 0.0
+    (cash, cash_basis), stock = true_cash(bal), bal.get('usd_stock') or 0.0
     unreal = stock - open_cost
     net = (sells - buys + open_cost) - sell_cost - buy_fee + unreal          # 끝난 거래의 (판 돈 − 산 돈) − 수수료 + 들고 있는 것의 평가손익
     return dict(usd_total=round(cash + stock, 2), usd_cash=round(cash, 2), usd_stock=round(stock, 2), krw_total=bal.get('krw_total'), usdkrw=bal.get('usdkrw'),
                 usd_orderable=bal.get('usd_orderable'), n_closed=len(closed), n_open=len(open_), buy_sum=round(buys, 2), sell_sum=round(sells, 2),
                 gross_closed=round(gross, 2), kis_gross=float(tot.get('excc_dfrm_amt') or 0) if tot else None, sell_cost=round(sell_cost, 2), buy_fee=round(buy_fee, 2),
                 unrealized=round(unreal, 2), net_pnl=round(net, 2), principal=round(cash + stock - net, 2),
-                net_pct=round(net / (cash + stock - net) * 100, 2) if cash + stock - net > 0 else None, checked_kst=bal.get('checked_kst'))
+                net_pct=round(net / (cash + stock - net) * 100, 2) if cash + stock - net > 0 else None, checked_kst=bal.get('checked_kst'),
+                usd_deposit=bal.get('usd_cash'), cash_basis=cash_basis)
 
 
 def equity_log(bal, sm):
@@ -368,6 +383,8 @@ def rebuild_offline():
     sm = summary(bal, df, rz, tot, facts)
     sm['checked_kst'] = old.get('checked_kst', sm.get('checked_kst'))      # 계좌를 본 시각은 그대로(지금 새로 본 것이 아니므로)
     json.dump(sm, open(SUMMARY, 'w'), ensure_ascii=False, indent=1)
+    if '--equity' in sys.argv:                               # 오늘 날짜의 잔고 줄도 고친 요약으로 다시 적는다(요약 계산을 고쳤을 때만)
+        equity_log(bal, sm)
     print(f"다시 만듦(조회 없음): 거래 {len(facts)}건 · 판 돈−산 돈 ${sm['gross_closed']} · 번 돈 ${sm['net_pnl']} · 넣은 돈 ${sm['principal']}")
     return facts, sm
 

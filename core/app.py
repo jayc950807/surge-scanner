@@ -257,6 +257,8 @@ def build_trades():
     if LT.empty:
         return out
     det = {(r.order_date, r.symbol): r for r in DET.itertuples()} if not DET.empty else {}
+    bal_px = {h['symbol']: h for h in (BAL.get('holdings') or [])} if BAL else {}
+    fresh_bal = bool(BAL) and (BAL.get('checked_kst') or '') >= (D['stamp'] or '')
     for r in LT.itertuples():
         if r.status in ('unfilled', 'ordered'):            # ordered = 주문만 낸 상태(체결 결과가 아직 기록 안 됨) → 아래 PENDING 으로 따로 보여 준다
             continue
@@ -280,6 +282,10 @@ def build_trades():
             t.update(gross=g, ret=_num(pd.Series([r.ret_pct])).iloc[0], kind=k, group=k)
         if not closed:
             t.update(value=_num(pd.Series([r.value_usd])).iloc[0], upnl=_num(pd.Series([r.pnl_usd])).iloc[0], cur=_num(pd.Series([r.cur_pct])).iloc[0], kind='', group='')
+            h = bal_px.get(r.symbol)
+            if ok and fresh_bal and h and h.get('price') and not np.isnan(t['qty']):      # 잔고 대조가 봇 기록보다 새로우면 한국투자 잔고의 평가 가격으로(계좌 칸의 '주식'과 같은 값)
+                v_ = t['qty'] * float(h['price'])
+                t.update(value=v_, upnl=v_ - t['qty'] * t['buy_px'], cur=(float(h['price']) / t['buy_px'] - 1) * 100)
         out.append(t)
     return out
 
@@ -317,8 +323,12 @@ STALE = bool(SUM) and any(t['est'] for t in TR)
 
 def acct_now():
     if SUM and not STALE:
-        return dict(src='kis', when=SUM.get('checked_kst', ''), total=float(SUM['usd_total']), cash=float(SUM['usd_cash']), stock=float(SUM['usd_stock']),
-                    krw_total=SUM.get('krw_total'), fx=FXR, net=float(SUM['net_pnl']), orderable=float(SUM.get('usd_orderable') or 0))
+        a = dict(src='kis', when=SUM.get('checked_kst', ''), total=float(SUM['usd_total']), cash=float(SUM['usd_cash']), stock=float(SUM['usd_stock']),
+                 krw_total=SUM.get('krw_total'), fx=FXR, net=float(SUM['net_pnl']), orderable=float(SUM.get('usd_orderable') or 0), repriced='')
+        hv = sum((t['value'] if not np.isnan(t.get('value', np.nan)) else t['qty'] * t['buy_px']) for t in HOLD)
+        if HOLD and abs(hv - a['stock']) > 0.005:              # 대조 뒤에 봇이 시세만 다시 읽었다 → 주식·합계·번 돈을 그 시세로(현금·넣은 돈은 그대로)
+            a.update(total=a['cash'] + hv, net=a['net'] + (hv - a['stock']), stock=hv, krw_total=None, repriced=D['stamp'] or '')
+        return a
     ac = D['AC']
     if ac.empty:
         return None
@@ -332,7 +342,7 @@ def acct_now():
     stock = sum((t['value'] if not np.isnan(t.get('value', np.nan)) else t['qty'] * t['buy_px']) for t in HOLD)
     total = cash + stock
     return dict(src='bot', when=D['stamp'], total=total, cash=cash, stock=stock, krw_total=None, fx=fx if not np.isnan(fx) else FXR,
-                net=total - PRIN if not np.isnan(PRIN) else np.nan, orderable=cash_o)
+                net=total - PRIN if not np.isnan(PRIN) else np.nan, orderable=cash_o, repriced='')
 
 
 ACC = acct_now()
@@ -482,7 +492,8 @@ def account_card(detail=False):
     stock_w = won(stock); cash_w = f'{kt - stock * FXR:,.0f}원' if (kt and not np.isnan(FXR)) else won(cash)
     pct = net / PRIN * 100 if PRIN and not np.isnan(net) else np.nan
     sgn = lambda v: '+' if v > 0 else ('−' if v < 0 else '')
-    src = f'봇의 마지막 기록 · {V.md(ACC["when"])}' if bot else f'한국투자 값 그대로 · {V.md(ACC["when"])} 확인'
+    src = (f'봇의 마지막 기록 · {V.md(ACC["when"])}' if bot else
+           (f'한국투자 값 · 주식 시세는 {V.md(ACC["repriced"])}' if ACC['repriced'] else f'한국투자 값 그대로 · {V.md(ACC["when"])} 확인'))
     body = (f'<div class="card" style="padding:16px 16px 14px">'
             f'<div style="{S12}">내 계좌 <span style="font-size:10px">· {src}</span></div>'
             f'<div style="margin-top:4px"><span style="{S14}">${tot:,.2f}</span><span style="{S12};margin-left:6px">{tot_w}</span></div>'
@@ -495,7 +506,7 @@ def account_card(detail=False):
                  f'<div><span style="{S14};color:{color_pct(net)}">{sgn(net)}${abs(net):,.2f} ({fmt_pct(pct)})</span>'
                  f'<span style="{S12};margin-left:6px;color:{color_pct(net)}">{won(net, sign=True)}</span></div>')
         if detail and not bot:
-            fee = float(SUM['sell_cost']) + float(SUM['buy_fee']); g = float(SUM['gross_closed']); un = float(SUM.get('unrealized') or 0)
+            fee = float(SUM['sell_cost']) + float(SUM['buy_fee']); g = float(SUM['gross_closed']); un = float(SUM.get('unrealized') or 0) + (stock - float(SUM['usd_stock']))
             rowf = lambda a, b, c_=C['text']: f'<div class="row" style="padding:4px 0"><span style="{S12}">{a}</span><b style="font-size:12px;color:{c_}">{b}</b></div>'
             body += (f'<div style="margin-top:8px;padding-top:6px;border-top:1px dashed {C["line"]}">'
                      + rowf(f'끝난 거래 {SUM.get("n_closed", 0)}건: 판 돈 − 산 돈', usd(g), color_pct(g))
@@ -510,7 +521,7 @@ def account_card(detail=False):
         body += (f'<div style="{S10m};margin-top:8px">봇이 한국투자에서 마지막으로 읽은 값이에요(주식 = 그때 시세 × 수량, 현금 = 주문가능금액을 예수금 기준으로 맞춘 값). '
                  f'원화는 그때 환율({FXR:,.1f}원)로 바꾼 값. 주문에 바로 쓸 수 있는 돈은 ${ACC["orderable"]:,.2f}.</div></div>')
     else:
-        body += (f'<div style="{S10m};margin-top:8px">원화 총액은 한국투자가 계산한 값, 나머지 원화는 한국투자 고시 환율({FXR:,.1f}원)로 바꾼 값이에요. '
+        body += (f'<div style="{S10m};margin-top:8px">{"원화는" if ACC["repriced"] else "원화 총액은 한국투자가 계산한 값, 나머지 원화는"} 한국투자 고시 환율({FXR:,.1f}원)로 바꾼 값이에요. '
                  f'주문에 바로 쓸 수 있는 돈은 ${ACC["orderable"]:,.2f}(수수료 몫을 뺀 값).</div></div>')
     st.markdown(body, unsafe_allow_html=True)
 

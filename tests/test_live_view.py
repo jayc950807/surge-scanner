@@ -122,3 +122,29 @@ def test_parse_preclose_log():
     assert day == '2026-11-18' and ordered == ['JMIA']
     assert [(t, w) for t, w, _ in rows] == [('HY', '종목 수로 나눈 돈으로 1주도 살 수 없어서'), ('UP', '보유 종목 수가 꽉 차서(최대 10종목)'), ('LNZA', '이미 들고 있어서')]
     assert H.parse_preclose_log('상관없는 로그') == (None, [], [])
+
+
+# ─── 현금: 결제(T+1) 전 거래가 있는 날 예수금을 그대로 쓰면 현금·주식이 이중으로 잡힌다 ──────
+def test_true_cash_on_unsettled_days():
+    # 실제 값(2026-12-31 10:29, HOST 144주를 산 다음 날 아침): 예수금 268.27 이 그대로 남아 있었다
+    bal = dict(usd_cash=268.27, usd_stock=266.40, krw_total=357207.0, usdkrw=1334.8)
+    cash, basis = LF.true_cash(bal)
+    assert cash == 1.21 and '총자산' in basis                       # = 주문가능 외화금액 1.21 = 268.27 − 266.40 − 수수료 0.67
+    # 보유·미결제가 없던 날(2026-12-30 17:09): 예수금 그대로
+    assert LF.true_cash(dict(usd_cash=268.27, usd_stock=0, krw_total=357552.0, usdkrw=1332.8)) == (268.27, '예수금')
+    # 판 날(대금이 아직 예수금에 안 들어옴): 총자산 기준으로 판 돈이 현금에 잡힌다
+    cash, basis = LF.true_cash(dict(usd_cash=1.21, usd_stock=0, krw_total=400000.0, usdkrw=1300.0))
+    assert round(cash, 2) == 307.69 and '총자산' in basis
+    # 환율·총자산 값이 없으면 예수금
+    assert LF.true_cash(dict(usd_cash=10.0, usd_stock=5.0)) == (10.0, '예수금')
+
+
+def test_summary_total_not_double_counted():
+    import pandas as pd
+    bal = dict(usd_cash=268.27, usd_stock=266.40, krw_total=357207.0, usdkrw=1334.8, usd_orderable=1.2, holdings=[dict(symbol='HOST', qty=144, avg=1.85, price=1.85)], checked_kst='2026-12-31 10:29')
+    df = pd.DataFrame([dict(side='buy', amount=1895.90), dict(side='sell', amount=1940.93), dict(side='buy', amount=266.40)])
+    rz = pd.DataFrame([dict(cost=5.72)])
+    sm = LF.summary(bal, df, rz, {'excc_dfrm_amt': '45.0321'}, {'a': dict(closed=True, gross=45.03), 'b': dict(closed=False)})
+    assert sm['usd_total'] == 267.61 and sm['usd_cash'] == 1.21 and sm['usd_stock'] == 266.40
+    assert abs(sm['principal'] - 233.70) < 0.02 and abs(sm['net_pnl'] - 33.90) < 0.02      # 넣은 돈은 매수 전(233.70)과 같아야 한다 — 주식을 샀다고 넣은 돈이 늘지 않는다
+    assert sm['usd_deposit'] == 268.27

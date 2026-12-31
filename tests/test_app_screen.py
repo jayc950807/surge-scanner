@@ -43,6 +43,9 @@ def raw():
     buys = float((fl[fl.side == 'buy'].qty * fl[fl.side == 'buy'].price).sum()); sells = float((fl[fl.side == 'sell'].qty * fl[fl.side == 'sell'].price).sum())
     open_cost = sum(h['qty'] * h['avg'] for h in bal.get('holdings', []))
     cash = float(bal['usd_cash']); stock = float(bal.get('usd_stock') or 0)
+    kt, fx = bal.get('krw_total'), bal.get('usdkrw')
+    if kt and fx and abs(kt / fx - stock - cash) > max(0.5, 0.002 * kt / fx):      # 결제 전 거래가 있는 날: 예수금에는 이미 쓴 돈이 남아 있다 → 한국투자 총자산 기준
+        cash = round(kt / fx - stock, 2)
     gross = sells - (buys - open_cost); cost = float(rz.cost.sum()); fee = buys * 0.0025
     net = gross - cost - fee + (stock - open_cost)
     # 대조 요약(체결 내역 기준)보다 새로운 매매가 봇 기록에 있나 — 있으면 계좌 칸은 봇의 마지막 기록으로 그려진다(test_account_card_follows_bot_record_when_newer 가 검사)
@@ -170,3 +173,38 @@ def test_account_card_follows_bot_record_when_newer(tmp_path):
     assert f'${21 + cash:,.2f}' in t                                          # 합계 = 주식 + 현금
     assert re.search(r'지금 계좌의 8\d%가 주식 1종목에 들어가 있어요', t)
     assert '계좌 확인(한국투자) 1/3 10:00' in t                               # 머리말의 확인 시각도 봇 기록 시각
+
+
+def test_account_stock_always_equals_holdings_shown(tmp_path):
+    """대조 요약에 같은 보유 종목이 있어도, 그 뒤에 봇이 시세를 다시 읽었으면 계좌 칸의 '주식'은 보유 종목 칸의 평가 금액과 같아야 한다."""
+    _copy_data(tmp_path)
+    lt = pd.read_csv(tmp_path / 'data/live_trades.csv', dtype=str, keep_default_na=False)
+    lt = lt[~lt['status'].isin(['holding', 'ordered'])]
+    new = {c: '' for c in lt.columns}
+    new.update(order_date='2030-01-02', symbol='TESTX', status='holding', buy_date='2030-01-02', buy_px='2.0000', qty='10', buy_usd='20.00', value_usd='21.00', pnl_usd='1.00', cur_pct='5.00', updated='2030-01-02')
+    pd.concat([lt, pd.DataFrame([new])], ignore_index=True).to_csv(tmp_path / 'data/live_trades.csv', index=False)
+    F = json.load(open(tmp_path / 'data/live_trade_facts.json')); F = {k: v for k, v in F.items() if v.get('closed')}
+    F['2030-01-02|TESTX'] = dict(order_date='2030-01-02', symbol='TESTX', qty=10, buy_px=2.0, buy_amt=20.0, buy_fee=0.05, closed=False, sell=[], sold=0, sell_amt=0.0, sell_cost=0.0,
+                                 buy=[dict(kr='2030-01-03 05:46', et='2030-01-02 15:46', qty=10, px=2.0, cap=2.06, media='OpenAPI')])
+    json.dump(F, open(tmp_path / 'data/live_trade_facts.json', 'w'), ensure_ascii=False)
+    S = json.load(open(tmp_path / 'data/live_summary.json'))
+    S.update(usd_total=25.0, usd_cash=5.0, usd_stock=20.0, n_open=1, unrealized=0.0, net_pnl=3.0, principal=22.0, krw_total=32500.0, usdkrw=1300.0, checked_kst='2030-01-03 06:30')
+    json.dump(S, open(tmp_path / 'data/live_summary.json', 'w'))
+    B = json.load(open(tmp_path / 'data/live_balance.json')); B.update(checked_kst='2030-01-03 06:30', holdings=[dict(symbol='TESTX', qty=10, avg=2.0, price=2.0)], usd_stock=20.0, usd_cash=5.0)
+    json.dump(B, open(tmp_path / 'data/live_balance.json', 'w'))
+    import streamlit as st
+
+    def draw(stamp):
+        open(tmp_path / 'data/live_updated.txt', 'w').write(stamp)
+        st.cache_data.clear(); cwd = os.getcwd(); os.chdir(tmp_path)
+        try:
+            at = AppTest.from_file(os.path.join(ROOT, 'core', 'app.py'), default_timeout=120); at.session_state['view'] = '오늘'; at.run()
+            assert not at.exception, [str(e.value)[:300] for e in at.exception]
+            return re.sub(r'\s+', ' ', '\n'.join(re.sub(r'<[^>]+>', ' ', m.value) for m in at.markdown))
+        finally:
+            os.chdir(cwd); st.cache_data.clear()
+    t = draw('2030-01-03 06:30')                                   # 대조가 봇 기록만큼 새로움 → 한국투자 잔고 값 그대로
+    assert '한국투자 값 그대로' in t and '$25.00' in t and '주식 $20.00' in t and 'TESTX · 10주 $20.00' in t and '32,500원' in t
+    t = draw('2030-01-03 10:00')                                   # 그 뒤 봇이 시세를 다시 읽음(주가 2.10) → 주식·합계·번 돈이 같이 움직임
+    assert '주식 시세는 1/3 10:00' in t and '주식 $21.00' in t and 'TESTX · 10주 $21.00' in t and '$26.00' in t and '현금 $5.00' in t
+    assert '+$4.00' in t                                           # 번 돈 3.00 + 시세 변화 1.00

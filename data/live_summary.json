@@ -1,6 +1,6 @@
 {
- "usd_total": 534.67,
- "usd_cash": 268.27,
+ "usd_total": 267.61,
+ "usd_cash": 1.21,
  "usd_stock": 266.4,
  "krw_total": 357207.0,
  "usdkrw": 1334.8,
@@ -15,7 +15,9 @@
  "buy_fee": 5.41,
  "unrealized": -0.0,
  "net_pnl": 33.91,
- "principal": 500.76,
- "net_pct": 6.77,
- "checked_kst": "2026-12-31 10:29"
+ "principal": 233.7,
+ "net_pct": 14.51,
+ "checked_kst": "2026-12-31 10:29",
+ "usd_deposit": 268.27,
+ "cash_basis": "총자산 기준(결제 전 거래 있음)"
 }
