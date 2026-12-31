@@ -77,10 +77,12 @@ def md(s):
 
 
 def next_events(now, holding=False, expiring=False, n=4):
-    """앞으로의 봇 일정(한국 시간). now: tz 있는 datetime. holding: 보유 종목이 있는지, expiring: 2일째인 종목이 있는지.
+    """앞으로의 봇 일정(한국 시간). now: tz 있는 datetime. holding: 보유 종목이 있는지,
+    expiring: 보유 종목들의 만기 시각 목록(expiry_kst 값) — 그 날짜에만 만기 일정을 보여 준다. (True/False 를 주면 '다음 거래일에 만기가 있다/없다')
     봇이 하는 일은 그대로이고, 여기서는 시간표만 보여 준다. 반환 [(datetime KST, 설명, 보유가 있어야 하는 일인지)]"""
     out = []
     et0 = now.astimezone(NY)
+    exp_days = None if isinstance(expiring, bool) else {e.astimezone(NY).date() for e in expiring}
     for k in range(0, 6):
         d = (et0 + timedelta(days=k)).date()
         if not us_trading_day(d):
@@ -96,7 +98,7 @@ def next_events(now, holding=False, expiring=False, n=4):
                 continue
             if need and not holding and not (h, m) == (16, 8):
                 continue
-            if (h, m) == (15, 40) and not expiring:
+            if (h, m) == (15, 40) and not (expiring if exp_days is None else d in exp_days):
                 continue
             if (h, m) == (16, 8) and not holding:
                 txt = '(그날 샀다면) 장후 +15% 매도 주문을 걸어요'

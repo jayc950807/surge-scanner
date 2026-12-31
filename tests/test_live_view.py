@@ -50,6 +50,12 @@ def test_next_events_order_and_filters():
     assert ts == sorted(ts) and ts[0].strftime('%m-%d %H:%M') == '12-30 18:02'           # 들고 있으면 장전(04:02 ET) 주문부터
     assert any('만기' in txt for _, txt, _ in ev)
     assert not any('만기' in txt for _, txt, _ in V.next_events(now, holding=True, expiring=False, n=8))
+    # 실제 사례: 12/30(수) 종가에 산 HOST 의 만기는 2거래일째 = 1/4(월) 15:40 ET = 한국 1/5 05:40 (1/1 휴장) — 그 전 날짜에는 만기 일정이 없어야 한다
+    e = V.expiry_kst('2026-12-30'); assert e.strftime('%m-%d %H:%M') == '01-05 05:40'
+    now2 = datetime(2026, 12, 31, 10, 26, tzinfo=KST)
+    ev = V.next_events(now2, holding=True, expiring=[e], n=30)
+    exp = [t.strftime('%m-%d %H:%M') for t, txt, _ in ev if '만기' in txt]
+    assert exp == ['01-05 05:40'], exp
 
 
 # ─── 묶음: 겹치지 않고 합이 맞아야 한다 ──────────────────────────────────────

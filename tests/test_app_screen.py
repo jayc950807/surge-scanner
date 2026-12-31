@@ -15,6 +15,8 @@ pytestmark = pytest.mark.skipif(not all(os.path.exists(os.path.join(ROOT, f)) fo
 
 
 def screen(view, sub=None):
+    import streamlit as st
+    st.cache_data.clear()                                  # 앱의 데이터 캐시(60초)가 다른 폴더로 그린 화면과 섞이지 않게
     cwd = os.getcwd(); os.chdir(ROOT)
     try:
         at = AppTest.from_file(os.path.join(ROOT, 'core', 'app.py'), default_timeout=120)
@@ -43,10 +45,17 @@ def raw():
     cash = float(bal['usd_cash']); stock = float(bal.get('usd_stock') or 0)
     gross = sells - (buys - open_cost); cost = float(rz.cost.sum()); fee = buys * 0.0025
     net = gross - cost - fee + (stock - open_cost)
-    return dict(fl=fl, F=F, bal=bal, cash=cash, stock=stock, total=cash + stock, gross=gross, cost=cost, fee=fee, net=net, principal=cash + stock - net)
+    # 대조 요약(체결 내역 기준)보다 새로운 매매가 봇 기록에 있나 — 있으면 계좌 칸은 봇의 마지막 기록으로 그려진다(test_account_card_follows_bot_record_when_newer 가 검사)
+    lt = pd.read_csv(os.path.join(ROOT, 'data/live_trades.csv'), dtype=str, keep_default_na=False)
+    new_open = [r.symbol for r in lt.itertuples() if r.status == 'holding' and not (F.get(f'{r.order_date}|{r.symbol}') and not F[f'{r.order_date}|{r.symbol}'].get('closed'))]
+    new_closed = [r.symbol for r in lt.itertuples() if r.status == 'closed' and not (F.get(f'{r.order_date}|{r.symbol}') or {}).get('closed')]
+    return dict(fl=fl, F=F, bal=bal, cash=cash, stock=stock, total=cash + stock, gross=gross, cost=cost, fee=fee, net=net, principal=cash + stock - net,
+                new_open=new_open, new_closed=new_closed)
 
 
 def test_account_card_equals_broker_records(raw):
+    if raw['new_open'] or raw['new_closed']:
+        pytest.skip(f'대조 요약 뒤에 사고판 것이 있음({raw["new_open"] + raw["new_closed"]}) — 계좌 칸은 봇 기록 기준')
     for view, sub in (('오늘', None), ('현황', '실제 매매')):
         t = screen(view, sub)
         assert f'${raw["total"]:,.2f}' in t and f'{raw["bal"]["krw_total"]:,.0f}원' in t
@@ -62,6 +71,8 @@ def test_account_card_equals_broker_records(raw):
 
 
 def test_summaries_add_up(raw):
+    if raw['new_closed']:
+        pytest.skip(f'대조 요약 뒤에 끝난 거래가 있음({raw["new_closed"]})')
     import live_view as V
     t = screen('현황', '실제 매매')
     closed = [v for v in raw['F'].values() if v.get('closed')]
@@ -81,6 +92,8 @@ def test_summaries_add_up(raw):
 
 
 def test_trade_list_rows_match_fills(raw):
+    if raw['new_closed']:
+        pytest.skip(f'대조 요약 뒤에 끝난 거래가 있음({raw["new_closed"]})')
     t = screen('현황', '실제 매매')
     closed = sorted([v for v in raw['F'].values() if v.get('closed')], key=lambda v: max(s['kr'] for s in v['sell']), reverse=True)[:10]
     for v in closed:                                       # 화면의 최근 10줄: 수량·손익이 체결 내역 그대로
@@ -111,3 +124,49 @@ def test_record_screen_one_row_per_signal():
     t = screen('기록')
     assert f'{len(T)}건 중 20건' in t
     assert not T.duplicated(['signal_date', 'ticker']).any()
+
+
+# ─── 대조 요약보다 봇 기록이 새로울 때: 계좌 칸과 보유 종목 칸이 같은 값을 보여야 한다 ───────
+# 2026-12-31 실제로 있었던 일: HOST 를 산 뒤에도 계좌 칸이 전날 요약(주식 $0 · 현금 전부)으로 남아 "1종목이 들어 있다면서 주식은 0" 이 됐다.
+def _copy_data(tmp_path):
+    import shutil, glob
+    os.makedirs(tmp_path / 'data' / 'ohlcv')
+    for f in glob.glob(os.path.join(ROOT, 'data', '*.*')):
+        if f.endswith(('.csv', '.json', '.txt')):
+            shutil.copy(f, tmp_path / 'data')
+    u = os.path.join(ROOT, 'data', 'ohlcv', 'universe.csv')
+    if os.path.exists(u):
+        shutil.copy(u, tmp_path / 'data' / 'ohlcv')
+
+
+def test_account_card_follows_bot_record_when_newer(tmp_path):
+    _copy_data(tmp_path)
+    lt = pd.read_csv(tmp_path / 'data/live_trades.csv', dtype=str, keep_default_na=False)
+    lt = lt[~lt['status'].isin(['holding', 'ordered'])]                       # 지금 저장소 상태와 무관하게: 보유 없음에서 시작
+    new = {c: '' for c in lt.columns}
+    new.update(order_date='2030-01-02', symbol='TESTX', status='holding', buy_date='2030-01-02', buy_px='2.0000', qty='10', buy_usd='20.00', value_usd='21.00', pnl_usd='1.00', cur_pct='5.00', updated='2030-01-02')
+    pd.concat([lt, pd.DataFrame([new])], ignore_index=True).to_csv(tmp_path / 'data/live_trades.csv', index=False)
+    ac = pd.read_csv(tmp_path / 'data/live_account.csv', dtype=str, keep_default_na=False)
+    row = {c: '' for c in ac.columns}; row.update(date='2030-01-02', equity_usd='26.00', cash_usd='5.00', stock_usd='21.00', usdkrw='1300.00', krw_total='33800')
+    pd.concat([ac, pd.DataFrame([row])], ignore_index=True).to_csv(tmp_path / 'data/live_account.csv', index=False)
+    open(tmp_path / 'data/live_updated.txt', 'w').write('2030-01-03 10:00')
+    F = json.load(open(tmp_path / 'data/live_trade_facts.json')); F = {k: v for k, v in F.items() if v.get('closed')}      # 대조 요약에는 새 매수가 아직 없다
+    json.dump(F, open(tmp_path / 'data/live_trade_facts.json', 'w'), ensure_ascii=False)
+    S = json.load(open(tmp_path / 'data/live_summary.json')); S.update(usd_stock=0.0, n_open=0); json.dump(S, open(tmp_path / 'data/live_summary.json', 'w'))
+    import streamlit as st
+    st.cache_data.clear()
+    cwd = os.getcwd(); os.chdir(tmp_path)
+    try:
+        at = AppTest.from_file(os.path.join(ROOT, 'core', 'app.py'), default_timeout=120); at.session_state['view'] = '오늘'; at.run()
+        assert not at.exception, [str(e.value)[:300] for e in at.exception]
+        t = re.sub(r'\s+', ' ', '\n'.join(re.sub(r'<[^>]+>', ' ', m.value) for m in at.markdown))
+    finally:
+        os.chdir(cwd); st.cache_data.clear()
+    assert '봇의 마지막 기록' in t
+    assert '주식 $21.00' in t and '주식 $0.00' not in t                       # 계좌 칸의 주식 = 보유 종목 칸의 평가 금액
+    assert 'TESTX · 10주 $21.00' in t
+    m = re.search(r'현금 \$([\d.]+)', t); cash = float(m.group(1))
+    assert 5.00 <= cash <= 5.05                                               # 주문가능금액 $5.00 을 예수금 기준으로(+0.55% 안팎)
+    assert f'${21 + cash:,.2f}' in t                                          # 합계 = 주식 + 현금
+    assert re.search(r'지금 계좌의 8\d%가 주식 1종목에 들어가 있어요', t)
+    assert '계좌 확인(한국투자) 1/3 10:00' in t                               # 머리말의 확인 시각도 봇 기록 시각
