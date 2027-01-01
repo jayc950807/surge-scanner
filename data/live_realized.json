@@ -1,14 +1,14 @@
 {
- "stck_sll_amt_smtl": "1940.9319",
- "stck_buy_amt_smtl": "1895.8998",
- "smtl_fee1": "5.72000000",
- "excc_dfrm_amt": "45.03210",
- "ovrs_rlzt_pfls_tot_amt": "39.31210",
- "tot_pftrt": "2.07400000",
- "rows": 66,
- "sum_pnl": 39.31,
- "sum_cost": 5.72,
- "sum_buy": 1895.9,
- "sum_sell": 1940.93,
- "checked_kst": "2026-12-31 12:46"
+ "stck_sll_amt_smtl": "2149.4871",
+ "stck_buy_amt_smtl": "2162.2998",
+ "smtl_fee1": "6.25000000",
+ "excc_dfrm_amt": "-12.81270",
+ "ovrs_rlzt_pfls_tot_amt": "-19.06270",
+ "tot_pftrt": "-0.88200000",
+ "rows": 67,
+ "sum_pnl": -19.06,
+ "sum_cost": 6.25,
+ "sum_buy": 2162.3,
+ "sum_sell": 2149.49,
+ "checked_kst": "2027-01-01 10:31"
 }

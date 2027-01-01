@@ -1,7 +1,16 @@
 {
- "checked_kst": "2026-12-31 12:46",
+ "checked_kst": "2027-01-01 10:31",
  "days": 4,
  "problems": [
+  {
+   "workflow": "preclose_scan.yml",
+   "name": "마감 전 신호 확인·매수",
+   "when_kst": "2027-01-01 05:43",
+   "conclusion": "매수 단계가 중간에 멈춤(한국투자 응답 없음)",
+   "recovered": false,
+   "url": "https://github.com/jayc950807/surge-scanner/actions/runs/53035317011",
+   "step": "bot preclose"
+  },
   {
    "workflow": "scan.yml",
    "name": "마감 뒤 정리",
@@ -37,11 +46,11 @@
   }
  ],
  "last_ok": {
-  "preclose_scan.yml": "2026-12-31 07:41",
-  "bot_monitor.yml": "2026-12-31 05:18",
-  "bot_ext.yml": "2026-12-31 06:08",
-  "scan.yml": "2026-12-31 12:43",
-  "scheduler.yml": "2026-12-31 05:40"
+  "preclose_scan.yml": "2027-01-01 07:30",
+  "bot_monitor.yml": "2027-01-01 05:18",
+  "bot_ext.yml": "2027-01-01 10:03",
+  "scan.yml": "2027-01-01 10:28",
+  "scheduler.yml": "2027-01-01 05:29"
  },
  "names": {
   "preclose_scan.yml": "마감 전 신호 확인·매수",

@@ -2495,10 +2495,25 @@
 "media": "OpenAPI"
 }
 ],
-"sell": [],
-"sold": 0,
-"sell_amt": 0.0,
-"sell_cost": 0.0,
-"closed": false
+"sell": [
+{
+"kr": "2027-01-01 01:48",
+"et": "2026-12-31 11:48",
+"qty": 144,
+"px": 1.4483,
+"ord_px": 1.42,
+"kind": "손절",
+"media": "OpenAPI"
+}
+],
+"sold": 144,
+"sell_amt": 208.5552,
+"sell_cost": 0.53,
+"closed": true,
+"gross": -57.8448,
+"net": -59.0408,
+"ret_pct": -21.71,
+"net_pct": -22.16,
+"kind": "손절"
 }
 }
