@@ -1,5 +1,5 @@
 {
- "checked_kst": "2027-01-01 12:53",
+ "checked_kst": "2027-01-02 10:25",
  "days": 4,
  "problems": [
   {
@@ -32,25 +32,14 @@
    "cause": "한국투자 잔고 조회 응답이 없었어요(연결 시간 초과)",
    "url": "https://github.com/jayc950807/surge-scanner/actions/runs/52614132031",
    "step": ""
-  },
-  {
-   "workflow": "bot_ext.yml",
-   "name": "본장 밖 +15% 주문",
-   "when_kst": "2026-12-29 10:03",
-   "conclusion": "failure",
-   "recovered": false,
-   "later_ok": true,
-   "cause": "한국투자 잔고 조회 응답이 없었어요(연결 시간 초과)",
-   "url": "https://github.com/jayc950807/surge-scanner/actions/runs/52421887165",
-   "step": ""
   }
  ],
  "last_ok": {
-  "preclose_scan.yml": "2027-01-01 07:30",
-  "bot_monitor.yml": "2027-01-01 05:18",
-  "bot_ext.yml": "2027-01-01 10:03",
-  "scan.yml": "2027-01-01 12:49",
-  "scheduler.yml": "2027-01-01 05:29"
+  "preclose_scan.yml": "2027-01-02 07:36",
+  "bot_monitor.yml": "2027-01-01 23:27",
+  "bot_ext.yml": "2027-01-02 06:08",
+  "scan.yml": "2027-01-02 10:21",
+  "scheduler.yml": "2027-01-02 05:48"
  },
  "names": {
   "preclose_scan.yml": "마감 전 신호 확인·매수",
